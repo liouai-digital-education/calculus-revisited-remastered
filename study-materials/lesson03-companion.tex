@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+
+\SetHeaderMeta{Lecture 3 \(\cdot\) Inverse Functions}{Lecture Companion}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Block I, Unit 4}
+  {Lecture 3: Inverse Functions}
+  {Undoing a function, mirror images in \(y=x\), one-to-one pieces and principal values}
+  {Video 39:45 \(\cdot\) 23 segments \(\cdot\) 6 original boards \(\cdot\) Study Guide lecture 1.025 \(\cdot\) Exercises 1.4.1--1.4.9}
+
+\begin{keyresult}[The Lecture in One Sentence]
+A function and its inverse ``give us two different ways of expressing the same information'': this lecture
+says when the inverse exists (1-1 and onto), why its graph is the \hi{mirror image} in the line \(y=x\), and
+what to do when a function is not 1-1: cut it into pieces, choose one, and match it with its own inverse.
+\end{keyresult}
+
+\noindent\begin{minipage}[t]{0.52\textwidth}
+\subsection*{What You Should Be Able to Do}
+\begin{itemize}
+  \item rewrite \(y=f(x)\) as \(x=f^{-1}(y)\), and check that each function undoes the other;
+  \item read on a graph why a function fails to be \emph{onto} or \emph{1-1};
+  \item explain the difference between \(x=f^{-1}(y)\) (same curve) and \(y=f^{-1}(x)\) (mirror image);
+  \item prove that \((x_1,y_1)\) and \((y_1,x_1)\) are symmetric in \(y=x\);
+  \item cut \(y^2=x\), \(y=x^2\) or \(y=\sin x\) into suitable pieces, and match each piece with its inverse.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\subsection*{Common Thread: ``Switch in Emphasis''}
+\(2+3=5\) and \(5-3=2\) say the same thing; only the emphasized number changes. Every inverse in the lecture
+is a paraphrase of this kind, and we use whichever form ``happens to be to our advantage''.
+\subsection*{Colour Key in This Lecture}
+\small
+\ana{\textbf{Blue}} \(f\), first branch \quad \geo{\textbf{Green}} \(f^{-1}\)\\
+\hi{\textbf{Orange}} construction, second branch\\
+\err{\textbf{Red}} not onto, not 1-1, wrong pairing
+\end{minipage}
+
+% ------------------------------------------------------------------------------
+\section{Timestamped Roadmap}
+The marker \geo{\(\leftrightarrow\)} flags a move between the analytic statement and its picture.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}c c X l c@{}}
+\toprule
+\textbf{Seg.} & \textbf{Time} & \textbf{What happens} & \textbf{Role} & \textbf{Board} \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART A --- WHAT AN INVERSE IS}\\
+01 & 00:00 & A follow-up to 1-1 and onto; a topic that starts in first grade & motivation & -- \\
+02 & 00:34 & ``Switch in emphasis'': \(2+3=5\) and \(5-3=2\) & motivation & 1 \\
+03 & 02:18 & Logarithm and exponential, inverse sine and sine & examples & 1 \\
+04 & 03:58 & \(y=f(x)\) and \(x=f^{-1}(y)\); the example \(y=2x-7\) & definition, example & 1 \\
+05 & 05:22 & The function machine run backwards; the input's name is irrelevant & interpretation & 1 \\
+06 & 06:51 & Why the notation \(f^{-1}\): the identity function & derivation & 1 \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART B --- WHEN AN INVERSE EXISTS}\\
+07 & 09:17 & Reversing the arrows requires 1-1 and onto & recap, condition & 2 \\
+08 & 10:54 & Domain and image trade places; \(f\) and \(f^{-1}\) look different & definition, example & 2 \\
+09 & 13:24 & \geo{\(\leftrightarrow\)} A break in the curve: not onto & counterexample & 2 \\
+10 & 14:34 & \geo{\(\leftrightarrow\)} The curve doubles back: not 1-1; rising or falling & counterexample, result & 2 \\
+11 & 16:02 & Continuous versus discrete variable & aside & 2 \\
+12 & 17:11 & \geo{\(\leftrightarrow\)} A multi-valued curve cut at its vertical tangents & generalization & 3 \\
+13 & 18:15 & \geo{\(\leftrightarrow\)} Cut at horizontal tangents; the angle whose sine is \(\frac12\) & generalization & 3 \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART C --- THE GRAPH OF THE INVERSE}\\
+14 & 20:06 & \geo{\(\leftrightarrow\)} One curve, two equations: \(y=10^x\), \(x=\log y\) & concept & 3 \\
+15 & 21:20 & Making the input axis horizontal: rotate by \(90^\circ\), then flip & construction & 3 \\
+16 & 23:27 & The same on a curve; renaming the axes gives \(y=f^{-1}(x)\) & construction & 4 \\
+17 & 25:44 & The same on the line \(y=2x-7\) & worked example & 4 \\
+18 & 28:12 & If \((x_1,y_1)\in C_1\), then \((y_1,x_1)\in C_2\) & analytic proof & 5 \\
+19 & 30:52 & \geo{\(\leftrightarrow\)} Mirror images in the line \(y=x\) & geometric proof & 5 \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART D --- WHEN THE FUNCTION IS NOT 1-1}\\
+20 & 32:25 & \geo{\(\leftrightarrow\)} \(y^2=x\) and \(y=x^2\), each cut into two branches & counterexample, fix & 5 \\
+21 & 34:40 & Principal values; the pieces of \(y=\sin x\) & convention & 6 \\
+22 & 37:07 & \geo{\(\leftrightarrow\)} \(K_1\) with \(K_1^{-1}\), \(K_2\) with \(K_2^{-1}\) & synthesis & 6 \\
+23 & 39:14 & Two ways of expressing the same information & closing & -- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ------------------------------------------------------------------------------
+\section{The Ideas, Part by Part}
+
+\subsection{Part A: What an Inverse Is (00:00--09:17)}
+
+\noindent\begin{minipage}[c]{0.40\textwidth}
+\textbf{A switch in emphasis.} \(5-3\) is the number ``which must be added onto \(3\) to give \(5\)'':
+\(3+(5-3)=5\). Whoever can add can therefore subtract, like the shop clerk who gives change by adding up from the
+price. Each line of the table is one statement written twice.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\raggedleft\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{One emphasis} & \textbf{The other} & \textbf{Inverse operations}\\
+\midrule
+\(2+3=5\) & \(5-3=2\) & addition, subtraction\\
+\(b^y=x\) & \(y=\log_b x\) & exponential, logarithm\\
+\(x=\sin y\) & \(y=\sin^{-1}x\) & sine, inverse sine\\
+\ana{\(y=f(x)\)} & \geo{\(x=f^{-1}(y)\)} & in general\\
+\ana{\(y=2x-7\)} & \geo{\(x=\frac{y+7}{2}\)} & the example\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\begin{keyresult}[Each Machine Undoes the Other]
+\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (c) {$c$};
+  \node[draw=AnalyticBlue, fill=BlueTint, rounded corners=2pt, right=of c] (f) {\ana{$f$}};
+  \node[right=of f] (m) {$2c-7$};
+  \node[draw=GeometricGreen, fill=GreenTint, rounded corners=2pt, right=of m] (g) {\geo{$f^{-1}$}};
+  \node[right=of g] (e) {$\dfrac{(2c-7)+7}{2}=c$};
+  \draw[->] (c) -- (f); \draw[->] (f) -- (m); \draw[->] (m) -- (g); \draw[->] (g) -- (e);
+\end{tikzpicture}\\[4pt]
+\begin{tikzpicture}[node distance=0.55cm]
+  \node (c) {$d$};
+  \node[draw=GeometricGreen, fill=GreenTint, rounded corners=2pt, right=of c] (f) {\geo{$f^{-1}$}};
+  \node[right=of f] (m) {$\dfrac{d+7}{2}$};
+  \node[draw=AnalyticBlue, fill=BlueTint, rounded corners=2pt, right=of m] (g) {\ana{$f$}};
+  \node[right=of g] (e) {$2\cdot\dfrac{d+7}{2}-7=d$};
+  \draw[->] (c) -- (f); \draw[->] (f) -- (m); \draw[->] (m) -- (g); \draw[->] (g) -- (e);
+\end{tikzpicture}\\[4pt]
+\raggedright
+Both \(f^{-1}\circ f\) and \(f\circ f^{-1}\) return the input: each is the \textbf{identity function}. In Lecture 2 the
+order of composition mattered; here both orders give the identity, which is the reason for the notation \(f^{-1}\).
+\end{keyresult}
+
+\textbf{What's in a name?} The \(f^{-1}\) machine sends \(y\) to \(\frac{y+7}{2}\). Call the input \(x\) and it sends \(x\) to
+\(\frac{x+7}{2}\): the same machine. ``What we call the name of the input should not affect how the machine behaves.''
+Part C depends on this remark.
+
+\subsection{Part B: When an Inverse Exists (09:17--20:06)}
+
+Reversing the arrows gives a function from \(B\) to \(A\) only if \(f\) is \textbf{onto} (otherwise some \(b\) has
+nowhere to go) and \textbf{1-1} (otherwise some \(b\) would go to two places). Then \(f(a)=b\) means \(f^{-1}(b)=a\), and
+\[
+  \operatorname{dom}f=\operatorname{Im}f^{-1}=A,\qquad \operatorname{Im}f=\operatorname{dom}f^{-1}=B .
+\]
+
+\noindent\begin{minipage}[c]{0.56\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \foreach \sx/\l/\r/\lab/\col in {0/A/B/{$f$}/AnalyticBlue, 5.2/B/A/{$f^{-1}$}/GeometricGreen} {
+    \begin{scope}[xshift=\sx cm]
+      \draw[AxisGray, thick] (0,0) ellipse (0.65 and 1.45); \draw[AxisGray, thick] (2.8,0) ellipse (0.65 and 1.45);
+      \node[above, font=\footnotesize] at (0,1.45) {$\l$}; \node[above, font=\footnotesize] at (2.8,1.45) {$\r$};
+      \foreach \y in {0.9,0.3,-0.3,-0.9} {\fill (0,\y) circle (1.8pt); \fill (2.8,\y) circle (1.8pt);}
+      \node[font=\footnotesize, text=\col] at (1.4,1.3) {\lab};
+    \end{scope}}
+  \foreach \a/\b in {0.9/0.3, 0.3/-0.9, -0.3/0.9, -0.9/-0.3} \draw[->, AnalyticBlue, thick] (0.1,\a) -- (2.7,\b);
+  \begin{scope}[xshift=5.2cm]
+    \foreach \a/\b in {0.9/-0.3, 0.3/0.9, -0.3/-0.9, -0.9/0.3} \draw[->, GeometricGreen, thick] (0.1,\a) -- (2.7,\b);
+  \end{scope}
+  \node[left, font=\scriptsize] at (0,0.3) {$a$}; \node[right, font=\scriptsize] at (2.8,-0.9) {$b$};
+  \node[left, font=\scriptsize] at (5.2,-0.9) {$b$}; \node[right, font=\scriptsize] at (8,0.3) {$a$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\textwidth}
+\textbf{Same information, different look.} List the domain first in both diagrams, hide the letters \(A\) and \(B\), and
+the two pictures ``wouldn't look anything at all alike''. Yet the right-hand arrows are the left-hand arrows
+reversed. The same surprise awaits us with graphs.
+\end{minipage}
+
+\medskip
+\textbf{On a graph.} Take \(\operatorname{dom}f=[a,b]\) and range \([c,d]\).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \foreach \sx in {0,8,16} {
+    \begin{scope}[xshift=\sx cm]
+      \draw[->, AxisGray] (-0.3,0) -- (5.6,0) node[right, font=\scriptsize] {$x$};
+      \draw[->, AxisGray] (0,-0.3) -- (0,4.5) node[above, font=\scriptsize] {$y$};
+    \end{scope}}
+  % break
+  \draw[AxisGray, dashed] (0.8,0) node[below, font=\scriptsize] {$a$} -- (0.8,0.8) -- (0,0.8) node[left, font=\scriptsize] {$c$};
+  \draw[AxisGray, dashed] (4.8,0) node[below, font=\scriptsize] {$b$} -- (4.8,3.9) -- (0,3.9) node[left, font=\scriptsize] {$d$};
+  \draw[AnalyticBlue, very thick] (0.8,0.8) to[bend right=10] (2.8,1.6);
+  \draw[AnalyticBlue, very thick] (2.8,2.8) to[bend right=10] (4.8,3.9);
+  \draw[ErrorRed, thick] (0,2.2) node[left, font=\scriptsize] {$p$} -- (5.1,2.2);
+  \node[font=\footnotesize, ErrorRed] at (2.7,-1.25) {break: not onto};
+  % double back
+  \begin{scope}[xshift=8cm]
+    \draw[AxisGray, dashed] (0.5,0) node[below, font=\scriptsize] {$a$} -- (0.5,0.8) -- (0,0.8) node[left, font=\scriptsize] {$c$};
+    \draw[AxisGray, dashed] (5,0) node[below, xshift=2pt, font=\scriptsize] {$b$} -- (5,2.65);
+    \draw[AxisGray, dashed] (0,3.9) node[left, font=\scriptsize] {$d$} -- (3.3,3.9);
+    \draw[AnalyticBlue, very thick, domain=0.5:5, samples=50] plot (\x, {3.9-(\x>3.3 ? 0.43 : 0.3954)*(\x-3.3)*(\x-3.3)});
+    \draw[ErrorRed, thick] (0,3.2) node[left, font=\scriptsize] {$q$} -- (5.2,3.2);
+    \draw[ErrorRed, dashed] (1.969,3.2) -- (1.969,0) node[below, font=\scriptsize] {$x_1$};
+    \draw[ErrorRed, dashed] (4.576,3.2) -- (4.576,0) node[below, xshift=-2pt, font=\scriptsize] {$x_2$};
+    \node[font=\footnotesize, ErrorRed] at (2.7,-1.25) {doubles back: not 1-1};
+  \end{scope}
+  \begin{scope}[xshift=16cm]
+    \draw[AnalyticBlue, very thick] (0.5,0.7) to[bend right=14] (4.9,4);
+    \node[font=\scriptsize, AnalyticBlue] at (2.2,3) {$y=f(x)$};
+    \node[font=\footnotesize, GeometricGreen] at (2.7,-1.25) {unbroken, always rising};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{keyresult}[Reading Invertibility on an Unbroken Curve]
+If the curve is unbroken, \(f\) can have an inverse only if the curve is \textbf{always rising} or \textbf{always falling}.
+\end{keyresult}
+
+This concerns a \emph{continuous} variable. Isolated data points may go up and come down again and still have
+all their \(y\)-coordinates different: such a discrete function is 1-1.
+
+\begin{itemize}
+  \item \textbf{Multi-valued curve} (one \(x\), several \(y\)): cut it at its \emph{vertical} tangents. The S-shaped curve of the
+        board becomes \(C=C_1\cup C_2\cup C_3\), three single-valued pieces, each always rising or always falling.
+  \item \textbf{Function that is not 1-1} (one \(y\), several \(x\)): cut it at its \emph{horizontal} tangents, into 1-1 pieces.
+        The two situations are exchanged when we pass from a function to its inverse.
+  \item \textbf{The price to pay.} From a value of \(y\) alone we cannot tell which piece is meant. ``The angle whose sine is
+        \(\frac12\)'' is ambiguous; adding that it lies between \(-90^\circ\) and \(+90^\circ\) leaves only \(30^\circ\).
+\end{itemize}
+
+\subsection{Part C: The Graph of the Inverse (20:06--32:25)}
+
+\textbf{One curve, two equations.} \(y=f(x)\) and \(x=f^{-1}(y)\) describe \emph{the same curve}, just as \(y=10^x\) and
+\(x=\log y\) do. We read it from \(x_1\) to \(y_1\), or from \(y_1\) back to \(x_1\). A second picture is needed only if we insist that
+the input be on the horizontal axis.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  % (i)
+  \draw[->, AxisGray] (-0.3,0) -- (2.8,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, AxisGray] (0,-0.3) -- (0,2.8) node[above, font=\scriptsize] {$y$};
+  \draw[AnalyticBlue, very thick, domain=0:2, samples=40] plot (\x, {0.6*\x*\x});
+  \node[font=\scriptsize, align=center] at (1.2,-1) {\ana{$y=f(x)$}\\or \geo{$x=f^{-1}(y)$}};
+  \draw[->, HighlightOrange, thick] (3.3,1.2) -- node[above, font=\scriptsize] {rotate} node[below, font=\scriptsize] {$+90^\circ$} (4.6,1.2);
+  % (ii)
+  \begin{scope}[xshift=7.5cm]
+    \draw[->, AxisGray] (0.3,0) -- (-2.8,0) node[left, font=\scriptsize] {$y$};
+    \draw[->, AxisGray] (0,-0.3) -- (0,2.8) node[above, font=\scriptsize] {$x$};
+    \draw[AnalyticBlue, very thick, domain=0:2, samples=40] plot ({-0.6*\x*\x}, \x);
+    \node[font=\scriptsize, align=center] at (-1.2,-1) {\(y\) points the wrong way};
+  \end{scope}
+  \draw[->, HighlightOrange, thick] (8.1,1.2) -- node[above, font=\scriptsize] {flip about} node[below, font=\scriptsize] {the $x$-axis} (9.8,1.2);
+  % (iii)
+  \begin{scope}[xshift=10.8cm]
+    \draw[->, AxisGray] (-0.3,0) -- (2.8,0) node[right, font=\scriptsize] {$y$\,\hi{($x$)}};
+    \draw[->, AxisGray] (0,-0.3) -- (0,2.8) node[above, font=\scriptsize] {$x$\,\hi{($y$)}};
+    \draw[GeometricGreen, very thick, domain=0:2, samples=40] plot ({0.6*\x*\x}, \x);
+    \node[font=\scriptsize, align=center] at (1.2,-1) {\geo{$x=f^{-1}(y)$}, renamed\\\geo{$y=f^{-1}(x)$}};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Rotate and flip.} After the rotation the \(x\)-axis is vertical, so the flip about it is a left--right mirror. The
+        equation \(x=f^{-1}(y)\) has not changed; only the orientation of the axes has.
+  \item \textbf{Rename.} Calling the horizontal axis \(x\) again turns \(x=f^{-1}(y)\) into \(y=f^{-1}(x)\).
+  \item \textbf{The line.} \(y=2x-7\) passes through \((\frac72,0)\) and \((0,-7)\). After the three steps we obtain
+        \(y=\frac{x+7}{2}\), through \((0,\frac72)\) and \((-7,0)\): the coordinates have been exchanged.
+\end{itemize}
+
+\noindent\begin{minipage}[t]{0.5\textwidth}
+\begin{analyticbox}[The Algebra: Exchange the Coordinates]
+Let \(C_1\) be \(y=f(x)\) and \(C_2\) be \(y=f^{-1}(x)\), on the same axes.
+\begin{align*}
+  (x_1,y_1)\in C_1 &\implies y_1=f(x_1)\\
+  &\implies x_1=f^{-1}(y_1)\\
+  &\implies (y_1,x_1)\in C_2
+\end{align*}
+\end{analyticbox}
+\textbf{Why the picture is a mirror.} The right triangles under \(OQ\) and beside \(OP\) are congruent (legs \(x_1\) and \(y_1\)), so
+\(OP=OQ\), and the marked angles at \(O\) are equal. In the isosceles triangle \(OPQ\) the bisector of the angle at \(O\) is the
+perpendicular bisector of \(PQ\). It makes \(45^\circ\) with the \(x\)-axis: it is the line \(y=x\).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\begin{geometricbox}[The Picture: Mirror Images]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \draw[->, AxisGray] (-0.5,0) -- (6.6,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, AxisGray] (0,-0.5) -- (0,6.6) node[above, font=\scriptsize] {$y$};
+  \draw[HighlightOrange, thick, dashed] (-0.4,-0.4) -- (6,6) node[above, font=\scriptsize] {$y=x$};
+  \draw[InkBlack] (0,0) -- (5.6,2.4) -- (2.4,5.6) -- cycle;
+  \draw[AnalyticBlue, thick] (5.6,0) -- node[right, font=\scriptsize] {$y_1$} (5.6,2.4);
+  \draw[GeometricGreen, thick] (0,5.6) -- node[above, font=\scriptsize] {$y_1$} (2.4,5.6);
+  \draw[HighlightOrange] (1.3,0) arc (0:23.2:1.3); \draw[HighlightOrange] (0,1.3) arc (90:66.8:1.3);
+  \draw[HighlightOrange] (3.75,3.75) -- (4,3.5) -- (4.25,3.75);
+  \fill[AnalyticBlue] (5.6,2.4) circle (3pt) node[above right=-1pt, font=\scriptsize] {$Q(x_1,y_1)$};
+  \fill[GeometricGreen] (2.4,5.6) circle (3pt) node[above right=-1pt, font=\scriptsize] {$P(y_1,x_1)$};
+  \node[above left, font=\scriptsize] at (0,0) {$O$};
+  \node[below, font=\scriptsize] at (2.8,0) {$x_1$}; \node[left, font=\scriptsize] at (0,2.8) {$x_1$};
+\end{tikzpicture}
+\end{geometricbox}
+\end{minipage}
+
+\begin{keyresult}[Mirror Images]
+On the same axes, the graphs of \(y=f(x)\) and \(y=f^{-1}(x)\) are mirror images of one another in the line \(y=x\).
+\end{keyresult}
+
+\subsection{Part D: When the Function Is Not 1-1 (32:25--39:45)}
+
+\textbf{The square root.} \(+\sqrt x\) and \(-\sqrt x\) have the same square, so \(y^2=x\) is multi-valued. Cut at the vertical tangent,
+it becomes \(C_1:y=+\sqrt x\) (rising) and \(C_2:y=-\sqrt x\) (falling). In the same way \(y=x^2\) is not 1-1. Cut at the horizontal
+tangent, it becomes \(K_1:y=x^2,\ x\ge0\) and \(K_2:y=x^2,\ x<0\).
+
+\textbf{Principal values.} Every piece of \(y=\sin x\) between two neighbouring extrema is 1-1 and onto \([-1,1]\), so any of them
+would do. The choice is ``sort of arbitrary'', but it must be \emph{announced}: otherwise we cannot ``back map'' from the value
+\(\frac12\) to a single angle. The usual choice is the piece from \(-90^\circ\) to \(90^\circ\).
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \draw[->, AxisGray] (-2,0) -- (11.5,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, AxisGray] (0,-1.6) -- (0,1.9) node[above, font=\scriptsize] {$y$};
+  \draw[AnalyticBlue, very thick, domain=-1.5708:1.5708, samples=40] plot (\x, {sin(\x r)});
+  \draw[HighlightOrange, very thick, dashed, domain=1.5708:4.7124, samples=40] plot (\x, {sin(\x r)});
+  \draw[AnalyticBlue, thick, domain=4.7124:7.854, samples=40] plot (\x, {sin(\x r)});
+  \draw[HighlightOrange, very thick, dashed, domain=7.854:10.9956, samples=40] plot (\x, {sin(\x r)});
+  \draw[AxisGray, thick] (-1.8,0.5) -- (11.2,0.5);
+  \foreach \x in {0.5236,2.618,6.8068,8.9012} \fill[InkBlack] (\x,0.5) circle (2.5pt);
+  \node[font=\scriptsize] at (-2.1,0.55) {$\frac12$};
+  \node[font=\scriptsize, AnalyticBlue] at (-0.3,-2) {the usual piece};
+  \draw[AxisGray] (-1.5708,-0.12) -- (-1.5708,0.12) node[above=8pt, font=\tiny] {$-90^\circ$};
+  \draw[AxisGray] (1.5708,0.12) -- (1.5708,-0.12) node[below, font=\tiny] {$90^\circ$};
+\end{tikzpicture}\\[2pt]
+\footnotesize Four of the infinitely many angles whose sine is \(\frac12\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \draw[->, AxisGray] (-2.2,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, AxisGray] (0,-2.1) -- (0,3.3) node[above, font=\scriptsize] {$y$};
+  \draw[AxisGray!80, dashed] (-1.6,-1.6) -- (2.9,2.9) node[right, font=\tiny] {$y=x$};
+  \draw[AnalyticBlue, very thick, domain=0:1.75, samples=30] plot (\x, {\x*\x});
+  \draw[AnalyticBlue, very thick, domain=0:1.75, samples=30] plot ({\x*\x}, \x);
+  \draw[HighlightOrange, very thick, dashed, domain=-1.75:0, samples=30] plot (\x, {\x*\x});
+  \draw[HighlightOrange, very thick, dashed, domain=-1.75:0, samples=30] plot ({\x*\x}, \x);
+  \node[font=\scriptsize, AnalyticBlue] at (1.25,2.75) {$K_1$}; \node[font=\scriptsize, HighlightOrange] at (-1.2,2.75) {$K_2$};
+  \node[font=\scriptsize, AnalyticBlue] at (3.3,1.4) {$K_1^{-1}$}; \node[font=\scriptsize, HighlightOrange] at (3.3,-1.3) {$K_2^{-1}$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{pitfallbox}[Match Each Piece with Its Own Inverse]
+\(K_1\) goes with \(K_1^{-1}:y=+\sqrt x\), and \(K_2\) goes with \(K_2^{-1}:y=-\sqrt x\). The pair \(K_2\), \(K_1^{-1}\) is
+\err{not symmetric} in \(y=x\): on \(K_1^{-1}\) both coordinates are positive, on \(K_2\) they are not. Gross calls the danger
+``misinterpretation versus non-comprehension'': what misleads us is not what we fail to understand, but what we
+\emph{think} we have understood.
+\end{pitfallbox}
+
+% ------------------------------------------------------------------------------
+\newpage % the side-by-side breakable boxes must start on a fresh page
+\section{Spoken versus Written}
+
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\begin{spokenbox}[Said Aloud, Not on the Boards]
+\begin{itemize}
+  \item the introduction and the closing;
+  \item the clerk who gives change by adding;
+  \item multiplication and division as inverses;
+  \item two elements of \(A\) sent to one element of \(B\) (only a gesture);
+  \item the ``always falling'' invertible curve;
+  \item ``between \(-90^\circ\) and \(+90^\circ\)'' and the answer \(30^\circ\);
+  \item ``isosceles'', ``congruent'', ``\(45^\circ\)'';
+  \item the words \emph{principal values} and \emph{back map}.
+\end{itemize}
+\end{spokenbox}
+\begin{spokenbox}[Written, Not Said]
+The intercepts \((\frac72,0)\), \((0,-7)\), \((-7,0)\), \((0,\frac72)\), and the abbreviation ``Idnt'' for the identity function.
+\end{spokenbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{pitfallbox}[Slips to Correct as You Listen]
+\begin{itemize}
+  \item 18:15 and 32:25: ``a function which is \err{not single-valued}''. He means \geo{not 1-1}: \(y=x^2\) is single-valued.
+  \item 18:15: ``infinitely many \err{functions} whose sine is equal to \(\frac12\)''. He means \geo{angles}.
+  \item 09:17: ``\(f\) is not defined on all of \(B\)''. He means the \geo{inverse}, as he then says.
+  \item 13:24: \(p\) is ``in our \err{image}''. It is in the \geo{range} \([c,d]\); the point is precisely that it is not in the image.
+  \item 28:12: ``invertible, meaning that \(f\) is always rising''. Always falling works too (14:34).
+  \item Board 5 has \err{\(y=\sqrt x=\pm\sqrt x\)}, which is not an identity: \(\sqrt x\) means the non-negative root. The video shows
+        \geo{\((\sqrt x)^2=x\)} and \geo{\((-\sqrt x)^2=x\)} instead.
+\end{itemize}
+\footnotesize Times are those of the segment in which the slip occurs.
+\end{pitfallbox}
+\end{minipage}
+
+\begin{bridgebox}[Added in This Companion (Not in the Lecture)]
+\small
+\begin{itemize}
+  \item \textbf{The algebra of the example,} which Gross skips: \(y=2x-7\iff y+7=2x\iff x=\frac{y+7}{2}\).
+  \item \textbf{Rotate, then flip, in coordinates.} The point \((x,y)\) goes to \((-y,x)\), then to \((y,x)\). The two motions together are
+        therefore the reflection in \(y=x\): segments 15--17 and segment 19 describe the same transformation.
+  \item \textbf{The origin.} With \(K_2:x<0\), the inverse \(K_2^{-1}\) is \(y=-\sqrt x\) for \(x>0\), strictly without the origin,
+        although the drawn curves all start at \(O\).
+  \item \textbf{Two sets of names.} The \emph{Notes} (Chapter III, Section 5) call the halves of \(y=x^2\) \(C_1\), \(C_2\) and their
+        inverses \(K_1\), \(K_2\). The lecture calls the halves \(K_1\), \(K_2\), and uses \(C_1\), \(C_2\) for three different things.
+\end{itemize}
+\end{bridgebox}
+
+% ------------------------------------------------------------------------------
+\section{Glossary of the Lecture's Words}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Word in the audio} & \textbf{Meaning (modern equivalent)} & \textbf{French} \\
+\midrule
+inverse function, \(f^{-1}\) & the function that undoes \(f\); exists when \(f\) is 1-1 and onto & fonction réciproque \\
+switch in emphasis & same statement, other variable put forward & changement de point de vue \\
+paraphrase & another wording of the same statement & reformulation \\
+(in)dependent variable & the output (the input) & variable (in)dépendante \\
+to undo & to return the original input & défaire, annuler l'effet de \\
+identity function & \(I(x)=x\) & fonction identité \\
+onto; 1-1 & surjective; injective & surjective ; injective \\
+always rising (falling) & strictly increasing (decreasing) & strictement croissante (décroissante) \\
+unbroken curve & graph of a continuous function & courbe continue \\
+to double back & to rise and then fall (or the reverse) & rebrousser chemin \\
+discrete variable & isolated pieces of data & variable discrète \\
+multi-valued & several outputs for one input (not a function today) & multivoque, multiforme \\
+to flip, to fold over & to reflect in a line & retourner, replier \\
+mirror images & symmetric with respect to a line & symétriques par rapport à une droite \\
+principal values & values on the piece chosen by convention & détermination principale \\
+inverse sine, \(\sin^{-1}\) & \(\arcsin\), not \(1/\sin\) & arc sinus \\
+to back map & to go from an output to its only input & remonter à l'antécédent \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ------------------------------------------------------------------------------
+\section{Self-Check Before Exercises 1.4.1--1.4.9}
+\begin{itemize}[label=\tickbox]
+  \item I can find the inverse of \(y=2x-7\) and check it in both orders of composition.
+  \item I can draw a graph that is not onto \([c,d]\) and one that is not 1-1, and say what goes wrong with the inverse.
+  \item I can explain why \(y=f(x)\) and \(x=f^{-1}(y)\) are one curve, whereas \(y=f^{-1}(x)\) is another.
+  \item I can prove, with the triangle \(OPQ\), that the two graphs are mirror images in \(y=x\).
+  \item I can say why \(\sin^{-1}\frac12\) needs a convention, and which inverse belongs to the left half of \(y=x^2\).
+\end{itemize}
+\textbf{Next:} Section 5 of Chapter III in the \emph{Modernized Notes}, then the Unit 4 exercises in the
+\emph{Units 3 \& 4 Workbook}. Those closest to this lecture are 1.4.1(c), 1.4.7, 1.4.8 and 1.4.9.
+
+\end{document}

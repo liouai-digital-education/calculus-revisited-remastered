@@ -11,6 +11,7 @@ Les contenus sont en anglais ; une partie de la documentation technique est en f
 |---|---|---|---|---|---|
 | 1 | Analytic Geometry | [YouTube](https://www.youtube.com/watch?v=bhed21AWafU) | [24 scenes](lectures/lecture01/scenes) | [PDF](portfolio/lecture01.pdf) | [Companion](study-materials/pdf/lesson01-companion.pdf), [cheat sheet](study-materials/pdf/lesson01-cheatsheet.pdf) |
 | 2 | Functions | [YouTube](https://www.youtube.com/watch?v=n1voWh7KxxE) | [21 scenes](lectures/lecture02/scenes) | [PDF](portfolio/lecture02.pdf) | [Companion](study-materials/pdf/lesson02-companion.pdf), [cheat sheet](study-materials/pdf/lesson02-cheatsheet.pdf) |
+| 3 | Inverse Functions | [YouTube](https://www.youtube.com/watch?v=L5H1UhIQG5Y) | [23 scenes](lectures/lecture03/scenes) | [PDF](portfolio/lecture03.pdf) | [Companion](study-materials/pdf/lesson03-companion.pdf), [cheat sheet](study-materials/pdf/lesson03-cheatsheet.pdf) |
 
 **Studying on your own?** Start with the [self-study roadmap](study-materials/pdf/self-study-roadmap.pdf).
 
@@ -45,7 +46,7 @@ The project was developed on Windows.
        python scripts/prepare.py 1
 
 3. Render each scene, then copy the result to `lectures/lecture01/renders/segMM.mp4`.
-   Classes are named `Lecture1SegMM` in lecture 1 and `Lecture02SegMM` in lecture 2.
+   Classes are named `Lecture1SegMM` in lecture 1 and `LectureNNSegMM` from lecture 2 on (`Lecture02SegMM`).
 
        python -m manim -qh lectures/lecture01/scenes/seg01.py Lecture1Seg01
 

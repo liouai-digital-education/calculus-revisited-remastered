@@ -55,4 +55,4 @@ NN et MM sont sur deux chiffres. La lecture01 est terminée et sert de référen
   tout ajout qui n'en vient pas (« not in the Notes », ponts remplaçant Thomas).
 - Couleurs : bleu = f / analytique, vert = géométrique, orange = mise en valeur, rouge = erreur.
 - Chaque document doit compiler avec 0 overfull et 0 caractère manquant ; vérifier le rendu.
-- La leçon 1.025 et la leçon 0.000 du study guide ne sont pas couvertes.
+- La leçon 1.025 du study guide (unité 4) est la leçon 03 ; la leçon 0.000 n'est pas couverte.

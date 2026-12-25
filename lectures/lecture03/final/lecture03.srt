@@ -1,0 +1,3015 @@
+1
+00:00:00,000 --> 00:00:03,840
+HERBERT GROSS: Hi, our lecture today is entitled inverse
+
+2
+00:00:03,840 --> 00:00:07,290
+functions, and it's almost what you could call a natural
+
+3
+00:00:07,290 --> 00:00:11,060
+follow-up to our lecture of last time when we talked
+
+4
+00:00:11,060 --> 00:00:14,000
+briefly about 1:1 and onto functions.
+
+5
+00:00:14,000 --> 00:00:16,880
+Inverse functions have a tremendous application as we
+
+6
+00:00:16,880 --> 00:00:22,210
+progress through calculus, but of even more exciting impact
+
+7
+00:00:22,210 --> 00:00:25,100
+is the fact that inverse functions are valuable in
+
+8
+00:00:25,100 --> 00:00:26,120
+their own right.
+
+9
+00:00:26,120 --> 00:00:28,540
+They are a pre-calculus topic.
+
+10
+00:00:28,540 --> 00:00:31,890
+In fact, they appear as early in the curriculum as
+
+11
+00:00:31,890 --> 00:00:34,339
+approximately the first grade.
+
+12
+00:00:34,339 --> 00:00:38,360
+See roughly speaking, inverse functions in plain English,
+
+13
+00:00:38,360 --> 00:00:42,460
+mean that all we've done is made a switch in emphasis.
+
+14
+00:00:42,460 --> 00:00:44,380
+Let's take a look at that.
+
+15
+00:00:44,380 --> 00:00:47,759
+Let's go back roughly to our first grade curriculum when
+
+16
+00:00:47,759 --> 00:00:51,540
+one learns that 2 plus 3 equals 5, or that 5
+
+17
+00:00:51,540 --> 00:00:53,770
+minus 3 equals 2.
+
+18
+00:00:53,770 --> 00:00:57,600
+Both of these statements say the same thing, but with a
+
+19
+00:00:57,600 --> 00:00:59,120
+change in emphasis.
+
+20
+00:00:59,120 --> 00:01:04,800
+It's as if 2 is being emphasized here while 5 is
+
+21
+00:01:04,800 --> 00:01:06,550
+being emphasized here.
+
+22
+00:01:06,550 --> 00:01:08,000
+This is rather interesting you see.
+
+23
+00:01:08,000 --> 00:01:11,520
+For example, in the new mathematics, one talks about
+
+24
+00:01:11,520 --> 00:01:14,310
+subtraction being the inverse of addition.
+
+25
+00:01:14,310 --> 00:01:17,250
+And this is the same inverse that we want to talk about
+
+26
+00:01:17,250 --> 00:01:20,320
+today as it applies to mathematics in general.
+
+27
+00:01:20,320 --> 00:01:23,190
+What do we mean that subtraction is the inverse of addition?
+
+28
+00:01:23,190 --> 00:01:27,570
+It may sound fancy, but all it means is that if you know how
+
+29
+00:01:27,570 --> 00:01:31,430
+to add, if you define subtraction properly, you
+
+30
+00:01:31,430 --> 00:01:33,700
+automatically know how to subtract.
+
+31
+00:01:33,700 --> 00:01:36,690
+And this, of course, is what's prevalent in the old
+
+32
+00:01:36,690 --> 00:01:39,720
+change-making technique of going into a store, making a
+
+33
+00:01:39,720 --> 00:01:42,880
+purchase, paying for the purchase, and when you receive
+
+34
+00:01:42,880 --> 00:01:47,200
+your change, the clerk rarely, if ever, performs subtraction.
+
+35
+00:01:47,200 --> 00:01:50,060
+You may recall that what he does is he adds onto the
+
+36
+00:01:50,060 --> 00:01:53,370
+amount of the purchase the amount necessary to make up
+
+37
+00:01:53,370 --> 00:01:56,230
+the denomination of the bill with which you paid him.
+
+38
+00:01:56,230 --> 00:01:59,900
+In other words, what we're saying here is, for example,
+
+39
+00:01:59,900 --> 00:02:03,690
+that one may think of 5 minus 3 as being what?
+
+40
+00:02:03,690 --> 00:02:09,850
+That number, which must be added onto 3 to give 5.
+
+41
+00:02:09,850 --> 00:02:12,200
+You see, in this sense, subtraction is
+
+42
+00:02:12,200 --> 00:02:13,910
+the inverse of addition.
+
+43
+00:02:13,910 --> 00:02:15,550
+Once we know how to add, we
+
+44
+00:02:15,550 --> 00:02:17,640
+automatically know how to subtract.
+
+45
+00:02:17,640 --> 00:02:19,890
+Now you see, this idea goes with us.
+
+46
+00:02:19,890 --> 00:02:23,230
+We learned that multiplication and division are inverses of
+
+47
+00:02:23,230 --> 00:02:23,940
+one another.
+
+48
+00:02:23,940 --> 00:02:26,980
+And as we go on through higher mathematics, even on the
+
+49
+00:02:26,980 --> 00:02:30,350
+pre-calculus level, we find additional examples of this.
+
+50
+00:02:30,350 --> 00:02:35,120
+For example, when one knows how to use exponents, one
+
+51
+00:02:35,120 --> 00:02:38,010
+automatically knows how to study logarithms.
+
+52
+00:02:38,010 --> 00:02:42,160
+Namely, if y equals the log of x to the base b, this is a
+
+53
+00:02:42,160 --> 00:02:46,110
+synonym for saying that b to the y equals x.
+
+54
+00:02:46,110 --> 00:02:48,140
+And what is the basic difference between these two
+
+55
+00:02:48,140 --> 00:02:49,050
+statements?
+
+56
+00:02:49,050 --> 00:02:51,950
+They are paraphrases of one another.
+
+57
+00:02:51,950 --> 00:02:55,940
+In one case it seems that the number y is being emphasized
+
+58
+00:02:55,940 --> 00:02:58,410
+and in the other case it's the number x that's being
+
+59
+00:02:58,410 --> 00:03:00,390
+emphasized.
+
+60
+00:03:00,390 --> 00:03:04,239
+And as in the case of most examples of paraphrasing,
+
+61
+00:03:04,239 --> 00:03:08,750
+which of the two forms we use depends on what problem it is
+
+62
+00:03:08,750 --> 00:03:10,350
+that we're trying to solve.
+
+63
+00:03:10,350 --> 00:03:13,739
+In other words, if we know one of these two, then we
+
+64
+00:03:13,739 --> 00:03:17,040
+automatically can study the other in terms of the one with
+
+65
+00:03:17,040 --> 00:03:18,680
+which we feel more familiar.
+
+66
+00:03:18,680 --> 00:03:22,200
+This, of course, continues when one gets to trigonometry
+
+67
+00:03:22,200 --> 00:03:24,110
+and studies the so-called inverse
+
+68
+00:03:24,110 --> 00:03:25,610
+trigonometric functions.
+
+69
+00:03:25,610 --> 00:03:29,060
+If y equals the inverse sine of x that's the same thing as
+
+70
+00:03:29,060 --> 00:03:31,620
+saying that x equals sine y.
+
+71
+00:03:31,620 --> 00:03:33,710
+Again, what is the basic difference?
+
+72
+00:03:33,710 --> 00:03:37,360
+In one case, it seems that y is being emphasized.
+
+73
+00:03:37,360 --> 00:03:40,710
+In the other case, it's x that's being emphasized.
+
+74
+00:03:40,710 --> 00:03:45,460
+In terms of the usual calculus jargon of independent variable
+
+75
+00:03:45,460 --> 00:03:48,150
+versus dependent variable it appears that what?
+
+76
+00:03:48,150 --> 00:03:51,618
+In one case, x is the independent variable, y the
+
+77
+00:03:51,618 --> 00:03:52,790
+dependent variable.
+
+78
+00:03:52,790 --> 00:03:56,670
+In the other case, y is the independent variable, x the
+
+79
+00:03:56,670 --> 00:03:58,130
+dependent variable.
+
+80
+00:03:58,130 --> 00:04:02,630
+To generalize this result what we're saying is simply this.
+
+81
+00:04:02,630 --> 00:04:07,520
+If y equals f of x, you see where y is being emphasized,
+
+82
+00:04:07,520 --> 00:04:08,949
+the dependent variable.
+
+83
+00:04:08,949 --> 00:04:13,560
+If we wish to switch the emphasis, then we write x
+
+84
+00:04:13,560 --> 00:04:17,070
+equals f inverse of y.
+
+85
+00:04:17,070 --> 00:04:20,630
+This is read f inverse of y and it's the function which in
+
+86
+00:04:20,630 --> 00:04:23,530
+a sense, inverts the roles of x and y.
+
+87
+00:04:23,530 --> 00:04:26,320
+Let's see what this means more explicitly in terms of a
+
+88
+00:04:26,320 --> 00:04:28,440
+particular example.
+
+89
+00:04:28,440 --> 00:04:31,000
+Let's suppose that we're given the equation y
+
+90
+00:04:31,000 --> 00:04:32,820
+equals 2x minus 7.
+
+91
+00:04:32,820 --> 00:04:37,010
+Or to represent this somewhat more abstractly, y equals f of
+
+92
+00:04:37,010 --> 00:04:40,580
+x where f of x is 2x minus 7.
+
+93
+00:04:40,580 --> 00:04:42,650
+Now you see, without mentioning the word inverse
+
+94
+00:04:42,650 --> 00:04:45,750
+function, it turns out that early in our high school
+
+95
+00:04:45,750 --> 00:04:49,420
+career we were finding inverse functions as soon as, for
+
+96
+00:04:49,420 --> 00:04:53,530
+example, someone were to give us this problem and say solve
+
+97
+00:04:53,530 --> 00:04:55,940
+for x in terms of y.
+
+98
+00:04:55,940 --> 00:04:58,420
+Solve for x in terms of y.
+
+99
+00:04:58,420 --> 00:05:04,600
+You see, if we solve for x in terms of y, we now have what?
+
+100
+00:05:04,600 --> 00:05:06,270
+x is being emphasized.
+
+101
+00:05:06,270 --> 00:05:08,720
+These two statements tell us the same thing.
+
+102
+00:05:08,720 --> 00:05:12,420
+But now we write what? x equals f inverse of y.
+
+103
+00:05:12,420 --> 00:05:16,699
+And f inverse of y is just y plus 7 over 2.
+
+104
+00:05:16,699 --> 00:05:20,270
+Notice again the connection between f inverse and f.
+
+105
+00:05:20,270 --> 00:05:22,240
+How one undoes the other.
+
+106
+00:05:22,240 --> 00:05:25,020
+In terms of our function machine idea, what we're
+
+107
+00:05:25,020 --> 00:05:30,150
+saying is we may visualize the f machine whereby the input is
+
+108
+00:05:30,150 --> 00:05:34,000
+x and the output will be twice x minus 7.
+
+109
+00:05:34,000 --> 00:05:36,200
+In other words, the output will always be twice
+
+110
+00:05:36,200 --> 00:05:38,240
+the input minus 7.
+
+111
+00:05:38,240 --> 00:05:41,770
+Now the question that comes up is, suppose we reverse the
+
+112
+00:05:41,770 --> 00:05:44,380
+roles of the output and the input.
+
+113
+00:05:44,380 --> 00:05:50,340
+In other words, suppose now we let the input be y, what will
+
+114
+00:05:50,340 --> 00:05:51,940
+the output be?
+
+115
+00:05:51,940 --> 00:05:55,220
+If we reverse the terminal so to speak, what we have shown
+
+116
+00:05:55,220 --> 00:05:58,830
+is that now the f inverse machine would be what?
+
+117
+00:05:58,830 --> 00:06:03,180
+The input is y, the output is y plus 7 over 2.
+
+118
+00:06:03,180 --> 00:06:05,449
+And by the way, a question that we shall come back to
+
+119
+00:06:05,449 --> 00:06:08,860
+very shortly that plays a rather important role here and
+
+120
+00:06:08,860 --> 00:06:11,520
+which I'll emphasize from another point of view is that
+
+121
+00:06:11,520 --> 00:06:16,220
+if you get into the idea of always wanting to call the
+
+122
+00:06:16,220 --> 00:06:19,890
+input x and the output y, which is how we get geared to
+
+123
+00:06:19,890 --> 00:06:22,910
+do things in terms of calculus.
+
+124
+00:06:22,910 --> 00:06:27,210
+x is always the horizontal axis, y the vertical axis, and
+
+125
+00:06:27,210 --> 00:06:29,900
+we always agree to plot the independent
+
+126
+00:06:29,900 --> 00:06:31,340
+variable along the x-axis.
+
+127
+00:06:31,340 --> 00:06:34,020
+In other words, the input along the x-axis, the output
+
+128
+00:06:34,020 --> 00:06:35,300
+along the y-axis.
+
+129
+00:06:35,300 --> 00:06:39,140
+Then the question is, could we have called this x and called
+
+130
+00:06:39,140 --> 00:06:41,590
+this x plus 7 over 2?
+
+131
+00:06:41,590 --> 00:06:44,260
+And we'll go with this in more detail in a little while.
+
+132
+00:06:44,260 --> 00:06:48,420
+But obviously, what we call the name of the input should
+
+133
+00:06:48,420 --> 00:06:51,160
+not affect how the machine behaves.
+
+134
+00:06:51,160 --> 00:06:54,650
+By the way, as a little aside, I thought it might be
+
+135
+00:06:54,650 --> 00:06:58,880
+interesting to show why we use such notation as f inverse.
+
+136
+00:06:58,880 --> 00:07:00,380
+f to the minus 1.
+
+137
+00:07:00,380 --> 00:07:01,949
+It's rather interesting here.
+
+138
+00:07:01,949 --> 00:07:07,100
+Let's suppose we let a number go into the f machine.
+
+139
+00:07:07,100 --> 00:07:08,590
+Call that number c.
+
+140
+00:07:08,590 --> 00:07:11,900
+Notice that any number that goes into the f machine has as
+
+141
+00:07:11,900 --> 00:07:16,250
+its output twice that number minus 7.
+
+142
+00:07:16,250 --> 00:07:21,250
+Suppose we now let that number be the input of the f inverse
+
+143
+00:07:21,250 --> 00:07:24,730
+machine, what does the f inverse machine do?
+
+144
+00:07:24,730 --> 00:07:32,810
+It adds 7 onto any input and then divides that result by 2.
+
+145
+00:07:32,810 --> 00:07:37,200
+In other words, if we now run 2c minus 7 through the f
+
+146
+00:07:37,200 --> 00:07:43,140
+inverse machine, we have 2c minus 7 plus 7
+
+147
+00:07:43,140 --> 00:07:46,260
+over 2 equals c.
+
+148
+00:07:46,260 --> 00:07:50,040
+In other words, notice how the f inverse machine
+
+149
+00:07:50,040 --> 00:07:52,200
+undoes the f machine.
+
+150
+00:07:52,200 --> 00:07:56,150
+If we wanted to use the language of last time in terms
+
+151
+00:07:56,150 --> 00:08:00,030
+of composition of functions, what we do is what?
+
+152
+00:08:00,030 --> 00:08:06,759
+What we're saying is that if you combine f followed by f
+
+153
+00:08:06,759 --> 00:08:12,759
+inverse, f inverse following f, that that gives you what we
+
+154
+00:08:12,759 --> 00:08:16,780
+can call the identity function.
+
+155
+00:08:16,780 --> 00:08:18,180
+The identity function.
+
+156
+00:08:18,180 --> 00:08:23,090
+Namely, if the input is c, the output will again be c.
+
+157
+00:08:23,090 --> 00:08:30,390
+In other words, f inverse of f of c is just c back again.
+
+158
+00:08:30,390 --> 00:08:33,870
+In a similar way, notice that we can reverse these roles.
+
+159
+00:08:33,870 --> 00:08:37,070
+We saw last time that composition of functions
+
+160
+00:08:37,070 --> 00:08:39,400
+depends on which order you combine the functions.
+
+161
+00:08:39,400 --> 00:08:43,280
+But notice that if you run d through the f inverse machine,
+
+162
+00:08:43,280 --> 00:08:46,250
+the output will be d plus 7 over 2.
+
+163
+00:08:46,250 --> 00:08:49,680
+If this becomes the input of the f machine, remember what
+
+164
+00:08:49,680 --> 00:08:51,070
+the f machine does.
+
+165
+00:08:51,070 --> 00:08:53,520
+It doubles the input and subtracts 7.
+
+166
+00:08:56,260 --> 00:09:01,970
+In other words, again, f of f inverse of d
+
+167
+00:09:01,970 --> 00:09:04,030
+gives me d back again.
+
+168
+00:09:04,030 --> 00:09:07,380
+In other words, in terms of composition of functions, f
+
+169
+00:09:07,380 --> 00:09:10,980
+followed by f inverse or f inverse followed by f is what
+
+170
+00:09:10,980 --> 00:09:13,300
+we call the identity function.
+
+171
+00:09:13,300 --> 00:09:16,000
+That one is truly the inverse of the other from that
+
+172
+00:09:16,000 --> 00:09:17,530
+particular point of view.
+
+173
+00:09:17,530 --> 00:09:20,900
+However, let's correlate what we're talking about now with
+
+174
+00:09:20,900 --> 00:09:23,740
+the circle diagrams that we used in our last lecture.
+
+175
+00:09:27,460 --> 00:09:30,980
+You see, first of all, let's recall that unless our
+
+176
+00:09:30,980 --> 00:09:35,050
+function is both 1:1 and onto, we do not
+
+177
+00:09:35,050 --> 00:09:36,910
+have an inverse function.
+
+178
+00:09:36,910 --> 00:09:42,270
+Namely, for example, if our function had not been onto,
+
+179
+00:09:42,270 --> 00:09:43,580
+then when we--
+
+180
+00:09:43,580 --> 00:09:44,680
+see, here's the idea again.
+
+181
+00:09:44,680 --> 00:09:46,180
+Let me make sure this is clear.
+
+182
+00:09:46,180 --> 00:09:50,050
+To get an inverse function, essentially all we do is this.
+
+183
+00:09:50,050 --> 00:09:53,460
+If f is a function from A to B, the inverse function is
+
+184
+00:09:53,460 --> 00:09:57,310
+defined by reversing the input and the output.
+
+185
+00:09:57,310 --> 00:10:01,110
+Which means in terms of this diagram, we reverse the sense
+
+186
+00:10:01,110 --> 00:10:02,120
+of our arrows.
+
+187
+00:10:02,120 --> 00:10:05,210
+We reverse which end the arrowhead goes on.
+
+188
+00:10:05,210 --> 00:10:08,270
+And what we're saying is, if we had a function from A to B,
+
+189
+00:10:08,270 --> 00:10:11,640
+which was not onto, then you see when we reverse the
+
+190
+00:10:11,640 --> 00:10:15,650
+arrowheads, f is not defined on all of b.
+
+191
+00:10:15,650 --> 00:10:19,640
+In other words, the domain of f, the domain of the inverse
+
+192
+00:10:19,640 --> 00:10:22,660
+function, would not exist because it would not be
+
+193
+00:10:22,660 --> 00:10:24,270
+defined on all of B.
+
+194
+00:10:24,270 --> 00:10:29,160
+Secondly, if two different elements of A went into the
+
+195
+00:10:29,160 --> 00:10:32,620
+same element of B when we reversed the arrowheads, the
+
+196
+00:10:32,620 --> 00:10:35,350
+resulting function would not be single-valued.
+
+197
+00:10:35,350 --> 00:10:38,670
+And hence, in terms of modern mathematics, it would not be a
+
+198
+00:10:38,670 --> 00:10:41,460
+well defined function.
+
+199
+00:10:41,460 --> 00:10:45,070
+So in other words, for the inverse to exist it must be
+
+200
+00:10:45,070 --> 00:10:49,370
+that the original function is both 1:1 and onto.
+
+201
+00:10:49,370 --> 00:10:52,570
+And as an example of that, this is what this diagram here
+
+202
+00:10:52,570 --> 00:10:53,560
+represents.
+
+203
+00:10:53,560 --> 00:10:55,920
+And to make sure that we can read this all right, I have
+
+204
+00:10:55,920 --> 00:10:59,220
+singled out a typical element of capital A, a typical
+
+205
+00:10:59,220 --> 00:11:02,520
+element of capital B. Remember what our notation is.
+
+206
+00:11:02,520 --> 00:11:06,170
+The notation is that f of a equals b.
+
+207
+00:11:06,170 --> 00:11:08,890
+That the image of a under f is b.
+
+208
+00:11:08,890 --> 00:11:12,480
+And to use that in terms of the inverse language, if I
+
+209
+00:11:12,480 --> 00:11:15,120
+called g the function that I get when I reversed the
+
+210
+00:11:15,120 --> 00:11:17,920
+arrowheads, g of b equals a.
+
+211
+00:11:17,920 --> 00:11:20,650
+And g is what I'm calling f inverse.
+
+212
+00:11:20,650 --> 00:11:24,980
+By way of further review, the domain of f is equal to the
+
+213
+00:11:24,980 --> 00:11:26,560
+image of f inverse.
+
+214
+00:11:26,560 --> 00:11:29,530
+And that's A. The image of f is the same as
+
+215
+00:11:29,530 --> 00:11:31,600
+the domain of f inverse.
+
+216
+00:11:31,600 --> 00:11:32,960
+And that's B.
+
+217
+00:11:32,960 --> 00:11:35,080
+And now, what the question is, is this.
+
+218
+00:11:35,080 --> 00:11:38,630
+Notice that as long as you want to use the same diagram,
+
+219
+00:11:38,630 --> 00:11:42,960
+all we have to do to express f inverse in terms of f is sort
+
+220
+00:11:42,960 --> 00:11:45,130
+of to reverse the arrowheads.
+
+221
+00:11:45,130 --> 00:11:48,930
+The question that comes up is, suppose you insist that the
+
+222
+00:11:48,930 --> 00:11:51,330
+domain be listed first.
+
+223
+00:11:51,330 --> 00:11:54,810
+In other words, when we're going to talk about g or f
+
+224
+00:11:54,810 --> 00:11:59,670
+inverse in this case, that's a function from B to A. So why
+
+225
+00:11:59,670 --> 00:12:01,500
+don't we list B first
+
+226
+00:12:01,500 --> 00:12:03,420
+And you see again, we can do this.
+
+227
+00:12:03,420 --> 00:12:07,830
+Here are the elements of B, here are the elements of A.
+
+228
+00:12:07,830 --> 00:12:12,030
+And all we have to do is see what happens over here.
+
+229
+00:12:12,030 --> 00:12:15,290
+For example, if we come back to here notice that the first
+
+230
+00:12:15,290 --> 00:12:20,610
+element listed in B comes from the third element listed in A.
+
+231
+00:12:20,610 --> 00:12:24,900
+So when I make up the inverse function, I just capitalize on
+
+232
+00:12:24,900 --> 00:12:27,520
+this by writing the same thing.
+
+233
+00:12:27,520 --> 00:12:29,070
+The only problem is--
+
+234
+00:12:29,070 --> 00:12:31,210
+and this is going to become a crucial one--
+
+235
+00:12:31,210 --> 00:12:34,660
+is the fact that if somehow or other you couldn't see these
+
+236
+00:12:34,660 --> 00:12:38,420
+labels, if you couldn't see these labels and all you knew
+
+237
+00:12:38,420 --> 00:12:40,950
+was that the first set was called the domain and the
+
+238
+00:12:40,950 --> 00:12:42,870
+second set was called the image.
+
+239
+00:12:42,870 --> 00:12:47,540
+If you now looked at these two functions, you see they
+
+240
+00:12:47,540 --> 00:12:50,250
+wouldn't look anything at all alike.
+
+241
+00:12:50,250 --> 00:12:53,690
+In other words, f and f inverse, while not independent
+
+242
+00:12:53,690 --> 00:12:56,110
+of one another, do look quite different.
+
+243
+00:12:56,110 --> 00:13:00,150
+For example, notice that f inverse causes the first two
+
+244
+00:13:00,150 --> 00:13:03,100
+elements in here to sort of crisscross as they have
+
+245
+00:13:03,100 --> 00:13:06,850
+images, and the second two elements of here crisscross.
+
+246
+00:13:06,850 --> 00:13:10,650
+Notice though in terms of f, it's the second and third that
+
+247
+00:13:10,650 --> 00:13:14,350
+crisscross and the first and fourth that don't intersect at
+
+248
+00:13:14,350 --> 00:13:14,840
+all this way.
+
+249
+00:13:14,840 --> 00:13:18,350
+In other words, if you look at this curve or this diagram and
+
+250
+00:13:18,350 --> 00:13:21,650
+compare it with this diagram, notice that there is a
+
+251
+00:13:21,650 --> 00:13:24,580
+difference in what seems to be going on.
+
+252
+00:13:24,580 --> 00:13:27,120
+Well again, this is quite abstract.
+
+253
+00:13:27,120 --> 00:13:30,800
+Let's try to relate this as much as possible to the
+
+254
+00:13:30,800 --> 00:13:34,560
+language of calculus and our coordinate geometry graphing
+
+255
+00:13:34,560 --> 00:13:35,570
+techniques.
+
+256
+00:13:35,570 --> 00:13:39,860
+To begin with, let's suppose that we have a function f
+
+257
+00:13:39,860 --> 00:13:43,470
+whose domain is the closed interval from a to b and whose
+
+258
+00:13:43,470 --> 00:13:47,170
+range is the closed interval from c to d.
+
+259
+00:13:47,170 --> 00:13:50,080
+And the question that we'd like to raise is, under what
+
+260
+00:13:50,080 --> 00:13:53,360
+conditions will f possess an inverse function?
+
+261
+00:13:53,360 --> 00:13:54,710
+What does onto mean?
+
+262
+00:13:54,710 --> 00:13:57,640
+What does 1:1 mean and things of this type?
+
+263
+00:13:57,640 --> 00:14:00,500
+Well, the first thing I'd like to point out is that if the
+
+264
+00:14:00,500 --> 00:14:04,560
+graph y equals f of x looks something like this.
+
+265
+00:14:04,560 --> 00:14:07,470
+See, notice that the domain is from a to b.
+
+266
+00:14:07,470 --> 00:14:10,190
+The image is from c to d.
+
+267
+00:14:10,190 --> 00:14:13,380
+Notice the fact that we have a break in the curve over here,
+
+268
+00:14:13,380 --> 00:14:16,250
+tells us that our function is not onto.
+
+269
+00:14:16,250 --> 00:14:21,510
+Namely, given this number p, which is in our image between
+
+270
+00:14:21,510 --> 00:14:24,780
+c and d, there is no element of the domain
+
+271
+00:14:24,780 --> 00:14:26,500
+that maps into p.
+
+272
+00:14:26,500 --> 00:14:29,870
+So, in other words, if there is a break in the curve, the
+
+273
+00:14:29,870 --> 00:14:31,730
+function is not onto and hence, it
+
+274
+00:14:31,730 --> 00:14:34,580
+will not have an inverse.
+
+275
+00:14:34,580 --> 00:14:37,310
+Now suppose there is no break in the curve.
+
+276
+00:14:37,310 --> 00:14:40,650
+Let's suppose now that the curve doubles back.
+
+277
+00:14:40,650 --> 00:14:43,010
+It comes up and doubles back.
+
+278
+00:14:43,010 --> 00:14:46,810
+Now what my claim is is that the function will not be 1:1.
+
+279
+00:14:46,810 --> 00:14:48,550
+Well, how can we see that?
+
+280
+00:14:48,550 --> 00:14:51,880
+Pick any part where the curve doubles back, pick a point
+
+281
+00:14:51,880 --> 00:14:54,880
+like this in that range.
+
+282
+00:14:54,880 --> 00:14:56,540
+Call that point q.
+
+283
+00:14:56,540 --> 00:15:01,070
+Noticed that q is in the proper range of f now.
+
+284
+00:15:01,070 --> 00:15:03,370
+y equals f of x.
+
+285
+00:15:03,370 --> 00:15:07,970
+Now the question is, given the y value of q, are there any
+
+286
+00:15:07,970 --> 00:15:11,190
+x-values that map into q under y?
+
+287
+00:15:11,190 --> 00:15:13,410
+And the answer is yes, there are.
+
+288
+00:15:13,410 --> 00:15:16,340
+In fact, there are more than one.
+
+289
+00:15:16,340 --> 00:15:21,610
+Namely, notice that both f of x1 and f of x2 equal q.
+
+290
+00:15:21,610 --> 00:15:26,730
+In other words, in this case, f of x1 equals f of x2, even
+
+291
+00:15:26,730 --> 00:15:30,860
+though x1 is unequal to x2.
+
+292
+00:15:30,860 --> 00:15:33,870
+That means that this function is not 1:1.
+
+293
+00:15:33,870 --> 00:15:37,330
+And because it's not 1:1, it doesn't have a well defined
+
+294
+00:15:37,330 --> 00:15:39,000
+inverse function.
+
+295
+00:15:39,000 --> 00:15:42,410
+Well, putting these two cases together, what it means for
+
+296
+00:15:42,410 --> 00:15:45,050
+the function to be onto, what it means for the function to
+
+297
+00:15:45,050 --> 00:15:50,650
+be 1:1, it turns out that if our curve is unbroken, then
+
+298
+00:15:50,650 --> 00:15:55,090
+the only way our function can have an inverse function is
+
+299
+00:15:55,090 --> 00:15:59,130
+that the curve must either always be rising or always be
+
+300
+00:15:59,130 --> 00:16:02,260
+falling, and it can't have a break in it.
+
+301
+00:16:02,260 --> 00:16:05,800
+And by the way, as an aside, let me point out here the
+
+302
+00:16:05,800 --> 00:16:08,530
+difference between a continuous variable--
+
+303
+00:16:08,530 --> 00:16:12,100
+meaning one that's defined on a whole interval--
+
+304
+00:16:12,100 --> 00:16:13,380
+and a discrete variable--
+
+305
+00:16:13,380 --> 00:16:15,810
+meaning where you get isolated pieces of data.
+
+306
+00:16:15,810 --> 00:16:20,130
+Notice, for example, if you plot y versus x the way we do
+
+307
+00:16:20,130 --> 00:16:23,260
+in a lab experiment where for a particular value of x, you
+
+308
+00:16:23,260 --> 00:16:24,950
+measure a value of y.
+
+309
+00:16:24,950 --> 00:16:30,450
+Notice that the data can double back without the
+
+310
+00:16:30,450 --> 00:16:33,630
+function being multi-valued.
+
+311
+00:16:33,630 --> 00:16:36,330
+In other words, notice for example, that even though the
+
+312
+00:16:36,330 --> 00:16:37,889
+curve doubles back here--
+
+313
+00:16:37,889 --> 00:16:39,340
+I can't call it a curve.
+
+314
+00:16:39,340 --> 00:16:40,840
+The data doubles back.
+
+315
+00:16:40,840 --> 00:16:44,649
+Notice, for example, that no two different pieces of data
+
+316
+00:16:44,649 --> 00:16:46,770
+have the same y-coordinate.
+
+317
+00:16:46,770 --> 00:16:50,540
+In other words, given this point here as being q, there
+
+318
+00:16:50,540 --> 00:16:53,060
+is only one piece of data that has its
+
+319
+00:16:53,060 --> 00:16:55,099
+y-coordinate equal to q.
+
+320
+00:16:55,099 --> 00:16:59,350
+However, of course, keep in mind it is possible that
+
+321
+00:16:59,350 --> 00:17:02,110
+another piece of data will have the same coordinate.
+
+322
+00:17:02,110 --> 00:17:05,220
+All I'm saying is that the idea of whether the curve
+
+323
+00:17:05,220 --> 00:17:08,910
+always has to be rising or falling certainly depends on
+
+324
+00:17:08,910 --> 00:17:10,900
+whether you have a continuous curve or not.
+
+325
+00:17:10,900 --> 00:17:15,600
+Well, again, let's continue on with what inverse functions
+
+326
+00:17:15,600 --> 00:17:16,810
+are all about.
+
+327
+00:17:16,810 --> 00:17:20,750
+You see, this comes up with our whole idea of why do we
+
+328
+00:17:20,750 --> 00:17:24,450
+make fun or why do we minimize single-valued
+
+329
+00:17:24,450 --> 00:17:26,550
+functions in calculus?
+
+330
+00:17:26,550 --> 00:17:30,160
+And the answer is that single-valued--
+
+331
+00:17:30,160 --> 00:17:30,630
+I'm sorry.
+
+332
+00:17:30,630 --> 00:17:34,270
+Why do we always stick to single-valued functions and do
+
+333
+00:17:34,270 --> 00:17:36,280
+away with multi-valued functions?
+
+334
+00:17:36,280 --> 00:17:39,190
+And the answer is if you have a smooth curve, we can always
+
+335
+00:17:39,190 --> 00:17:42,680
+break down a multi-valued function into a union of
+
+336
+00:17:42,680 --> 00:17:44,150
+single-valued functions.
+
+337
+00:17:44,150 --> 00:17:48,020
+For example, if we take the curve c here as being y equals
+
+338
+00:17:48,020 --> 00:17:50,460
+f of x, which plots like this.
+
+339
+00:17:50,460 --> 00:17:55,420
+Notice if I take the points at which I have vertical tangents
+
+340
+00:17:55,420 --> 00:17:57,750
+and break the curve up at those particular points.
+
+341
+00:17:57,750 --> 00:17:59,280
+In this case, I'll get what curves?
+
+342
+00:17:59,280 --> 00:18:01,690
+c1, c2, and c3.
+
+343
+00:18:01,690 --> 00:18:06,850
+Notice that c is the union of c1, c2, and c3, but that each
+
+344
+00:18:06,850 --> 00:18:13,100
+of the curves c1, c2, and c3 are either always rising or
+
+345
+00:18:13,100 --> 00:18:14,720
+always falling.
+
+346
+00:18:14,720 --> 00:18:20,500
+In a similar way, when we have a function which doubles
+
+347
+00:18:20,500 --> 00:18:24,440
+back-- and by the way, notice what the connection is between
+
+348
+00:18:24,440 --> 00:18:27,650
+multi-valued and not 1:1.
+
+349
+00:18:27,650 --> 00:18:30,890
+You see, notice that in terms of a function versus its
+
+350
+00:18:30,890 --> 00:18:36,820
+inverse function idea, that if a function is multi-valued the
+
+351
+00:18:36,820 --> 00:18:40,920
+inverse function cannot be 1:1.
+
+352
+00:18:40,920 --> 00:18:43,740
+In other words, the idea being that when you interchange the
+
+353
+00:18:43,740 --> 00:18:48,320
+domain and the range, sort of the curve flips over idea, all
+
+354
+00:18:48,320 --> 00:18:50,440
+I want you to see here is that what?
+
+355
+00:18:50,440 --> 00:18:54,500
+If you're given a function which is not single-valued, if
+
+356
+00:18:54,500 --> 00:18:57,740
+we take the points at which horizontal tangents occur and
+
+357
+00:18:57,740 --> 00:19:04,760
+break down the curve like this, we can break the curve
+
+358
+00:19:04,760 --> 00:19:08,620
+down into a union of 1:1 functions.
+
+359
+00:19:08,620 --> 00:19:11,720
+The hardship being of course, that when you start with a
+
+360
+00:19:11,720 --> 00:19:14,680
+point like this, analytically speaking, it's rather
+
+361
+00:19:14,680 --> 00:19:17,950
+difficult unless you invent some scheme to know which of
+
+362
+00:19:17,950 --> 00:19:22,120
+the points here you want to single out.
+
+363
+00:19:22,120 --> 00:19:24,870
+In terms of our previous experience, it's sort of like
+
+364
+00:19:24,870 --> 00:19:28,100
+saying to a person, I am thinking of the angle whose
+
+365
+00:19:28,100 --> 00:19:29,600
+sine is 1/2.
+
+366
+00:19:29,600 --> 00:19:32,790
+There are, you see, infinitely many functions whose sine is
+
+367
+00:19:32,790 --> 00:19:34,540
+equal to 1/2.
+
+368
+00:19:34,540 --> 00:19:37,990
+Of course if we say to the person, I am thinking of the
+
+369
+00:19:37,990 --> 00:19:41,980
+angle whose sine is 1/2 and the angle is between minus 90
+
+370
+00:19:41,980 --> 00:19:46,470
+degrees and plus 90 degrees, then the only possible answer
+
+371
+00:19:46,470 --> 00:19:48,830
+is the angle must be 30 degrees.
+
+372
+00:19:48,830 --> 00:19:51,520
+But notice that when you have a function which is not
+
+373
+00:19:51,520 --> 00:19:54,200
+single-valued, the inverse will be a
+
+374
+00:19:54,200 --> 00:19:55,470
+multi-valued function.
+
+375
+00:19:55,470 --> 00:19:57,960
+And we'll talk more about that in a little while.
+
+376
+00:19:57,960 --> 00:20:01,120
+Again, I just want to keep this shotgun approach going on
+
+377
+00:20:01,120 --> 00:20:05,060
+just what an inverse function is in relationship to the
+
+378
+00:20:05,060 --> 00:20:06,340
+function itself.
+
+379
+00:20:06,340 --> 00:20:09,560
+Again, let's look at this more abstractly.
+
+380
+00:20:09,560 --> 00:20:12,490
+Here I have drawn a curve which is
+
+381
+00:20:12,490 --> 00:20:14,730
+continuous and always rising.
+
+382
+00:20:14,730 --> 00:20:17,670
+So I can talk about the inverse function.
+
+383
+00:20:17,670 --> 00:20:20,490
+If the equation is y equals f of x, the
+
+384
+00:20:20,490 --> 00:20:21,890
+inverse is written what?
+
+385
+00:20:21,890 --> 00:20:24,390
+x equals f inverse y.
+
+386
+00:20:24,390 --> 00:20:27,700
+And if this seems a little bit too abstract for you, think of
+
+387
+00:20:27,700 --> 00:20:30,040
+a concrete representation.
+
+388
+00:20:30,040 --> 00:20:32,380
+Suppose the curve happened to represent y
+
+389
+00:20:32,380 --> 00:20:34,350
+equals 10 to the x.
+
+390
+00:20:34,350 --> 00:20:36,960
+Then another way of saying the same thing would be
+
+391
+00:20:36,960 --> 00:20:39,080
+x equals log y.
+
+392
+00:20:39,080 --> 00:20:41,380
+The convention of course here being that you don't usually
+
+393
+00:20:41,380 --> 00:20:42,780
+write base 10.
+
+394
+00:20:42,780 --> 00:20:44,630
+But we won't worry about that.
+
+395
+00:20:44,630 --> 00:20:45,860
+You see, this is what?
+
+396
+00:20:45,860 --> 00:20:51,280
+Two different ways of expressing the same curve.
+
+397
+00:20:51,280 --> 00:20:55,990
+Whether I write y equals f of x or x equals f inverse y, I
+
+398
+00:20:55,990 --> 00:20:58,790
+have the same curve this way.
+
+399
+00:20:58,790 --> 00:21:02,160
+In terms of our arrows, you see what I'm saying is, if I
+
+400
+00:21:02,160 --> 00:21:06,540
+start with x1, by going this way, my function determines
+
+401
+00:21:06,540 --> 00:21:08,470
+the output y1.
+
+402
+00:21:08,470 --> 00:21:13,220
+Inversely, if I start with y1 and reverse the arrows, I wind
+
+403
+00:21:13,220 --> 00:21:14,610
+up with x1.
+
+404
+00:21:14,610 --> 00:21:17,920
+Again, the basic difference being as to which of the two
+
+405
+00:21:17,920 --> 00:21:20,080
+variables is being emphasized.
+
+406
+00:21:20,080 --> 00:21:23,690
+What the real problem is, is that most people say look it.
+
+407
+00:21:23,690 --> 00:21:26,080
+I'm not used to studying curves this way.
+
+408
+00:21:26,080 --> 00:21:29,780
+I'm not used to looking at the input being along the vertical
+
+409
+00:21:29,780 --> 00:21:33,600
+axis and the output along the horizontal axis according to
+
+410
+00:21:33,600 --> 00:21:35,640
+the way I've been trained when we're
+
+411
+00:21:35,640 --> 00:21:37,530
+studying the inverse function.
+
+412
+00:21:37,530 --> 00:21:41,420
+In other words, when y is the input, aren't we used to
+
+413
+00:21:41,420 --> 00:21:45,920
+having y over here and then plotting the
+
+414
+00:21:45,920 --> 00:21:48,230
+output along this axis?
+
+415
+00:21:48,230 --> 00:21:51,320
+In other words, the question is given this graph, how do
+
+416
+00:21:51,320 --> 00:21:54,020
+you arrive at this one?
+
+417
+00:21:54,020 --> 00:21:57,230
+You see, somehow or other, let's observe that if all you
+
+418
+00:21:57,230 --> 00:22:00,770
+did was switch your orientation and say let me
+
+419
+00:22:00,770 --> 00:22:04,670
+switch this by 90 degrees, notice that we would be in a
+
+420
+00:22:04,670 --> 00:22:05,860
+little bit of trouble.
+
+421
+00:22:05,860 --> 00:22:09,010
+In other words, if we start with this kind of a set up and
+
+422
+00:22:09,010 --> 00:22:13,570
+we say, let's rotate through a positive 90 degrees.
+
+423
+00:22:13,570 --> 00:22:16,710
+Notice now what we would wind up with is what?
+
+424
+00:22:16,710 --> 00:22:20,950
+Our x-axis would be the way we want it, but the y-axis would
+
+425
+00:22:20,950 --> 00:22:24,400
+now have the opposite sense of what we usually want our input
+
+426
+00:22:24,400 --> 00:22:25,680
+axis to look like.
+
+427
+00:22:25,680 --> 00:22:29,620
+So after we rotate through 90 degrees, it would seem that
+
+428
+00:22:29,620 --> 00:22:31,340
+the next step is to do what?
+
+429
+00:22:33,980 --> 00:22:39,970
+Flip with respect to the x-axis.
+
+430
+00:22:39,970 --> 00:22:41,910
+That means fold this thing over.
+
+431
+00:22:41,910 --> 00:22:46,440
+In other words, a 90 degree rotation followed by a folding
+
+432
+00:22:46,440 --> 00:22:52,620
+over gives me the orientation if I insist that the input has
+
+433
+00:22:52,620 --> 00:22:59,200
+to be along the horizontal axis and the output along the
+
+434
+00:22:59,200 --> 00:23:00,160
+vertical axis.
+
+435
+00:23:00,160 --> 00:23:02,960
+What I want you to also notice though, is that if we don't
+
+436
+00:23:02,960 --> 00:23:07,170
+insist on this, there is no reason why we have to use two
+
+437
+00:23:07,170 --> 00:23:08,490
+separate diagrams.
+
+438
+00:23:08,490 --> 00:23:11,010
+Again notice, these are two different ways of
+
+439
+00:23:11,010 --> 00:23:12,850
+giving the same --
+
+440
+00:23:12,850 --> 00:23:15,820
+two different equations for giving the same curve.
+
+441
+00:23:15,820 --> 00:23:19,590
+It's only when we want to switch the role and make sure
+
+442
+00:23:19,590 --> 00:23:24,710
+that the input is along the horizontal axis that we have
+
+443
+00:23:24,710 --> 00:23:27,990
+to go through this kind of a process.
+
+444
+00:23:27,990 --> 00:23:30,190
+Let's look at this a little bit more concretely.
+
+445
+00:23:33,280 --> 00:23:35,950
+What I call a semi-concrete illustration.
+
+446
+00:23:35,950 --> 00:23:38,740
+What I'm saying now is let's suppose this is the curve I've
+
+447
+00:23:38,740 --> 00:23:40,820
+drawn in here, y equals f of x.
+
+448
+00:23:40,820 --> 00:23:44,950
+Another way of saying that is x equals f inverse of y.
+
+449
+00:23:44,950 --> 00:23:48,230
+And the question is, suppose I now want to plot this same
+
+450
+00:23:48,230 --> 00:23:52,560
+curve, same equation, but now with the y-axis as my
+
+451
+00:23:52,560 --> 00:23:54,000
+horizontal axis.
+
+452
+00:23:54,000 --> 00:23:58,110
+You see again, in terms of geometry, how I shift my axes
+
+453
+00:23:58,110 --> 00:24:00,490
+will not change this equation.
+
+454
+00:24:00,490 --> 00:24:03,340
+But what the picture of this equation looks like will
+
+455
+00:24:03,340 --> 00:24:06,550
+certainly depend on how I orient my axes.
+
+456
+00:24:06,550 --> 00:24:07,950
+So the idea is what?
+
+457
+00:24:07,950 --> 00:24:10,380
+I simply fold this, rotate this
+
+458
+00:24:10,380 --> 00:24:12,550
+thing, through 90 degrees.
+
+459
+00:24:12,550 --> 00:24:14,230
+And if I do that, the resulting
+
+460
+00:24:14,230 --> 00:24:15,890
+picture looks like this.
+
+461
+00:24:15,890 --> 00:24:17,950
+And once the picture looks like this, the
+
+462
+00:24:17,950 --> 00:24:19,240
+next step is what?
+
+463
+00:24:19,240 --> 00:24:21,430
+Flip this with respect to the x-axis.
+
+464
+00:24:24,140 --> 00:24:26,290
+And now my picture looks like this.
+
+465
+00:24:26,290 --> 00:24:31,530
+In other words, x equals f inverse of y here and x equals
+
+466
+00:24:31,530 --> 00:24:35,120
+f inverse of y here are the same equation.
+
+467
+00:24:35,120 --> 00:24:38,190
+The reason that the picture looks different is because I
+
+468
+00:24:38,190 --> 00:24:40,860
+didn't allow myself to use this as the
+
+469
+00:24:40,860 --> 00:24:42,120
+axis of inputs here.
+
+470
+00:24:42,120 --> 00:24:48,270
+In other words, again, as soon as I wanted to make this axis
+
+471
+00:24:48,270 --> 00:24:51,060
+orient so it would be the horizontal axis, this is what
+
+472
+00:24:51,060 --> 00:24:53,080
+I had to go through over here.
+
+473
+00:24:53,080 --> 00:24:55,840
+Now you see, the next refinement is that a person
+
+474
+00:24:55,840 --> 00:24:59,420
+says look it, I'm not used to calling this the y-axis.
+
+475
+00:24:59,420 --> 00:25:00,420
+What's in a name?
+
+476
+00:25:00,420 --> 00:25:03,570
+Why don't we always agree to call the horizontal axis the
+
+477
+00:25:03,570 --> 00:25:07,150
+x-axis and the vertical axis the y-axis?
+
+478
+00:25:07,150 --> 00:25:10,300
+And if I agree to do that, notice what happens just by
+
+479
+00:25:10,300 --> 00:25:13,040
+changing the names of the variables.
+
+480
+00:25:13,040 --> 00:25:17,960
+All that happens is, is that now this becomes y equals f
+
+481
+00:25:17,960 --> 00:25:19,220
+inverse of x.
+
+482
+00:25:19,220 --> 00:25:22,550
+This is an important thing to notice then.
+
+483
+00:25:22,550 --> 00:25:25,200
+In other words, if you insist that the horizontal axis in
+
+484
+00:25:25,200 --> 00:25:29,000
+both cases will be called the x-axis and the vertical axis
+
+485
+00:25:29,000 --> 00:25:34,030
+the y-axis, then this would be the curve y equals f of x and
+
+486
+00:25:34,030 --> 00:25:37,910
+this would be the curve y equals f inverse of x.
+
+487
+00:25:37,910 --> 00:25:40,890
+But again, the whole thing comes about only when you
+
+488
+00:25:40,890 --> 00:25:44,530
+insist on how you want your axes oriented.
+
+489
+00:25:44,530 --> 00:25:48,610
+Let's go back to our problem of y equals 2x minus 7 and see
+
+490
+00:25:48,610 --> 00:25:50,920
+what this thing means in terms of a graph.
+
+491
+00:25:50,920 --> 00:25:56,330
+As we saw previously, if y equals 2x minus 7, x is equal
+
+492
+00:25:56,330 --> 00:25:59,780
+to y plus 7 over 2.
+
+493
+00:25:59,780 --> 00:26:01,030
+And the idea is what?
+
+494
+00:26:01,030 --> 00:26:02,940
+Let's see what this thing really means.
+
+495
+00:26:02,940 --> 00:26:06,730
+If I plot the straight line y equals 2x minus 7, this is the
+
+496
+00:26:06,730 --> 00:26:08,660
+line that I get.
+
+497
+00:26:08,660 --> 00:26:11,430
+Notice that as long as I'm going to use the same
+
+498
+00:26:11,430 --> 00:26:15,050
+orientation of axes here, it makes no difference whether I
+
+499
+00:26:15,050 --> 00:26:19,340
+call this line y equals 2x minus 7 or whether I call it x
+
+500
+00:26:19,340 --> 00:26:21,430
+equals y plus 7 over 2.
+
+501
+00:26:21,430 --> 00:26:24,230
+They are two different names for the same line.
+
+502
+00:26:24,230 --> 00:26:29,220
+The problem occurs when I insist that the independent
+
+503
+00:26:29,220 --> 00:26:33,670
+variable always be plotted along the x-axis, the
+
+504
+00:26:33,670 --> 00:26:36,820
+horizontal axis, and the dependent variable along the
+
+505
+00:26:36,820 --> 00:26:37,850
+vertical axis.
+
+506
+00:26:37,850 --> 00:26:40,950
+Again, going through what we did before, I first take this
+
+507
+00:26:40,950 --> 00:26:45,570
+thing and I rotate it through a positive 90 degrees.
+
+508
+00:26:45,570 --> 00:26:50,140
+That takes this picture and transforms it into this one.
+
+509
+00:26:50,140 --> 00:26:54,380
+I now take this and I flip it with respect to the x-axis,
+
+510
+00:26:54,380 --> 00:26:57,800
+and that gives me this picture here.
+
+511
+00:26:57,800 --> 00:27:00,160
+Now what is this line here?
+
+512
+00:27:00,160 --> 00:27:03,220
+It's x equals y plus 7 over 2.
+
+513
+00:27:03,220 --> 00:27:06,660
+Again, this is the same equation as this one.
+
+514
+00:27:06,660 --> 00:27:09,630
+The reason that the pictures look differently is the fact
+
+515
+00:27:09,630 --> 00:27:12,970
+that we have changed the orientation of the axis.
+
+516
+00:27:12,970 --> 00:27:17,590
+Again, if we now say OK, let's rename this the x-axis, let's
+
+517
+00:27:17,590 --> 00:27:22,800
+rename this the y-axis, then this becomes what? y equals x
+
+518
+00:27:22,800 --> 00:27:24,720
+plus 7 over 2.
+
+519
+00:27:24,720 --> 00:27:28,620
+It's in this sense that we call this curve of this
+
+520
+00:27:28,620 --> 00:27:32,540
+equation and this equation here, that these two equations
+
+521
+00:27:32,540 --> 00:27:35,360
+are inverses of one another.
+
+522
+00:27:35,360 --> 00:27:38,750
+Again, in terms of what we said before, if you pick a
+
+523
+00:27:38,750 --> 00:27:42,560
+particular value of x and compute y this way, then you
+
+524
+00:27:42,560 --> 00:27:45,310
+apply this recipe to that.
+
+525
+00:27:45,310 --> 00:27:51,320
+In other words, if you now take twice y, twice the output
+
+526
+00:27:51,320 --> 00:27:56,400
+here, and subtract 7, your original input returns.
+
+527
+00:27:56,400 --> 00:27:57,900
+In other words, this works exactly the
+
+528
+00:27:57,900 --> 00:27:59,610
+same as we did before.
+
+529
+00:27:59,610 --> 00:28:03,010
+But again, the whole basic difference is what?
+
+530
+00:28:03,010 --> 00:28:06,930
+How you want to orient your axis.
+
+531
+00:28:06,930 --> 00:28:10,460
+That the curves look different because your coordinate system
+
+532
+00:28:10,460 --> 00:28:12,440
+is different.
+
+533
+00:28:12,440 --> 00:28:14,660
+Of course, the interesting question now is, if we
+
+534
+00:28:14,660 --> 00:28:18,390
+compared these two curves, since the-- see, granted that
+
+535
+00:28:18,390 --> 00:28:21,260
+the function and its inverse are different functions, they
+
+536
+00:28:21,260 --> 00:28:22,520
+are somewhat related.
+
+537
+00:28:22,520 --> 00:28:24,270
+They're not random.
+
+538
+00:28:24,270 --> 00:28:26,150
+How are these two graphs related?
+
+539
+00:28:26,150 --> 00:28:29,060
+That might be the next natural question to ask.
+
+540
+00:28:29,060 --> 00:28:31,840
+If we do that, the idea is simply this.
+
+541
+00:28:31,840 --> 00:28:35,840
+Let's suppose we have y equals f of x as one of our curves.
+
+542
+00:28:35,840 --> 00:28:39,150
+The curve happens to be invertible, meaning that f is
+
+543
+00:28:39,150 --> 00:28:42,600
+always rising and it's unbroken, et cetera.
+
+544
+00:28:42,600 --> 00:28:47,480
+The question is, if we now try to plot y equals f inverse of
+
+545
+00:28:47,480 --> 00:28:50,100
+x in the same diagram.
+
+546
+00:28:50,100 --> 00:28:51,350
+See notice now what I'm saying.
+
+547
+00:28:51,350 --> 00:28:53,850
+In other words, I am not saying x equals f
+
+548
+00:28:53,850 --> 00:28:54,930
+inverse of y here.
+
+549
+00:28:54,930 --> 00:28:58,840
+I'm saying suppose I have the curve y equals f of x and also
+
+550
+00:28:58,840 --> 00:29:01,400
+the curve y equals f inverse of x.
+
+551
+00:29:01,400 --> 00:29:05,560
+How do these two curves look with respect to an x- and
+
+552
+00:29:05,560 --> 00:29:07,870
+y-coordinate system?
+
+553
+00:29:07,870 --> 00:29:10,230
+See, let me do that part more slowly again.
+
+554
+00:29:10,230 --> 00:29:12,480
+Let me come over here for a moment.
+
+555
+00:29:12,480 --> 00:29:17,360
+Notice that y equals 2x minus 7 was my original curve in
+
+556
+00:29:17,360 --> 00:29:18,790
+what I dealt with before.
+
+557
+00:29:18,790 --> 00:29:21,980
+If I want to keep the same orientation of axis, the
+
+558
+00:29:21,980 --> 00:29:26,150
+inverse function we saw was y equals x plus 7 over 2.
+
+559
+00:29:26,150 --> 00:29:28,190
+The question that we're asking quite in general, not in this
+
+560
+00:29:28,190 --> 00:29:31,820
+specific case, is how are these two curves related?
+
+561
+00:29:31,820 --> 00:29:34,150
+And the solution goes something like this.
+
+562
+00:29:34,150 --> 00:29:38,020
+Let's suppose that the point x1, y1 belongs
+
+563
+00:29:38,020 --> 00:29:39,830
+to the curve c1.
+
+564
+00:29:39,830 --> 00:29:45,470
+By definition of c1, that says that y1 is f of x1.
+
+565
+00:29:45,470 --> 00:29:49,280
+By definition of inverse function, see if y1 is f of
+
+566
+00:29:49,280 --> 00:29:52,290
+x1, that means if you interchange the input and the
+
+567
+00:29:52,290 --> 00:29:54,400
+output, that's another way of saying what?
+
+568
+00:29:54,400 --> 00:29:58,700
+That x1 is f inverse of y1.
+
+569
+00:29:58,700 --> 00:30:06,590
+In other words again, if f maps x1 into y1, f inverse
+
+570
+00:30:06,590 --> 00:30:10,010
+maps y1 into x1, by definition.
+
+571
+00:30:10,010 --> 00:30:15,750
+Now you see, compare this with the curve c2.
+
+572
+00:30:15,750 --> 00:30:18,310
+See, this says what?
+
+573
+00:30:18,310 --> 00:30:24,470
+That the input y1 maps into the output x1.
+
+574
+00:30:24,470 --> 00:30:29,160
+In other words, notice that if you look at the f inverse
+
+575
+00:30:29,160 --> 00:30:34,520
+situation here, when the input is y1, the output is x1.
+
+576
+00:30:34,520 --> 00:30:39,110
+That's another way of saying that y1 comma x1 belongs to
+
+577
+00:30:39,110 --> 00:30:40,650
+the curve c2.
+
+578
+00:30:40,650 --> 00:30:46,850
+In other words, if x1, y1 belongs to y1 equals f of x1,
+
+579
+00:30:46,850 --> 00:30:52,210
+then y1, x1 belongs to y equals f inverse of x.
+
+580
+00:30:52,210 --> 00:30:56,950
+Now, what is the relationship between the point x1 comma y1
+
+581
+00:30:56,950 --> 00:30:59,860
+and the point y1 comma x1?
+
+582
+00:30:59,860 --> 00:31:02,890
+If we draw this little diagram, we observe that we
+
+583
+00:31:02,890 --> 00:31:05,790
+have a couple of congruent triangles here.
+
+584
+00:31:05,790 --> 00:31:08,060
+This length equals this length.
+
+585
+00:31:08,060 --> 00:31:11,430
+This angle equals this angle.
+
+586
+00:31:11,430 --> 00:31:12,960
+And this gives me a hint.
+
+587
+00:31:12,960 --> 00:31:17,800
+This makes triangle OPQ isosceles.
+
+588
+00:31:17,800 --> 00:31:23,040
+I draw the angle bisector of angle O. The angle bisector of
+
+589
+00:31:23,040 --> 00:31:25,980
+an isosceles triangle is the perpendicular
+
+590
+00:31:25,980 --> 00:31:28,860
+bisector of the base.
+
+591
+00:31:28,860 --> 00:31:31,130
+And angle bisector of the vertex angle is the
+
+592
+00:31:31,130 --> 00:31:33,130
+perpendicular bisector of the base.
+
+593
+00:31:33,130 --> 00:31:36,590
+Well, you see that makes this angle equal to this angle.
+
+594
+00:31:36,590 --> 00:31:39,500
+That makes this a 45 degree angle.
+
+595
+00:31:39,500 --> 00:31:41,640
+In other words, the line that I've drawn is
+
+596
+00:31:41,640 --> 00:31:43,570
+indeed, y equals x.
+
+597
+00:31:43,570 --> 00:31:47,880
+And notice that P and Q are symmetrically located with
+
+598
+00:31:47,880 --> 00:31:50,560
+respect to the line y equals x.
+
+599
+00:31:50,560 --> 00:31:54,850
+In other words, going back to our original problem here, the
+
+600
+00:31:54,850 --> 00:32:00,920
+curve c1 and c2 are related by the fact that they are mirror
+
+601
+00:32:00,920 --> 00:32:03,380
+images of one another with respect to the
+
+602
+00:32:03,380 --> 00:32:05,340
+line y equals x.
+
+603
+00:32:05,340 --> 00:32:07,900
+That's exactly what I've drawn over here.
+
+604
+00:32:07,900 --> 00:32:10,540
+In other words, going back to the problem of how are the
+
+605
+00:32:10,540 --> 00:32:15,320
+curves y equal 2x minus 7 and y equal x plus 7 over 2
+
+606
+00:32:15,320 --> 00:32:19,030
+related, the answer is they are mirror images of one
+
+607
+00:32:19,030 --> 00:32:21,870
+another with respect to the line y equals x.
+
+608
+00:32:21,870 --> 00:32:24,990
+They are symmetric with respect to that line.
+
+609
+00:32:24,990 --> 00:32:28,770
+Now you see, let's talk about this from another point of
+
+610
+00:32:28,770 --> 00:32:31,220
+view also, and show what the tough thing is.
+
+611
+00:32:31,220 --> 00:32:33,970
+You see, so far my whole discussion seems to have
+
+612
+00:32:33,970 --> 00:32:37,590
+hinged on the fact that we have a function, which is
+
+613
+00:32:37,590 --> 00:32:38,480
+invertible.
+
+614
+00:32:38,480 --> 00:32:41,870
+What if you have a function which is non-invertible?
+
+615
+00:32:41,870 --> 00:32:46,320
+Going back to something more familiar, why do we, talk
+
+616
+00:32:46,320 --> 00:32:48,480
+about -- when y equals the square root of x, why do we
+
+617
+00:32:48,480 --> 00:32:51,710
+have this convention that we take the positive square root?
+
+618
+00:32:51,710 --> 00:32:55,300
+After all, doesn't the square root of x and minus the square
+
+619
+00:32:55,300 --> 00:32:57,930
+root of x have the property that when you square them you
+
+620
+00:32:57,930 --> 00:32:59,070
+get the same result?
+
+621
+00:32:59,070 --> 00:33:02,030
+Plus or minus squared is always plus.
+
+622
+00:33:02,030 --> 00:33:05,640
+And the answer is that if you square both sides here and
+
+623
+00:33:05,640 --> 00:33:08,990
+think of this as being the curve y squared equals x, what
+
+624
+00:33:08,990 --> 00:33:13,770
+happens is you get a multi-valued function.
+
+625
+00:33:13,770 --> 00:33:17,510
+One value of x yields two values of y.
+
+626
+00:33:17,510 --> 00:33:20,430
+And the way we get around that is we break this curve down
+
+627
+00:33:20,430 --> 00:33:25,830
+into two pieces, c1 and c2, where c1 is always rising.
+
+628
+00:33:25,830 --> 00:33:27,750
+c2 is always falling here.
+
+629
+00:33:27,750 --> 00:33:30,340
+In other words, we broke this thing off at the point of
+
+630
+00:33:30,340 --> 00:33:31,630
+vertical tangency.
+
+631
+00:33:31,630 --> 00:33:34,770
+And we can now think of this curve as being the union of
+
+632
+00:33:34,770 --> 00:33:35,630
+two curves.
+
+633
+00:33:35,630 --> 00:33:38,860
+One of which is y equals the positive square root of x and
+
+634
+00:33:38,860 --> 00:33:42,260
+the other is y equals the negative square root of x.
+
+635
+00:33:42,260 --> 00:33:44,659
+Now the question is, what happens when you have a
+
+636
+00:33:44,659 --> 00:33:46,600
+function which is not single-valued.
+
+637
+00:33:46,600 --> 00:33:48,870
+In other words, let's just invert this one.
+
+638
+00:33:48,870 --> 00:33:53,580
+Let's suppose we started with the curve y equals x squared.
+
+639
+00:33:53,580 --> 00:33:57,830
+You see, now for a given value of y, I'm in trouble.
+
+640
+00:33:57,830 --> 00:34:02,300
+Because if y1 is positive, there are two different values
+
+641
+00:34:02,300 --> 00:34:06,080
+of x which yield this particular result.
+
+642
+00:34:06,080 --> 00:34:09,918
+In other words, both of these have the property that when
+
+643
+00:34:09,918 --> 00:34:12,240
+you square them you get y1.
+
+644
+00:34:12,240 --> 00:34:16,220
+And all we're saying is that in a problem such as this, we
+
+645
+00:34:16,220 --> 00:34:20,030
+can study this curve as two separate pieces.
+
+646
+00:34:20,030 --> 00:34:22,220
+Call one of these curves k1.
+
+647
+00:34:22,220 --> 00:34:25,340
+That will be the curve y equals x squared, where x is
+
+648
+00:34:25,340 --> 00:34:26,438
+non-negative.
+
+649
+00:34:26,438 --> 00:34:28,510
+So this will be the curve k1.
+
+650
+00:34:28,510 --> 00:34:32,670
+And call the other one k2, where k2 will be what?
+
+651
+00:34:32,670 --> 00:34:36,170
+The same curve y equals x squared, but its domain is the
+
+652
+00:34:36,170 --> 00:34:37,680
+negative values of x.
+
+653
+00:34:37,680 --> 00:34:40,460
+In other words, k2 will be this one over here.
+
+654
+00:34:40,460 --> 00:34:43,400
+And now the point is, if we deal with either of these two
+
+655
+00:34:43,400 --> 00:34:48,650
+pieces separately, we can talk about inverse functions.
+
+656
+00:34:48,650 --> 00:34:52,470
+Now the point is, which of these two halves do we use?
+
+657
+00:34:52,470 --> 00:34:54,930
+And this is where the word principal values comes in.
+
+658
+00:34:54,930 --> 00:34:58,570
+And you see what I'd like you to keep in mind is this, a
+
+659
+00:34:58,570 --> 00:35:00,550
+little cliche I've written down here.
+
+660
+00:35:00,550 --> 00:35:05,000
+It's called misinterpretation versus non-comprehension.
+
+661
+00:35:05,000 --> 00:35:07,840
+If you don't understand what something means, there's no
+
+662
+00:35:07,840 --> 00:35:10,170
+danger you're going to misinterpret it.
+
+663
+00:35:10,170 --> 00:35:12,280
+The danger is when you think that you know what something
+
+664
+00:35:12,280 --> 00:35:15,020
+means and you have the thing twisted around.
+
+665
+00:35:15,020 --> 00:35:16,150
+You see, the idea is this.
+
+666
+00:35:16,150 --> 00:35:19,230
+Let's go back to our old friend y equals sine x.
+
+667
+00:35:19,230 --> 00:35:23,070
+Let's pick the value of y equal to 1/2 say.
+
+668
+00:35:23,070 --> 00:35:25,430
+And now we say to the person the same problem as we asked
+
+669
+00:35:25,430 --> 00:35:29,250
+before, find the angle whose sine is 1/2.
+
+670
+00:35:29,250 --> 00:35:31,980
+Well, the point is to find that angle.
+
+671
+00:35:31,980 --> 00:35:35,130
+If I draw this particular line, I can find all sorts of
+
+672
+00:35:35,130 --> 00:35:37,020
+candidates.
+
+673
+00:35:37,020 --> 00:35:40,150
+The point is that what we tried to do instead is to say,
+
+674
+00:35:40,150 --> 00:35:42,480
+OK, well now restrict the function.
+
+675
+00:35:42,480 --> 00:35:47,060
+We'll break this down to be a union of several curves.
+
+676
+00:35:47,060 --> 00:35:50,680
+In other words, it'll be this curve union this one.
+
+677
+00:35:50,680 --> 00:35:51,870
+Union this one.
+
+678
+00:35:51,870 --> 00:35:53,090
+Union this one, et cetera.
+
+679
+00:35:53,090 --> 00:35:55,990
+What do all of these separate pieces have in common?
+
+680
+00:35:55,990 --> 00:35:59,380
+What they have in common is that what?
+
+681
+00:35:59,380 --> 00:36:05,520
+They are onto the range from minus 1 to 1 and on that range
+
+682
+00:36:05,520 --> 00:36:08,390
+they are also 1:1.
+
+683
+00:36:08,390 --> 00:36:09,270
+1:1 and onto.
+
+684
+00:36:09,270 --> 00:36:14,060
+Every value of y between minus 1 and 1 is taken on along each
+
+685
+00:36:14,060 --> 00:36:15,370
+of these pieces.
+
+686
+00:36:15,370 --> 00:36:20,710
+And no value occurs more than once on any of these pieces.
+
+687
+00:36:20,710 --> 00:36:24,140
+The point is it's not so crucial whether you take this
+
+688
+00:36:24,140 --> 00:36:29,300
+particular one or whether you take this particular piece.
+
+689
+00:36:29,300 --> 00:36:31,360
+That's something that's sort of arbitrary.
+
+690
+00:36:31,360 --> 00:36:34,890
+What we must do to avoid misinterpretation is unless
+
+691
+00:36:34,890 --> 00:36:38,060
+otherwise specified we say look it, unless you hear from
+
+692
+00:36:38,060 --> 00:36:41,480
+me to the contrary, let's always agree that this is the
+
+693
+00:36:41,480 --> 00:36:44,090
+little piece of the curve that we're talking about, or this
+
+694
+00:36:44,090 --> 00:36:46,810
+is the piece that we're talking about.
+
+695
+00:36:46,810 --> 00:36:48,310
+But the idea being what?
+
+696
+00:36:48,310 --> 00:36:51,160
+Unless you make such a restriction, we cannot talk
+
+697
+00:36:51,160 --> 00:36:52,480
+about inverse functions.
+
+698
+00:36:52,480 --> 00:36:56,040
+The idea being that for an inverse function to exist, we
+
+699
+00:36:56,040 --> 00:36:57,850
+must be able to back map.
+
+700
+00:36:57,850 --> 00:37:01,870
+We must be able to go from the value in the image to the
+
+701
+00:37:01,870 --> 00:37:05,320
+value in the domain without any danger of
+
+702
+00:37:05,320 --> 00:37:07,670
+misinterpretation.
+
+703
+00:37:07,670 --> 00:37:12,540
+We can conclude our example with returning to our y equals
+
+704
+00:37:12,540 --> 00:37:14,200
+x squared idea again.
+
+705
+00:37:14,200 --> 00:37:18,050
+You see the idea is given the curve y equals x squared, we
+
+706
+00:37:18,050 --> 00:37:20,370
+can think of it in terms of our pieces
+
+707
+00:37:20,370 --> 00:37:22,820
+k2 and k1 as before.
+
+708
+00:37:22,820 --> 00:37:25,310
+The accented piece being k2, the
+
+709
+00:37:25,310 --> 00:37:28,040
+non-accented piece being k1.
+
+710
+00:37:28,040 --> 00:37:33,070
+And what we're saying is the inverse of k1 is this curve
+
+711
+00:37:33,070 --> 00:37:36,260
+here, which I'll call k1 inverse.
+
+712
+00:37:36,260 --> 00:37:41,020
+The inverse of k2 is this curve here, which
+
+713
+00:37:41,020 --> 00:37:43,310
+I'll call k2 inverse.
+
+714
+00:37:43,310 --> 00:37:45,760
+In other words, the important thing is I can find the
+
+715
+00:37:45,760 --> 00:37:51,020
+inverse of either this curve or this curve.
+
+716
+00:37:51,020 --> 00:37:52,580
+And in fact, how do I do that?
+
+717
+00:37:52,580 --> 00:37:55,820
+Again, with respect to the 45 degree line, the line y equals
+
+718
+00:37:55,820 --> 00:38:01,410
+x, notice that k1 and k1 inverse are symmetric with
+
+719
+00:38:01,410 --> 00:38:03,660
+respect to this 45 degree line.
+
+720
+00:38:03,660 --> 00:38:08,650
+And similarly, so are k2 and k2 inverse.
+
+721
+00:38:08,650 --> 00:38:11,620
+The thing I must be very careful about and this is
+
+722
+00:38:11,620 --> 00:38:15,100
+where problems occur, is I must not confuse--
+
+723
+00:38:15,100 --> 00:38:21,820
+for example, what I can't do is take, for example, k2 and
+
+724
+00:38:21,820 --> 00:38:24,160
+k1 inverse.
+
+725
+00:38:24,160 --> 00:38:26,740
+Notice the built-in idea here.
+
+726
+00:38:26,740 --> 00:38:30,040
+These two curves together are not symmetric with respect to
+
+727
+00:38:30,040 --> 00:38:31,770
+the 45 degree line.
+
+728
+00:38:31,770 --> 00:38:34,370
+You see what we're saying here is, is what?
+
+729
+00:38:34,370 --> 00:38:36,440
+That for this particular curve, x
+
+730
+00:38:36,440 --> 00:38:38,570
+and y are both positive.
+
+731
+00:38:38,570 --> 00:38:41,730
+So obviously, anything that matches it must have x and y
+
+732
+00:38:41,730 --> 00:38:42,850
+both positive.
+
+733
+00:38:42,850 --> 00:38:44,750
+And that doesn't happen over here.
+
+734
+00:38:44,750 --> 00:38:46,640
+What we're saying is you can't do these things
+
+735
+00:38:46,640 --> 00:38:47,980
+completely at random.
+
+736
+00:38:47,980 --> 00:38:51,930
+However, what you can do is either take k1 and match that
+
+737
+00:38:51,930 --> 00:38:56,300
+with k1 inverse, k2 and match that with k2 inverse.
+
+738
+00:38:56,300 --> 00:39:00,250
+It's not important which of the two ways you do this, as
+
+739
+00:39:00,250 --> 00:39:03,790
+long as you understand that there is a danger of getting
+
+740
+00:39:03,790 --> 00:39:07,460
+mixed up once the curve itself is not 1:1.
+
+741
+00:39:07,460 --> 00:39:10,210
+In other words, when we break the curve down into 1:1
+
+742
+00:39:10,210 --> 00:39:12,710
+pieces, we have to make sure that we match
+
+743
+00:39:12,710 --> 00:39:14,320
+these things up properly.
+
+744
+00:39:14,320 --> 00:39:17,410
+Now, this is all we're going to say about inverse functions
+
+745
+00:39:17,410 --> 00:39:19,070
+for the time being.
+
+746
+00:39:19,070 --> 00:39:22,470
+The rest will be taken care of in the exercises in this unit.
+
+747
+00:39:22,470 --> 00:39:26,320
+However, we will return to this point very, very strongly
+
+748
+00:39:26,320 --> 00:39:29,280
+later in our discussion of calculus.
+
+749
+00:39:29,280 --> 00:39:32,030
+The important point to remember is that a function
+
+750
+00:39:32,030 --> 00:39:35,600
+and its inverse function give us two different ways of
+
+751
+00:39:35,600 --> 00:39:38,040
+expressing the same information.
+
+752
+00:39:38,040 --> 00:39:40,620
+And that we can use whichever one happens
+
+753
+00:39:40,620 --> 00:39:42,840
+to be to our advantage.
+
+754
+00:39:42,840 --> 00:39:44,980
+Well, until next time, goodbye.

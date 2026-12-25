@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+\geometry{top=1.9cm, bottom=1.5cm, left=1.5cm, right=1.5cm, headheight=22pt, headsep=14pt}
+\setlength{\headwidth}{\textwidth}
+
+\SetHeaderMeta{Lecture 3 \(\cdot\) Inverse Functions}{Cheat Sheet}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Cheat Sheet 3}
+  {Inverse Functions at a Glance}
+  {One A4 sheet, front and back: undoing \(f\), existence, mirror images, one-to-one pieces}
+  {Video 39:45 \(\cdot\) Exercises 1.4.1--1.4.9 \(\cdot\) Colours as in the video: \ana{blue} \(f\), \geo{green} \(f^{-1}\), \hi{orange} construction and second branch, \err{red} forbidden}
+
+% ==============================================================================
+% FRONT
+% ==============================================================================
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+\begin{keyresult}[1. A Switch in Emphasis \(\cdot\) 00:34--05:22]
+\small
+One statement, two ways of writing it:\\[3pt]
+\centering
+\begin{tabular}{@{}ll@{}}
+\(2+3=5\) & \(5-3=2\)\\
+\(b^y=x\) & \(y=\log_b x\)\\
+\(x=\sin y\) & \(y=\sin^{-1}x\)\\
+\ana{\(y=f(x)\)} & \geo{\(x=f^{-1}(y)\)}\\
+\ana{\(y=2x-7\)} & \geo{\(x=\frac{y+7}{2}\)}
+\end{tabular}\\[3pt]
+\raggedright To find \(f^{-1}\): solve \(y=f(x)\) for \(x\). The name of the input is irrelevant:
+\(f^{-1}(y)=\frac{y+7}{2}\) and \(f^{-1}(x)=\frac{x+7}{2}\) are the same machine.
+\end{keyresult}
+
+\begin{analyticbox}[2. Each Undoes the Other \(\cdot\) 05:22--09:17]
+\centering
+\begin{tikzpicture}[node distance=0.32cm, every node/.style={font=\small}]
+  \node (c) {$c$};
+  \node[draw=AnalyticBlue, fill=BlueTint, rounded corners=2pt, right=of c, inner sep=3pt] (f) {\ana{$f$}};
+  \node[right=of f] (m) {$2c-7$};
+  \node[draw=GeometricGreen, fill=GreenTint, rounded corners=2pt, right=of m, inner sep=3pt] (g) {\geo{$f^{-1}$}};
+  \node[right=of g] (e) {$c$};
+  \draw[->] (c) -- (f); \draw[->] (f) -- (m); \draw[->] (m) -- (g); \draw[->] (g) -- (e);
+\end{tikzpicture}\\
+\begin{tikzpicture}[node distance=0.32cm, every node/.style={font=\small}]
+  \node (c) {$d$};
+  \node[draw=GeometricGreen, fill=GreenTint, rounded corners=2pt, right=of c, inner sep=3pt] (f) {\geo{$f^{-1}$}};
+  \node[right=of f] (m) {$\frac{d+7}{2}$};
+  \node[draw=AnalyticBlue, fill=BlueTint, rounded corners=2pt, right=of m, inner sep=3pt] (g) {\ana{$f$}};
+  \node[right=of g] (e) {$d$};
+  \draw[->] (c) -- (f); \draw[->] (f) -- (m); \draw[->] (m) -- (g); \draw[->] (g) -- (e);
+\end{tikzpicture}\\[2pt]
+\small
+\(f^{-1}(f(c))=c\), \quad \(f(f^{-1}(d))=d\)\\[2pt]
+\raggedright Both \(f^{-1}\circ f\) and \(f\circ f^{-1}\) are the \textbf{identity function}.
+\end{analyticbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{geometricbox}[3. Reverse the Arrows \(\cdot\) 09:17--13:24]
+\small
+\(f^{-1}:B\to A\) exists \(\iff\) \(f\) is \textbf{1-1 and onto}.
+\begin{itemize}
+  \item not onto: \(f^{-1}\) is undefined somewhere in \(B\);
+  \item not 1-1: some \(b\) would go back to two \(a\)'s.
+\end{itemize}
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \foreach \sx/\l/\r in {0/A/B, 5/B/A} {
+    \begin{scope}[xshift=\sx cm]
+      \draw[AxisGray, thick] (0,0) ellipse (0.6 and 1.35); \draw[AxisGray, thick] (2.6,0) ellipse (0.6 and 1.35);
+      \node[above, font=\scriptsize] at (0,1.3) {$\l$}; \node[above, font=\scriptsize] at (2.6,1.3) {$\r$};
+      \foreach \y in {0.9,0.3,-0.3,-0.9} {\fill (0,\y) circle (1.8pt); \fill (2.6,\y) circle (1.8pt);}
+    \end{scope}}
+  \foreach \a/\b in {0.9/0.3, 0.3/-0.9, -0.3/0.9, -0.9/-0.3} \draw[->, AnalyticBlue, thick] (0.1,\a) -- (2.5,\b);
+  \begin{scope}[xshift=5cm]
+    \foreach \a/\b in {0.9/-0.3, 0.3/0.9, -0.3/-0.9, -0.9/0.3} \draw[->, GeometricGreen, thick] (0.1,\a) -- (2.5,\b);
+  \end{scope}
+  \node[font=\scriptsize, AnalyticBlue] at (1.3,1.4) {$f$}; \node[font=\scriptsize, GeometricGreen] at (6.3,1.4) {$f^{-1}$};
+\end{tikzpicture}\\[2pt]
+\raggedright Same information, different look.\\
+\(f(a)=b\iff f^{-1}(b)=a\)\\
+\(\operatorname{dom}f=\operatorname{Im}f^{-1}=A\), \quad \(\operatorname{Im}f=\operatorname{dom}f^{-1}=B\)
+\end{geometricbox}
+
+\begin{pitfallbox}[Say It Correctly]
+\small
+\begin{itemize}
+  \item \textbf{Multi-valued:} one \(x\), several \(y\) (\(y^2=x\)).
+  \item \textbf{Not 1-1:} one \(y\), several \(x\) (\(y=x^2\)).
+\end{itemize}
+Gross sometimes says ``not single-valued'' for ``not 1-1''. Inverting exchanges the two.
+\end{pitfallbox}
+\end{minipage}
+
+\begin{geometricbox}[{4. Reading a Graph on \([a,b]\), Range \([c,d]\) \(\cdot\) 13:24--17:11}]
+\small
+\centering
+\begin{tikzpicture}[scale=0.52]
+  \foreach \sx in {0,8.6,17.2} {
+    \begin{scope}[xshift=\sx cm]
+      \draw[->, AxisGray] (-0.3,0) -- (5.6,0) node[right, font=\tiny] {$x$};
+      \draw[->, AxisGray] (0,-0.3) -- (0,4.4) node[above, font=\tiny] {$y$};
+    \end{scope}}
+  \draw[AnalyticBlue, very thick] (0.8,0.8) to[bend right=10] (2.8,1.6);
+  \draw[AnalyticBlue, very thick] (2.8,2.8) to[bend right=10] (4.8,3.9);
+  \draw[ErrorRed, thick] (0,2.2) node[left, font=\tiny] {$p$} -- (5.1,2.2);
+  \node[font=\scriptsize, ErrorRed] at (2.7,-0.8) {a break: not onto};
+  \begin{scope}[xshift=8.6cm]
+    \draw[AnalyticBlue, very thick, domain=0.5:5, samples=50] plot (\x, {3.9-(\x>3.3 ? 0.43 : 0.3954)*(\x-3.3)*(\x-3.3)});
+    \draw[ErrorRed, thick] (0,3.2) node[left, font=\tiny] {$q$} -- (5.2,3.2);
+    \draw[ErrorRed, dashed] (1.969,3.2) -- (1.969,0) node[above right, font=\tiny] {$x_1$};
+    \draw[ErrorRed, dashed] (4.576,3.2) -- (4.576,0) node[above right, font=\tiny] {$x_2$};
+    \node[font=\scriptsize, ErrorRed] at (2.7,-0.8) {doubles back: not 1-1};
+  \end{scope}
+  \begin{scope}[xshift=17.2cm]
+    \draw[AnalyticBlue, very thick] (0.5,0.7) to[bend right=14] (4.9,4);
+    \node[font=\scriptsize, GeometricGreen] at (2.7,-0.8) {always rising: invertible};
+  \end{scope}
+\end{tikzpicture}\\[2pt]
+\raggedright \textbf{Unbroken curve:} an inverse requires \textbf{always rising} or \textbf{always falling}. Isolated data points may
+double back and still be 1-1.
+\end{geometricbox}
+
+\newpage
+% ==============================================================================
+% BACK
+% ==============================================================================
+\begin{analyticbox}[5. One Curve, Two Equations; Rotate, Flip, Rename \(\cdot\) 20:06--28:12]
+\small
+\begin{minipage}[c]{0.36\linewidth}
+\raggedright
+\(y=f(x)\) and \(x=f^{-1}(y)\) are \textbf{the same curve}, like \(y=10^x\) and \(x=\log y\). To put the input of \(f^{-1}\) on the
+horizontal axis: rotate by \(+90^\circ\), flip about the \(x\)-axis, then rename the axes.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.61\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.58]
+  \draw[->, AxisGray] (-0.3,0) -- (2.8,0) node[right, font=\tiny] {$x$};
+  \draw[->, AxisGray] (0,-0.3) -- (0,2.8) node[above, font=\tiny] {$y$};
+  \draw[AnalyticBlue, very thick, domain=0:2, samples=40] plot (\x, {0.6*\x*\x});
+  \node[font=\tiny] at (1.2,-0.75) {\ana{$y=f(x)$}};
+  \draw[->, HighlightOrange, thick] (3.6,1.2) -- node[above, font=\tiny] {$+90^\circ$} (4.8,1.2);
+  \begin{scope}[xshift=8.4cm]
+    \draw[->, AxisGray] (0.3,0) -- (-2.8,0) node[left, font=\tiny] {$y$};
+    \draw[->, AxisGray] (0,-0.3) -- (0,2.8) node[above, font=\tiny] {$x$};
+    \draw[AnalyticBlue, very thick, domain=0:2, samples=40] plot ({-0.6*\x*\x}, \x);
+  \end{scope}
+  \draw[->, HighlightOrange, thick] (8.9,1.2) -- node[above, font=\tiny] {flip} (10.1,1.2);
+  \begin{scope}[xshift=11cm]
+    \draw[->, AxisGray] (-0.3,0) -- (2.8,0) node[right, font=\tiny] {$y$\,\hi{($x$)}};
+    \draw[->, AxisGray] (0,-0.3) -- (0,2.8) node[above, font=\tiny] {$x$\,\hi{($y$)}};
+    \draw[GeometricGreen, very thick, domain=0:2, samples=40] plot ({0.6*\x*\x}, \x);
+    \node[font=\tiny] at (1.2,-0.75) {\geo{$y=f^{-1}(x)$}};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+\end{analyticbox}
+
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+\begin{keyresult}[6. Mirror Images in \(y=x\) \(\cdot\) 28:12--32:25]
+\small
+\((x_1,y_1)\) on \ana{\(y=f(x)\)} \(\implies\) \((y_1,x_1)\) on \geo{\(y=f^{-1}(x)\)}.\\[2pt]
+\centering
+\begin{tikzpicture}[scale=0.36]
+  \draw[->, AxisGray] (-7.6,0) -- (8,0) node[right, font=\tiny] {$x$};
+  \draw[->, AxisGray] (0,-7.4) -- (0,8) node[above, font=\tiny] {$y$};
+  \draw[HighlightOrange, thick, dashed] (-5.5,-5.5) -- (7.8,7.8) node[right, font=\tiny] {$y=x$};
+  \draw[AnalyticBlue, very thick] (-0.1,-7.2) -- (7.3,7.6);
+  \draw[GeometricGreen, very thick] (-7.2,-0.1) -- (7.6,7.3);
+  \node[font=\tiny, AnalyticBlue] at (4,-3.4) {$y=2x-7$}; \node[font=\tiny, GeometricGreen] at (-3.8,3.6) {$y=\frac{x+7}{2}$};
+  \fill[AnalyticBlue] (3.5,0) circle (5pt) node[below right=-1pt, font=\tiny] {$(\frac72,0)$};
+  \fill[AnalyticBlue] (0,-7) circle (5pt) node[right=2pt, font=\tiny] {$(0,-7)$};
+  \fill[GeometricGreen] (0,3.5) circle (5pt) node[above left=-1pt, font=\tiny] {$(0,\frac72)$};
+  \fill[GeometricGreen] (-7,0) circle (5pt) node[below=2pt, font=\tiny] {$(-7,0)$};
+\end{tikzpicture}\\[2pt]
+\raggedright \textbf{Proof.} \(P(y_1,x_1)\) and \(Q(x_1,y_1)\) satisfy \(OP=OQ\). In the isosceles triangle \(OPQ\) the bisector at \(O\) is the
+perpendicular bisector of \(PQ\), and it makes \(45^\circ\) with the axis: it is \(y=x\).
+\end{keyresult}
+
+\begin{analyticbox}[7. Principal Values \(\cdot\) 34:40--37:07]
+\small
+Each piece of \(y=\sin x\) between neighbouring extrema is 1-1 and onto \([-1,1]\). The choice is arbitrary but must be
+announced: between \(-90^\circ\) and \(90^\circ\), \(\sin^{-1}\frac12=30^\circ\).
+\end{analyticbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{geometricbox}[8. Not 1-1? Cut, Then Match \(\cdot\) 17:11--39:14]
+\small
+\begin{itemize}
+  \item multi-valued: cut at the \textbf{vertical} tangents;
+  \item not 1-1: cut at the \textbf{horizontal} tangents.
+\end{itemize}
+\centering
+\begin{tikzpicture}[scale=0.68]
+  \draw[->, AxisGray] (-2.2,0) -- (3.5,0) node[right, font=\tiny] {$x$};
+  \draw[->, AxisGray] (0,-2) -- (0,3.2) node[above, font=\tiny] {$y$};
+  \draw[AxisGray!80, dashed] (-1.5,-1.5) -- (2.8,2.8) node[right, font=\tiny] {$y=x$};
+  \draw[AnalyticBlue, very thick, domain=0:1.7, samples=30] plot (\x, {\x*\x});
+  \draw[AnalyticBlue, very thick, domain=0:1.7, samples=30] plot ({\x*\x}, \x);
+  \draw[HighlightOrange, very thick, dashed, domain=-1.7:0, samples=30] plot (\x, {\x*\x});
+  \draw[HighlightOrange, very thick, dashed, domain=-1.7:0, samples=30] plot ({\x*\x}, \x);
+  \node[font=\tiny, AnalyticBlue] at (1.2,2.7) {$K_1$}; \node[font=\tiny, HighlightOrange] at (-1.15,2.7) {$K_2$};
+  \node[font=\tiny, AnalyticBlue] at (3.2,1.35) {$K_1^{-1}$}; \node[font=\tiny, HighlightOrange] at (3.2,-1.25) {$K_2^{-1}$};
+\end{tikzpicture}\\[2pt]
+\begin{tabular}{@{}ll@{}}
+\ana{\(K_1:\ y=x^2,\ x\ge0\)} & \ana{\(K_1^{-1}:\ y=+\sqrt x\)}\\
+\hi{\(K_2:\ y=x^2,\ x<0\)} & \hi{\(K_2^{-1}:\ y=-\sqrt x\)}
+\end{tabular}
+\end{geometricbox}
+
+\begin{pitfallbox}[Classic Confusions]
+\small
+\begin{enumerate}
+  \item \(x=f^{-1}(y)\) is the same curve as \(y=f(x)\); \(y=f^{-1}(x)\) is its mirror image.
+  \item \err{\(K_2\) with \(K_1^{-1}\)}: not symmetric in \(y=x\).
+  \item \(\sqrt x\) is the non-negative root: never \err{\(\sqrt x=\pm\sqrt x\)}.
+  \item \(f^{-1}\) is not \(\frac1f\), and \(\sin^{-1}x\) is not \(\frac1{\sin x}\) (Exercise 1.4.9; not in the lecture).
+\end{enumerate}
+\end{pitfallbox}
+\end{minipage}
+
+\begin{analyticbox}[Quick Self-Test (not in the lecture; answers upside down below)]
+\small
+\textbf{a.} \(f(x)=3x+6\): find \(f^{-1}(x)\). \quad
+\textbf{b.} \((2,5)\) is on \(y=f(x)\): which point is on \(y=f^{-1}(x)\)? \quad
+\textbf{c.} \(f(x)=x^2\) for \(x\le0\): find \(f^{-1}(x)\).\\[3pt]
+\rotatebox{180}{\footnotesize a.\ \(\frac{x-6}{3}\) \quad b.\ \((5,2)\) \quad c.\ \(-\sqrt x\), \(x\ge0\)}
+\end{analyticbox}
+
+\end{document}

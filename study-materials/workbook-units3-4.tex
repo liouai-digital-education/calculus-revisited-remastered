@@ -20,7 +20,7 @@
   {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Study Guide Block I}
   {Units 3 and 4: Analytic Geometry and Functions}
   {Exercises, bridges replacing the textbook sections, graded hints and fully worked solutions with graphs}
-  {Unit 3: Lecture 1, Exercises 1.3.1--1.3.8 \(\cdot\) Unit 4: Lecture 2 and Notes Chapter III, Exercises 1.4.1--1.4.9}
+  {Unit 3: Lecture 1, Exercises 1.3.1--1.3.8 \(\cdot\) Unit 4: Lectures 2--3 and Notes Chapter III, Exercises 1.4.1--1.4.9}
 
 \begin{keyresult}[How to Use This Workbook]
 The Study Guide sends you to \emph{Thomas' Calculus}, sections 1.1--1.7, for these units. You do not need the book:
@@ -99,6 +99,18 @@ each unit opens with a short \hi{\textbf{bridge}} containing exactly what the ex
   \item \textbf{Absolute value:} \(|u|=+\sqrt{u^2}\) is the distance from \(u\) to \(0\), and \(|x-c|\) the distance from \(x\) to \(c\) (Lecture 2).
   \item \textbf{Quadratic formula:} \(ay^2 + by + c = 0 \implies y = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}\), real iff \(b^2 - 4ac \ge 0\).
 \end{itemize}
+\end{bridgebox}
+
+\begin{bridgebox}[Bridge from Lecture 3: Inverse Functions (Study Guide lecture 1.025)]
+\small
+\begin{itemize}
+  \item \textbf{Existence:} \(f:A\to B\) has an inverse \(f^{-1}:B\to A\) exactly when \(f\) is 1-1 and onto; then \(f(a)=b\iff f^{-1}(b)=a\) (segments 07--08).
+  \item \textbf{Computation:} solve \(y=f(x)\) for \(x\) to get \(x=f^{-1}(y)\), then rename the input (segments 04--05). \textbf{Check:} \(f^{-1}(f(x))=x\) and \(f(f^{-1}(x))=x\) (segment 06).
+  \item \textbf{Graph:} \(y=f^{-1}(x)\) is the mirror image of \(y=f(x)\) in the line \(y=x\) (segments 18--19).
+  \item \textbf{Cutting a curve:} at vertical tangents to get single-valued pieces, at horizontal tangents to get 1-1 pieces (segments 12--13). Match each piece with its own inverse (segment 22).
+\end{itemize}
+\textbf{Where it is used} (our own cross-references, not the Study Guide's): 1.4.1(c), arrows reversed; 1.4.7, solving for \(x\);
+1.4.8, cutting at vertical tangents; 1.4.9, \(f^{-1}\) for the lecture's own example \(2x-7\).
 \end{bridgebox}
 
 \begin{enumerate}[label=\textbf{1.4.\arabic*}]
@@ -569,7 +581,7 @@ valid for \(12 - 3x^2 \ge 0\), i.e.\ \(-2 \le x \le 2\). The two single-valued f
   f_+(x) = \frac{-x + \sqrt{12 - 3x^2}}{2}, \qquad f_-(x) = \frac{-x - \sqrt{12 - 3x^2}}{2} \qquad (x \in [-2, 2]).
 \]
 \noindent\begin{minipage}[c]{0.55\linewidth}
-The curve is a tilted ellipse. At \(x=\pm2\) the square root vanishes and the two branches meet, at \((2,-1)\) and \((-2,1)\): there the tangent is vertical, exactly where Gross's Notes (Chapter III, Section 4) tell us to cut a curve into single-valued pieces. \(f_+\) is the upper arc, \(f_-\) the lower arc.
+The curve is a tilted ellipse. At \(x=\pm2\) the square root vanishes and the two branches meet, at \((2,-1)\) and \((-2,1)\): there the tangent is vertical, exactly where Gross's Notes (Chapter III, Section 4) and Lecture 3 (segment 12) tell us to cut a curve into single-valued pieces. \(f_+\) is the upper arc, \(f_-\) the lower arc.
 \end{minipage}\hfill
 \begin{minipage}[c]{0.42\linewidth}\centering
 \begin{tikzpicture}[scale=0.75]
@@ -596,7 +608,7 @@ They are clearly different functions (for instance, at \(x = 1\), \(f^{-1}(1) = 
   \draw[HighlightOrange, very thick, domain=-4:3.3, samples=40] plot (\x, {1/(2*\x-7)});
   \draw[HighlightOrange, very thick, domain=3.7:9, samples=40] plot (\x, {1/(2*\x-7)});
   \draw[AxisGray, dotted] (3.5,-6) -- (3.5,7); \node[font=\tiny, HighlightOrange] at (5.4,-1.2) {$\frac1f$};
-\end{tikzpicture}\\ \footnotesize \(f\) and \(f^{-1}\) are mirror images in \(y=x\); \(\frac1f\) has a vertical asymptote at \(x=\frac72\).\end{center}
+\end{tikzpicture}\\ \footnotesize \(f\) and \(f^{-1}\) are mirror images in \(y=x\) (Lecture 3, segment 19); \(\frac1f\) has a vertical asymptote at \(x=\frac72\).\end{center}
 \end{solutionbox}
 
 \end{document}

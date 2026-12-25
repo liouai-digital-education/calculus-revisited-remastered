@@ -1,0 +1,435 @@
+\documentclass[11pt]{article}
+\usepackage{portfolio}
+\input{generated}
+\def\lecnum{3}
+\def\titrecourt{Inverse Functions}
+\def\nbtableaux{6}
+\def\ajoutsprojet{%
+\subsection{What sets this lecture apart}
+Gross writes with two chalks, and one of them is almost invisible in the photographs. It carries
+nearly everything about $f^{-1}$: those items were read from still frames of the video.}
+\def\iterations{%
+The 23 segments were checked on their renders, then on the assembled video. Ten choices made during
+the animation were listed for that review (for instance the filled and hollow dots at the break in
+segment 09, or the colours of $K_1^{-1}$ in segment 22); all were kept.}
+
+\begin{document}
+\couverture{Inverse Functions}{Switch in emphasis, existence, mirror images and principal values}
+           {images/seg19-3.jpg}
+
+\input{commun}
+
+% ---------------------------------------------------------------------------
+\section{Teaching sheet}
+
+\begin{minipage}[t]{0.47\linewidth}
+\begin{encadre}
+\textbf{In one sentence.} A function and its inverse “give us two different ways of expressing the
+same information”: the lecture says when the inverse exists, how its graph is obtained, and what to
+do when the function is not one-to-one.
+\end{encadre}
+
+\subsection{Learning objectives}
+\begin{itemize}
+  \item move from $y=f(x)$ to $x=f^{-1}(y)$ and explain what changes and what does not;
+  \item check that $f^{-1}\circ f$ and $f\circ f^{-1}$ both return the input;
+  \item decide from a diagram or a graph whether $f$ has an inverse function;
+  \item obtain the graph of $y=f^{-1}(x)$ by rotating, flipping and renaming, or as a mirror image in
+        $y=x$;
+  \item cut a curve into one-to-one pieces and match each piece with its own inverse.
+\end{itemize}
+
+\subsection{Common thread}
+The “switch in emphasis” opens the lecture with $2+3=5$ and $5-3=2$ and closes it with
+$y=f(x)$ and $x=f^{-1}(y)$. The equation and the curve stay the same; only the variable we
+emphasize, and the way we insist on drawing the axes, change.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\subsection{Progression}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l l X l l@{}}
+\toprule
+\textbf{Seg.} & \textbf{Time} & \textbf{Step} & \textbf{Function} & \textbf{Board}\\
+\midrule
+01 & \segdeb{01} & Introduction & motivation & --\\
+02 & \segdeb{02} & “Switch in emphasis” & motivation, example & 1\\
+03 & \segdeb{03} & Logarithm, inverse sine & example & 1\\
+04 & \segdeb{04} & $x=f^{-1}(y)$; $y=2x-7$ & definition, example & 1\\
+05 & \segdeb{05} & The machine run backwards & interpretation & 1\\
+06 & \segdeb{06} & Why $f^{-1}$; identity & derivation & 1\\
+07 & \segdeb{07} & One-to-one and onto required & recap, counterex. & 2\\
+08 & \segdeb{08} & Domain and image exchanged & definition, example & 2\\
+09 & \segdeb{09} & A break: not onto & counterexample & 2\\
+10 & \segdeb{10} & Doubling back: not one-to-one & counterex., result & 2\\
+11 & \segdeb{11} & Continuous and discrete & aside & 2\\
+12 & \segdeb{12} & $C=C_1\cup C_2\cup C_3$ & generalization & 3\\
+13 & \segdeb{13} & One-to-one pieces; $\sin^{-1}\frac12$ & generalization & 3\\
+14 & \segdeb{14} & One curve, two equations & concept & 3\\
+15 & \segdeb{15} & Rotate, then flip the axes & construction & 3\\
+16 & \segdeb{16} & A curve; renaming the axes & example, notation & 4\\
+17 & \segdeb{17} & The line $y=2x-7$ & worked example & 4\\
+18 & \segdeb{18} & $(x_1,y_1)$ and $(y_1,x_1)$ & derivation & 5\\
+19 & \segdeb{19} & Mirror images in $y=x$ & proof & 5\\
+20 & \segdeb{20} & $y^2=x$ and $y=x^2$ cut in two & counterex., fix & 5\\
+21 & \segdeb{21} & Principal values, $\sin x$ & concept, example & 6\\
+22 & \segdeb{22} & Matching the pieces & synthesis, caveat & 6\\
+23 & \segdeb{23} & Closing & recap & --\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\clearpage
+
+\section{Key concepts}
+\begin{multicols}{2}
+\normalsize
+\textbf{Inverse as a switch in emphasis.} $y=\log_b x$ and $b^y=x$ are “paraphrases of one
+another”. The form we use depends on the problem we are trying to solve. Knowing one gives the
+other: subtraction is known as soon as addition is.
+
+\textbf{$f^{-1}$ undoes $f$.} $f^{-1}(f(c))=c$ and $f(f^{-1}(d))=d$: composed in either order, the two
+machines give the identity function. This is what the notation $f^{-1}$ recalls.
+
+\textbf{The name of the input is irrelevant.} $y\mapsto\frac{y+7}{2}$ and $x\mapsto\frac{x+7}{2}$
+are the same machine. This remark prepares the passage from $x=f^{-1}(y)$ to $y=f^{-1}(x)$.
+
+\textbf{Existence.} Reversing the arrows gives a function on all of $B$ only if $f$ is onto, and a
+single-valued one only if $f$ is one-to-one. On a graph, a break shows “not onto”, a doubling back
+shows “not one-to-one”. An unbroken curve has an inverse only if it is always rising or always
+falling. Isolated data, on the other hand, may double back without repeating a value.
+
+\textbf{Same information, different picture.} With the domain listed first, or the input axis
+horizontal, $f$ and $f^{-1}$ look different, although the arrows and the equation are the same.
+
+\textbf{Rotate, flip, rename.} A positive $90^\circ$ rotation makes the input axis horizontal but
+gives it the wrong sense; a flip with respect to the $x$-axis corrects it. Neither changes
+$x=f^{-1}(y)$. Renaming the axes then gives $y=f^{-1}(x)$.
+
+\textbf{Mirror images.} On the same axes, $(x_1,y_1)\in C_1$ gives $(y_1,x_1)\in C_2$. In the
+isosceles triangle $OPQ$, the bisector of angle $O$ is the perpendicular bisector of $PQ$ and makes
+$45^\circ$ with the axis: it is the line $y=x$.
+
+\textbf{Breaking a curve into pieces.} A multivalued curve is cut at its vertical tangents, a curve
+that is not one-to-one at its horizontal tangents. Each piece is always rising or always falling.
+
+\textbf{Principal values.} Several pieces are equally good; the choice is arbitrary but must be
+stated, so that we can go back from a value to a single input. The risk is
+“misinterpretation versus non-comprehension”: believing we have understood.
+
+\textbf{Matching.} $K_1$ goes with $K_1^{-1}$, $K_2$ with $K_2^{-1}$. The pair $K_2$, $K_1^{-1}$ is
+not symmetric with respect to $y=x$.
+\end{multicols}
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Mathematical objects}
+\footnotesize
+\begin{longtable}{@{}p{4.3cm} p{11.2cm} l p{7.2cm}@{}}
+\toprule
+\textbf{Object} & \textbf{Form (board)} & \textbf{Board} & \textbf{Role}\\
+\midrule\endhead
+Addition, subtraction & $5-3=2$, $2+3=5$, $3+(5-3)=5$ & 1 & first “switch in emphasis”\\
+Logarithm, exponential & $y=\log_b x$; $b^y=x$ & 1 & paraphrases; emphasized variable underlined twice\\
+Inverse sine, sine & $y=\sin^{-1}x$; $x=\sin y$ & 1 & same\\
+Inverse function & $y=f(x)$; $x=f^{-1}(y)$ & 1 & general statement\\
+Linear example & $y=2x-7$; $x=f^{-1}(y)=\dfrac{y+7}{2}$ & 1, 4, 5 & machine, graph, mirror image\\
+Chain from $c$ & $c\xrightarrow{f}2c-7\xrightarrow{f^{-1}}\dfrac{(2c-7)+7}{2}=c$ & 1 & $f^{-1}$ undoes $f$\\
+Chain from $d$ & $d\xrightarrow{f^{-1}}\dfrac{d+7}{2}\xrightarrow{f}2\left(\dfrac{d+7}{2}\right)-7=d$ & 1 & $f$ undoes $f^{-1}$\\
+Identity & $f^{-1}\circ f=\text{Idnt}$; $f^{-1}(f(c))=c$; $f(f^{-1}(d))=d$ & 1 & composition in both orders\\
+Circle diagrams & $f$ from $A$ to $B$; $g=f^{-1}$ from $B$ to $A$, four elements each & 2 & reversed arrows; domain listed first\\
+Inverse on elements & $f(a)=b$; $g(b)=a$; $f^{-1}(b)=a$ & 2 & $g$ is $f^{-1}$\\
+Domain and image & $\operatorname{dom}f=\operatorname{Im}f^{-1}=A$; $\operatorname{Im}f=\operatorname{dom}f^{-1}=B$ & 2 & exchange\\
+Broken curve & $\operatorname{dom}f=[a,b]$, Range $f=[c,d]$, level $p$ & 2 & $f$ is not onto\\
+Humped curve & $f(x_1)=f(x_2)$, $x_1\ne x_2$, level $q$ & 2 & $f$ is not one-to-one\\
+Data plot & six crosses, level $q$, one added cross & 2 & discrete data may double back\\
+Multivalued curve & $C\colon y=f(x)$; $C=C_1\cup C_2\cup C_3$ & 3 & cut at the vertical tangents\\
+Ambiguous angle & $\sin^{-1}\frac12=\,?$ & 3 & needs a restriction\\
+Exponential curve & $y=10^x$; $x=\log_{10}y$ & 3 & one curve, two equations\\
+Change of axes & $90^\circ$ rotation, then “flip” wrt.\ $x$-axis & 3 & makes the input axis horizontal\\
+Rotated and flipped line & $(\frac72,0)$, $(0,-7)$ become $(0,\frac72)$, $(-7,0)$; $y=\dfrac{x+7}{2}$ & 4 & same process on a formula\\
+Curves $C_1$, $C_2$ & $C_1\colon y=f(x)$; $C_2\colon y=f^{-1}(x)$; $(x_1,y_1)\in C_1\to(y_1,x_1)\in C_2$ & 5 & coordinates exchanged\\
+Mirror diagram & $O$, $P(y_1,x_1)$, $Q(x_1,y_1)$, line $y=x$ & 5 & isosceles triangle and its bisector\\
+Sideways parabola & $y^2=x$; $C_1\colon y=+\sqrt x$; $C_2\colon y=-\sqrt x$ & 5 & cut at the vertical tangent\\
+Parabola & $K_1\colon y=x^2,\ x\ge0$; $K_2\colon y=x^2,\ x<0$ & 5 & cut at the horizontal tangent\\
+Sine curve & $y=\sin x$, levels $1$, $\frac12$, $-1$ & 6 & pieces one-to-one and onto $[-1,1]$\\
+Inverse pieces & $K_1$, $K_1^{-1}\colon y=+\sqrt x$, $K_2$, $K_2^{-1}$, line $y=x$ & 6 & right and wrong pairs\\
+\bottomrule
+\end{longtable}
+\normalsize
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Fidelity to the sources}
+\begin{minipage}[t]{0.31\linewidth}
+\subsection{Said but not written}
+\normalsize
+\begin{itemize}
+  \item the introduction and the closing;
+  \item the clerk who makes change by adding (no amount is given);
+  \item multiplication and division as inverses;
+  \item the words “independent” and “dependent variable”;
+  \item two elements of $A$ sent to the same element of $B$ (a gesture only);
+  \item the always-falling curve;
+  \item the restriction to $\pm90^\circ$ and the answer $30^\circ$;
+  \item the words “congruent”, “isosceles” and “45 degree angle”;
+  \item “principal values”, “one-to-one and onto”.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\subsection{Written but not said}
+\normalsize
+\begin{itemize}
+  \item the four intercepts of the two lines on board 4;
+  \item the level $p$ and the points $x_1$, $x_2$, $x_3$ on board 3;
+  \item $C_1\colon y=\sqrt x$ on board 6.
+\end{itemize}
+\subsection{Slips corrected on screen}
+\begin{itemize}
+  \item “$f$ is not defined on all of $B$”: this is said of the inverse;
+  \item $p$ “in our image”: it lies in the range, but is not a value of $f$;
+  \item “not single-valued” for “not one-to-one”, three times;
+  \item “functions whose sine is $\frac12$” for “angles”;
+  \item $y=\sqrt x=\pm\sqrt x$ on board 5 states the problem; the screen shows
+        $(\sqrt x)^2=x$ and $(-\sqrt x)^2=x$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+\subsection{Adaptation choices}
+\normalsize
+\begin{itemize}
+  \item $f$ is blue and $f^{-1}$ green; for curves cut in two, blue and orange mark the two pieces;
+  \item at the break, a filled dot below and a hollow dot above: the board does not say which value
+        $f$ takes;
+  \item rotations, flips and folds are exact transformations of the plotted points;
+  \item the solution of $y=2x-7$ for $x$ is neither spoken nor written, so it is not shown;
+  \item “one-to-one” and “identity function” are written in full (board: “1-1”, “Idnt”).
+\end{itemize}
+\subsection{Reading the boards}
+The first sheet holds boards 1 and 2, the second boards 3 to 6 (3 top left, 4 bottom left, 5 top
+right, 6 bottom right). One of the six data crosses of board 2 is missing from the photograph; the
+video is followed.
+\end{minipage}
+\clearpage
+
+\section{Original boards}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{images/boards/board1-1.jpg}\\[2pt]
+{\footnotesize\color{grisfonce}Board 1: switch in emphasis, $f^{-1}$, machine, identity. Board 2:
+circle diagrams, graphs without an inverse, data (source: MIT OpenCourseWare).}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{images/boards/board1-2.jpg}\\[2pt]
+{\footnotesize\color{grisfonce}Boards 3 to 6, photographed on a single sheet (source: MIT
+OpenCourseWare).}
+\end{center}
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Storyboard}
+\vspace{-4pt}
+{\small Three still frames per segment, taken from the final render (without portrait or
+subtitles). Times are those of the assembled video.}
+\par\vspace{6pt}
+
+\storyseg{01}{Introduction}{Motivation}
+{A follow-up to one-to-one and onto functions: a pre-calculus topic, met from about the first grade.}
+{One-to-one and onto function, then “First grade → Pre-calculus → Calculus”.}
+{Function from $A$ to $B$, one-to-one and onto.}
+{The whole segment (no board): recall of lecture 2 and spoken words.}
+
+\storyseg{02}{“Switch in emphasis”}{Motivation, example}
+{$2+3=5$ and $5-3=2$ say the same thing. A clerk makes change by adding on to the purchase.}
+{Arrow under the emphasized number; bars for bill, purchase, change; then $3+(5-3)=5$.}
+{$2+3=5$, $5-3=2$, $3+(5-3)=5$.}
+{The change-making bars (no amounts, as none is given), “Subtraction is the inverse of addition”, the
+signs $\Leftrightarrow$ and $\Rightarrow$.}
+\clearpage
+
+\storyseg{03}{Logarithm and inverse sine}{Example, vocabulary}
+{$y=\log_b x$ and $b^y=x$ are paraphrases; so are $y=\sin^{-1}x$ and $x=\sin y$. Independent and
+dependent variables exchange their roles.}
+{Each pair linked by $\Leftrightarrow$; the emphasized variable turns orange.}
+{$y=\log_b x$, $b^y=x$; $y=\sin^{-1}x$, $x=\sin y$.}
+{Multiplication and division, the names of the functions and of the variables; colour replaces the
+double underlining.}
+
+\storyseg{04}{The notation $f^{-1}$}{Definition, worked example}
+{If $y=f(x)$, switching the emphasis gives $x=f^{-1}(y)$. Solving $y=2x-7$ for $x$, as in high
+school, already meant finding an inverse function.}
+{Boxed general statement; the example in two columns, linked by a double arrow.}
+{$y=f(x)=2x-7$, $x=f^{-1}(y)=\frac{y+7}{2}$.}
+{Only “Solve for $x$ in terms of $y$”.}
+\clearpage
+
+\storyseg{05}{The machine run backwards}{Mechanical interpretation}
+{Input $x$, output $2x-7$. Run backwards, the input is $y$ and the output $\frac{y+7}{2}$. The name of
+the input does not affect how the machine behaves.}
+{The arrows of the $f$-machine reverse and turn green, the box becomes the $f^{-1}$-machine, then $y$
+is replaced by $x$.}
+{$x\mapsto2x-7$, $y\mapsto\frac{y+7}{2}$, $x\mapsto\frac{x+7}{2}$.}
+{The moving dot, and the words “input” and “output” on the inverse machine; the board keeps both
+directions on one box.}
+
+\storyseg{06}{Why $f^{-1}$? The identity function}{Derivation}
+{$c$ goes through $f$, then $f^{-1}$, and comes back; $d$ goes through $f^{-1}$, then $f$, and comes
+back. Each machine undoes the other.}
+{Two machines in a chain; they change places for the second order; two boxed results.}
+{$f^{-1}(f(c))=c$, $f(f^{-1}(d))=d$, $f^{-1}\circ f$ and $f\circ f^{-1}$ equal to the identity
+function.}
+{The boxes, “Add 7, divide by 2”, “Double, subtract 7”, and $f\circ f^{-1}$ written as the identity.}
+\clearpage
+
+\storyseg{07}{One-to-one and onto required}{Recap, counterexamples}
+{The inverse is defined by reversing the arrows. If $f$ is not onto, it is not defined on all of $B$;
+if $f$ is not one-to-one, it is not single-valued.}
+{Blue arrows, reversed in green; an unreached element in red; then two red arrows leaving the same
+element.}
+{$f$ from $A$ to $B$, reversed arrows for $f^{-1}$.}
+{The diagram that is not one-to-one (a gesture only) and all captions.}
+
+\storyseg{08}{Domain and image exchanged}{Definition, counterintuitive example}
+{$f(a)=b$ and $g(b)=a$, where $g$ is $f^{-1}$. If the domain is listed first and the labels are
+hidden, the two diagrams do not look alike.}
+{The four relations; then the two diagrams side by side, the letters disappear, and the arrows that
+cross are highlighted.}
+{$\operatorname{dom}f=\operatorname{Im}f^{-1}=A$, $\operatorname{Im}f=\operatorname{dom}f^{-1}=B$.}
+{$f^{-1}\colon B\to A$, “domain” and “image” above the circles; the board strikes the letters out.}
+\clearpage
+
+\storyseg{09}{A break in the curve}{Counterexample}
+{$f$ has domain $[a,b]$ and range $[c,d]$. No element of the domain maps into $p$: if there is a break
+in the curve, the function is not onto.}
+{Axes, broken curve and dashed guides; the level $p$ passes through the gap; “$f$ is not onto”.}
+{$\operatorname{dom}f=[a,b]$, Range $f=[c,d]$, level $p$.}
+{The filled and hollow dots at the break, the moving point, “$f$ has no inverse”.}
+
+\storyseg{10}{The curve doubles back}{Counterexample, result}
+{At the level $q$, $f(x_1)=f(x_2)$ although $x_1\ne x_2$. An unbroken curve has an inverse only if it
+is always rising or always falling.}
+{Level $q$ meeting the curve twice, dashed lines down to $x_1$ and $x_2$; then a rising and a falling
+curve under the boxed conclusion.}
+{$f(x_1)=f(x_2)$, $x_1\ne x_2$.}
+{The falling curve and the boxed conclusion (spoken).}
+\clearpage
+
+\storyseg{11}{Continuous and discrete}{Aside}
+{A continuous variable is defined on a whole interval; discrete data are isolated. They can double
+back without two of them sharing the same $y$, although a further one might.}
+{Two small graphs side by side, then six crosses; the level $q$ meets one cross, then the added one.}
+{Six data points, level $q$, one added point.}
+{The comparison of the two kinds of variable, the highlighted interval and the dashed guides.}
+
+\storyseg{12}{Multivalued curves}{Generalization}
+{A smooth multivalued curve can be broken down into single-valued curves by cutting it at its vertical
+tangents. Each piece is always rising or always falling.}
+{A vertical line meets the S-shaped curve three times; the tangent points are marked; the three pieces
+come apart.}
+{$C\colon y=f(x)$, $C=C_1\cup C_2\cup C_3$.}
+{The sentence “Multivalued function = union of single-valued functions”, the simple curve shown first,
+the vertical line, the separation.}
+\clearpage
+
+\storyseg{13}{One-to-one pieces; $\sin^{-1}\frac12$}{Generalization, example}
+{A curve that is not one-to-one is cut at its horizontal tangents. “The angle whose sine is $\frac12$”
+has infinitely many answers; between $-90^\circ$ and $90^\circ$ it must be $30^\circ$.}
+{Horizontal tangents marked, then the level $p$; the sine curve with its angles, the restricted piece
+in orange.}
+{$\sin^{-1}\frac12=\,?$, level $\frac12$, angles $30^\circ$, $150^\circ$, …}
+{The graph of the sine with its angles, the flipped graph, the sentences, the label $x_4$.}
+
+\storyseg{14}{One curve, two equations}{Concept}
+{The same curve is $y=f(x)$ and $x=f^{-1}(y)$: for instance $y=10^x$ and $x=\log y$. From $x_1$ we
+reach $y_1$; with the arrows reversed, from $y_1$ we reach $x_1$.}
+{One curve with its two names; blue path from $x_1$ to $y_1$, then green path back.}
+{$y=10^x$, $x=\log_{10}y$; $x_1$, $y_1$.}
+{The point running up the curve.}
+\clearpage
+
+\storyseg{15}{Rotate, then flip the axes}{Geometric construction}
+{We are not used to an input on the vertical axis. A positive $90^\circ$ rotation puts it the right
+way, but with the opposite sense; a flip with respect to the $x$-axis corrects it.}
+{“Input” and “output” on the axes; the figure turns, then folds over; the start and the result side
+by side.}
+{$90^\circ$ rotation, flip with respect to the $x$-axis.}
+{The curve (axes only on the board), “input” and “output”, the sentence naming the two steps.}
+
+\storyseg{16}{The same for a curve; renaming the axes}{Example, notation}
+{Moving the axes does not change the equation, only the picture. If we agree to call the horizontal
+axis $x$, $x=f^{-1}(y)$ becomes $y=f^{-1}(x)$.}
+{A copy of the graph turns, folds and becomes green; the axis names are exchanged.}
+{$y=f(x)$, $x=f^{-1}(y)$, $y=f^{-1}(x)$.}
+{Nothing: matches board 4, which stacks the three pictures.}
+\clearpage
+
+\storyseg{17}{The line $y=2x-7$}{Worked example}
+{$y=2x-7$ and $x=\frac{y+7}{2}$ are two names for the same line. Rotated, flipped and renamed, it
+becomes $y=\frac{x+7}{2}$: the two equations are inverses of one another.}
+{The line and its intercepts turn and fold over; two boxed equations; the check is written below.}
+{$(\frac72,0)$, $(0,-7)$; $(0,\frac72)$, $(-7,0)$; $y=\frac{x+7}{2}$.}
+{The check $x\to\frac{x+7}{2}\to2\cdot\frac{x+7}{2}-7=x$ (spoken).}
+
+\storyseg{18}{From $(x_1,y_1)$ to $(y_1,x_1)$}{Question, derivation}
+{How are the curves $y=f(x)$ and $y=f^{-1}(x)$ related on the same axes? If $(x_1,y_1)$ is on $C_1$,
+then $(y_1,x_1)$ is on $C_2$.}
+{Two curves on the same axes; the implications are written one by one while the points and their
+guides appear.}
+{$y_1=f(x_1)$, $x_1=f^{-1}(y_1)$, $(y_1,x_1)\in C_2$.}
+{The curves $C_1$ and $C_2$, only named on the board at this point, and the guides.}
+\clearpage
+
+\storyseg{19}{Mirror images in $y=x$}{Geometric proof}
+{Two congruent triangles make $OPQ$ isosceles. The bisector of angle $O$ is the perpendicular bisector
+of $PQ$ and makes $45^\circ$ with the axis: it is the line $y=x$.}
+{The two triangles, triangle $OPQ$ and its bisector; $Q$ folds onto $P$, then $C_1$ onto $C_2$; boxed
+result.}
+{$P(y_1,x_1)$, $Q(x_1,y_1)$, $y=x$.}
+{“$45^\circ$” (spoken), the filled triangles, the folds, the boxed sentence.}
+
+\storyseg{20}{Curves without an inverse function}{Counterexamples, remedy}
+{One $x$ yields two values of $y$ on $y^2=x$: we break the curve at the vertical tangent. One positive
+$y$ comes from two values of $x$ on $y=x^2$: same remedy.}
+{Each curve in white, then cut into a blue and an orange piece with their names.}
+{$C_1\colon y=+\sqrt x$, $C_2\colon y=-\sqrt x$; $K_1$ ($x\ge0$), $K_2$ ($x<0$).}
+{$(\sqrt x)^2=x$, $(-\sqrt x)^2=x$, $x_1^2=x_2^2=y_1$, the separation of the halves.}
+\clearpage
+
+\storyseg{21}{Principal values}{Concept, example}
+{Which piece do we use? The danger is not failing to understand, but thinking that we know. Each piece
+of the sine curve is one-to-one and onto $[-1,1]$; we agree on one of them.}
+{$\sin^{-1}\frac12=\,?$ and its candidates; the pieces alternate blue and orange; from $\frac12$ we go
+back to the angles.}
+{$y=\sin x$, levels $1$, $\frac12$, $-1$.}
+{“Principal values”, “one-to-one and onto”; the board's arrows go down to $y=-1$, here they stop on
+the $x$-axis.}
+
+\storyseg{22}{Matching the pieces}{Synthesis, caveat}
+{$K_1$ and $K_1^{-1}$ are symmetric with respect to the $45^\circ$ line, and so are $K_2$ and
+$K_2^{-1}$. But $K_2$ and $K_1^{-1}$ together are not.}
+{The four curves and $y=x$; then only the wrong pair stays bright, then a correct one.}
+{$K_1$, $K_1^{-1}\colon y=+\sqrt x$, $K_2$, $K_2^{-1}$, $y=x$.}
+{The formula $y=-\sqrt x$, the folds, the signs of $x$ and $y$, the horizontal line.}
+\clearpage
+
+\storyseg{23}{Closing}{Recap}
+{The rest is left to the exercises. A function and its inverse give us two different ways of
+expressing the same information; we use whichever is to our advantage.}
+{The previous graph fades out; $y=f(x)\Leftrightarrow x=f^{-1}(y)$, the sentence, then a gold box.}
+{$y=f(x)$, $x=f^{-1}(y)$.}
+{The sentence; the equivalence is taken from board 1.}
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Credits and licence}
+\begin{minipage}[t]{0.6\linewidth}
+Adapted from \emph{Calculus Revisited: Single Variable Calculus} (RES.18-006), Prof. Herbert
+Gross, MIT OpenCourseWare. Licence CC BY-NC-SA 4.0.
+
+Changes: the original video is replaced by new Manim animations; a portrait and subtitles are
+added; the opening and closing credits are removed. The lecture audio is the original. The
+animations were made with the assistance of AI.
+
+Independent, non-commercial adaptation, not affiliated with MIT or OpenCourseWare, shared under
+the same CC BY-NC-SA 4.0 licence.
+\end{minipage}
+\end{document}
