@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+
+\SetHeaderMeta{Lecture 1 \(\cdot\) Analytic Geometry}{Lecture Companion}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Block I, Unit 3}
+  {Lecture 1: Analytic Geometry}
+  {``A picture is worth a thousand words'': numbers, points, lines and systems}
+  {Video 36:43 \(\cdot\) 24 segments \(\cdot\) 6 original boards \(\cdot\) Study Guide lecture 1.010 \(\cdot\) Exercises 1.3.1--1.3.8}
+
+\begin{keyresult}[The Lecture in One Sentence]
+Every \ana{analytic} statement (increasing, greater than, belongs to, solves) has a \geo{geometric}
+translation (rising, to the right of, lies inside, intersects). The picture guides intuition but never
+replaces the algebra, and it is only available as long as it can be drawn. Because a straight line
+approximates any smooth curve near a point, the line is the basic building block of analytic geometry.
+\end{keyresult}
+
+\noindent\begin{minipage}[t]{0.52\textwidth}
+\subsection*{What You Should Be Able to Do}
+\begin{itemize}
+  \item treat a number as a point on a line and an ordered pair as a point in the plane;
+  \item describe a function as an input \(\to\) output machine, including a machine with two inputs;
+  \item say what a picture proves, and why a graph needs (inputs \(+\) outputs) dimensions;
+  \item read an equation or inequality in \(x\) and \(y\) as a set of points;
+  \item define slope and use it to recognize parallel and perpendicular lines;
+  \item write the equation of a line and solve a \(2\times2\) system as an intersection.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\subsection*{How to Use This Companion}
+\begin{enumerate}
+  \item Skim pages 1--2 before you press play.
+  \item Keep the roadmap open while watching; pause at each \geo{\(\leftrightarrow\)} transition.
+  \item Read Section~2 right after the video.
+  \item Tick the self-check, then start Exercises 1.3.1--1.3.8.
+\end{enumerate}
+\subsection*{Colour Key (Video and Paper)}
+\small
+\gold{\textbf{Gold}} key result (boxed) \quad \ana{\textbf{Blue}} analytic side, object 1\\
+\geo{\textbf{Green}} geometric side, object 2, true \quad \hi{\textbf{Orange}} construction\\
+\err{\textbf{Red}} error, excluded, false
+\end{minipage}
+
+% ------------------------------------------------------------------------------
+\section{Timestamped Roadmap}
+The marker \geo{\(\leftrightarrow\)} flags the moments where an analytic idea is translated into a
+picture (or back). Board numbers refer to the six photographed boards of the original lecture.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}c c X l c@{}}
+\toprule
+\textbf{Seg.} & \textbf{Time} & \textbf{What happens} & \textbf{Role} & \textbf{Board} \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART A --- THE DICTIONARY BETWEEN NUMBERS AND PICTURES}\\
+01 & 00:00 & Title; ``analytic'' versus ``visualize'' & motivation & -- \\
+02 & 00:40 & \geo{\(\leftrightarrow\)} ``Profits rose'': \emph{increasing} becomes \emph{rising} & motivation & 1 \\
+03 & 01:40 & \geo{\(\leftrightarrow\)} \(5\div3\) and \(6\div3\): a number becomes a point & historical motivation & 1 \\
+04 & 03:43 & Ordered pairs (Descartes): \((2,3)\neq(3,2)\) & definition & 1 \\
+05 & 04:59 & \geo{\(\leftrightarrow\)} Dictionary: \emph{greater than} = \emph{higher than} / \emph{to the right of} & summary & 1 \\
+06 & 05:48 & The distance machine \(s=16t^2\) & example & 2 \\
+07 & 06:43 & A pair as input: \(V=\pi r^2h\), \((2,3)\mapsto12\pi\), \((3,2)\mapsto18\pi\) & generalization & 2 \\
+08 & 07:56 & Pictures run out: input \(+\) output dimensions & caveat & -- \\
+09 & 09:07 & \geo{\(\leftrightarrow\)} \((a+b)^2\) read off a dissected square & geometric proof & 2 \\
+10 & 10:12 & \geo{\(\leftrightarrow\)} \((a+b)^3\) read off a dissected cube & generalization & 2 \\
+11 & 11:03 & \((a+b)^4\): no picture, the algebra still works & counterexample & 2 \\
+12 & 12:08 & Aside: \emph{squared}, \emph{cubed}, but \emph{to the fourth power} & observation & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART B --- SETS OF POINTS, AND WHY LINES MATTER}\\
+13 & 13:02 & \geo{\(\leftrightarrow\)} \(S=\{(x,y):x^2+y^2=25\}\) is a circle & definition, example & 3 \\
+14 & 15:01 & \geo{\(\leftrightarrow\)} \(<25\) inside, \(>25\) outside & generalization & 3 \\
+15 & 16:43 & Why lines? The tangent as a local approximation & transition & 3 \\
+16 & 17:54 & Interpolating \(\log 3\) between \(\log 2\) and \(\log 4\) & example, caveat & 3 \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART C --- LINES}\\
+17 & 20:47 & Slope \(=\) rise\,/\,run \(=\Delta y/\Delta x\) & definition & 5 \\
+18 & 23:33 & \(m=\tan\varphi\), but only with equal scales & restatement & 5 \\
+19 & 24:50 & Angle between two lines; parallel and perpendicular & derivation & 5 \\
+20 & 27:36 & The line \(\{(x,y):x=a\}\) versus the point \(x=a\) & definition & 4 \\
+21 & 29:03 & Equation of a line through a point with slope \(m\) & definition & 4 \\
+22 & 30:03 & Worked example: \(y=3x-1\); is \((8,23)\) on it? \((8,12)\)? & worked example & 4 \\
+23 & 32:25 & \geo{\(\leftrightarrow\)} Solving a system \(=\) intersecting lines; inequalities \(=\) regions & synthesis & 6 \\
+24 & 36:16 & Closing: analytic \(\leftrightarrow\) geometric & summary & -- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ------------------------------------------------------------------------------
+\section{The Ideas, Part by Part}
+
+\subsection{Part A: Numbers, Pairs and Machines (00:00--13:02)}
+
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\begin{analyticbox}[Analytic Side]
+\begin{itemize}
+  \item numbers are ordered: \(3>2\);
+  \item an ordered pair keeps its order: \((2,3)\neq(3,2)\);
+  \item a function is \emph{increasing} when larger inputs give larger outputs.
+\end{itemize}
+\end{analyticbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{geometricbox}[Geometric Side]
+\begin{itemize}
+  \item \(3\) lies \emph{to the right of} \(2\), or \emph{higher than} \(2\);
+  \item \((2,3)\) and \((3,2)\) are different points of the plane;
+  \item the graph of an increasing function is \emph{rising}.
+\end{itemize}
+\end{geometricbox}
+\end{minipage}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \draw[->, AxisGray, thick] (-0.3,1.8) -- (5.0,1.8) node[right] {\small\color{AxisGray}number line};
+  \foreach \x in {0,1,2,3} \draw[AxisGray] (\x*1.4,1.7) -- (\x*1.4,1.9) node[below=4pt] {\small $\x$};
+  \fill[HighlightOrange] ({5/3*1.4},1.8) circle (2.5pt) node[above=3pt] {\small\hi{$\tfrac53$}};
+  \begin{scope}[xshift=8cm]
+    \draw[->, AxisGray, thick] (-0.3,0) -- (4.0,0) node[right] {\small $x$};
+    \draw[->, AxisGray, thick] (0,-0.3) -- (0,3.6) node[above] {\small $y$};
+    \foreach \k in {1,2,3} {
+      \draw[AxisGray] (\k,-0.08) -- (\k,0.08) node[below=2pt] {\tiny $\k$};
+      \draw[AxisGray] (-0.08,\k) -- (0.08,\k) node[left=2pt] {\tiny $\k$};
+    }
+    \draw[dashed, AxisGray!60] (2,0) -- (2,3) -- (0,3);
+    \draw[dashed, AxisGray!60] (3,0) -- (3,2) -- (0,2);
+    \fill[AnalyticBlue] (2,3) circle (2.5pt) node[above right] {\small\ana{$(2,3)$}};
+    \fill[GeometricGreen] (3,2) circle (2.5pt) node[above right] {\small\geo{$(3,2)$}};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Machines.} A function is a rule that turns an input into an output. The \emph{distance machine}
+takes a time \(t\) and returns \(16t^2\); its graph lives in a plane, because \(1+1=2\). The \emph{volume
+machine} of a cylinder takes the pair \((r,h)\) and returns \(\pi r^2h\); order matters again, since
+\((2,3)\mapsto12\pi\) but \((3,2)\mapsto18\pi\), and its graph needs \(2+1=3\) dimensions.
+
+\begin{spokenbox}[Said in the Lecture, Worth Remembering]
+``A picture is worth a thousand words'', but only if you can draw it. The square shows
+\((a+b)^2=a^2+2ab+b^2\) and the cube shows \((a+b)^3=a^3+3a^2b+3ab^2+b^3\); for
+\((a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4\) no picture exists, and the algebra is just as valid.
+The picture \emph{illustrates} a proof; it is not \emph{necessary} for it.
+\end{spokenbox}
+
+\subsection{Part B: Sets of Points and Local Approximation (13:02--20:47)}
+
+An equation in \(x\) and \(y\) defines a set of points. Testing membership is pure arithmetic; the picture
+comes on top. Since \(3^2+4^2=25\), \((3,4)\in S=\{(x,y):x^2+y^2=25\}\). Since \(1^2+2^2=5<25\),
+\((1,2)\notin S\): it lies \emph{inside} the circle of radius \(5\).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[->, AxisGray] (-2.7,0) -- (2.7,0) node[right] {\small $x$};
+  \draw[->, AxisGray] (0,-2.7) -- (0,2.7) node[above] {\small $y$};
+  \fill[BlueTint] (0,0) circle (2cm);
+  \draw[GeometricGreen, very thick] (0,0) circle (2cm);
+  \fill[GeometricGreen] (1.2,1.6) circle (2.2pt) node[above right] {\footnotesize\geo{$(3,4)\in S$}};
+  \fill[ErrorRed] (0.4,0.8) circle (2.2pt) node[right] {\footnotesize\err{$(1,2)\notin S$}};
+  \node[font=\footnotesize, align=left, anchor=west] at (2.9,0.6) {%
+    \geo{on: \(x^2+y^2=25\)}\\ \ana{inside: \(x^2+y^2<25\)}\\ \hi{outside: \(x^2+y^2>25\)}};
+  \begin{scope}[xshift=8.6cm, yshift=-1.4cm]
+    \draw[->, AxisGray] (0,0) -- (4.7,0) node[right] {\small $x$};
+    \draw[->, AxisGray] (0,0) -- (0,2.8) node[above] {\small $y=\log_{10}x$};
+    \foreach \x in {1,2,3,4} \draw[AxisGray] (\x,-0.06) -- (\x,0.06) node[below=2pt] {\tiny $\x$};
+    \draw[InkBlack, very thick, domain=0.85:4.5, samples=50] plot (\x, {3.4*ln(\x)/ln(10)});
+    \draw[HighlightOrange, thick] (2,{3.4*0.30103}) -- (4,{3.4*0.60206});
+    \fill[AnalyticBlue] (2,{3.4*0.30103}) circle (2pt);
+    \fill[AnalyticBlue] (4,{3.4*0.60206}) circle (2pt);
+    \fill[HighlightOrange] (3,{3.4*0.45154}) circle (2pt) node[right=2pt] {\tiny\hi{chord: 0.452}};
+    \fill[GeometricGreen] (3,{3.4*0.47712}) circle (2pt) node[above left] {\tiny\geo{true: 0.477}};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{Why lines?} Near a point \(p\), the tangent line is a good approximation of a smooth curve, and
+the approximation gets worse as you move away from \(p\): this is the derivative on the horizon.
+Linear interpolation replaces an arc by a chord. Between \(\log 2=0.301\) and \(\log 4=0.602\) it
+estimates \(\log 3\approx0.452\), whereas \(\log 3=0.477\): the chord lies \emph{below} this curve, so the
+method is only trustworthy on short intervals.
+
+\subsection{Part C: Lines (20:47--36:43)}
+
+\begin{keyresult}[Slope, Angle, Parallel, Perpendicular]
+\begin{itemize}
+  \item \textbf{Slope.} \(m=\dfrac{\text{rise}}{\text{run}}=\dfrac{\Delta y}{\Delta x}=\dfrac{y_2-y_1}{x_2-x_1}=\dfrac{y_1-y_2}{x_1-x_2}\).
+        It depends neither on the order of the two points nor on which two points you pick (similar triangles).
+  \item \textbf{Trigonometry.} \(m=\tan\varphi\), where \(\varphi\) is the angle with the \(x\)-axis, \emph{only if both axes use the same unit}.
+  \item \textbf{Angle between two lines.} \(\displaystyle\tan(\varphi_1-\varphi_2)=\frac{m_1-m_2}{1+m_1m_2}\).
+        Numerator \(0\): \(\ell_1\parallel\ell_2\iff m_1=m_2\). Denominator \(0\): \(\ell_1\perp\ell_2\iff m_1m_2=-1\).
+  \item \textbf{Line through \((x_1,y_1)\) with slope \(m\).} \(\dfrac{y-y_1}{x-x_1}=m\), that is \(y-y_1=m(x-x_1)\).
+\end{itemize}
+\end{keyresult}
+
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\textbf{Worked example (segment 22).} Slope \(3\) through \((2,5)\):
+\(y-5=3(x-2)\), so \(y=3x-1\). Then \(3\cdot8-1=23\), so \((8,23)\) is on the line; \((8,12)\) is not,
+and since \(12<23\) it lies \emph{below} the line.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\textbf{Systems (segment 23).} \(y=3x-1\) and \(y=x+1\) give \(3x-1=x+1\), so \(x=1\), \(y=2\):
+\((1,2)\in\ell_1\cap\ell_2\). Two lines meet in one point, in no point (parallel) or in every point
+(the same line). The inequalities \(y<x+1\), \(y>3x-1\) describe a region.
+\end{minipage}
+
+\begin{pitfallbox}[Say Which Universe You Are In]
+``\(x=a\)'' is a single point on the number line but a vertical line in the plane. Writing
+\(\{(x,y):x=a\}\) removes the ambiguity. A vertical line has no slope, so it is the one line that the
+form \(y-y_1=m(x-x_1)\) cannot describe.
+\end{pitfallbox}
+
+% ------------------------------------------------------------------------------
+\section{Spoken versus Written}
+
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\begin{spokenbox}[Said Aloud, Never Written on the Boards]
+\begin{itemize}
+  \item the opening restatement of the title;
+  \item the dimension count (segment 08);
+  \item the aside on \emph{squared}, \emph{cubed}, \emph{to the fourth power};
+  \item the cube cut into eight blocks;
+  \item the closing remarks and the pointer to the textbook.
+\end{itemize}
+\end{spokenbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{pitfallbox}[Reading the Boards: Clarifications on Screen]
+\begin{itemize}
+  \item Board 2 reads \(a^2+2ab+b^2\); an automatic transcription that shows ``\(2abr\)'' is wrong.
+  \item A board scrawl that looks like ``\(\tan'g\)'' is \(\tan\varphi\); the video writes \(\varphi\) throughout.
+  \item No slip of the tongue affects the mathematics of this lecture.
+\end{itemize}
+\end{pitfallbox}
+\end{minipage}
+
+% ------------------------------------------------------------------------------
+\section{Glossary of the Lecture's Words}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Word in the audio} & \textbf{Meaning} & \textbf{French} \\
+\midrule
+analytic / geometric & stated with numbers and equations / stated with pictures & analytique / géométrique \\
+ordered pair & pair \((a,b)\) in which the order matters & couple (ordonné) \\
+rise, run & vertical change \(\Delta y\), horizontal change \(\Delta x\) & dénivelé, déplacement horizontal \\
+slope & \(\Delta y/\Delta x\) & pente, coefficient directeur \\
+intercept & point where a line crosses an axis & abscisse / ordonnée à l'origine \\
+solution set & set of all values (or points) satisfying a condition & ensemble des solutions \\
+locus & set of points described by a condition & lieu géométrique \\
+tangent line & line that best fits a curve near a point & tangente \\
+interpolation & estimating between two known values with a chord & interpolation (linéaire) \\
+simultaneous equations & a system to be solved together & système d'équations \\
+half-plane, region & set of points satisfying a linear inequality & demi-plan, région \\
+squared, cubed & second and third powers (named after square and cube) & au carré, au cube \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ------------------------------------------------------------------------------
+\section{Self-Check Before Exercises 1.3.1--1.3.8}
+\begin{itemize}[label=\tickbox]
+  \item I can explain why \((2,3)\neq(3,2)\) and why the graph of \(V=\pi r^2h\) needs three dimensions.
+  \item I can explain why no picture can prove \((a+b)^4\), and why the formula is still true.
+  \item I can decide by arithmetic whether a point is inside, on or outside \(x^2+y^2=R^2\).
+  \item I know when \(m=\tan\varphi\) is valid and when to stay with \(\Delta y/\Delta x\).
+  \item I can obtain both conditions \(m_1=m_2\) and \(m_1m_2=-1\) from the angle formula.
+  \item I can write a line from a point and a slope, or from two points, and intersect two lines.
+\end{itemize}
+\textbf{Next:} Exercises 1.3.1--1.3.8 in the \emph{Units 3 \& 4 Workbook}; the \emph{Cheat Sheet 1} for revision.
+
+\end{document}

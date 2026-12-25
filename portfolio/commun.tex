@@ -1,0 +1,148 @@
+% Pages shared by every lecture: project, process, style guide.
+% Expected macros: \lecnum, \titrecourt, \nbseg, \dureetotale (generated.tex),
+%                  \nbtableaux, \ajoutsprojet, \iterations (lecture file).
+
+\section{The project}
+
+\begin{minipage}[t]{0.60\linewidth}
+\subsection{Intent}
+In 1970, at MIT, Herbert Gross recorded a series of calculus lectures (\emph{Calculus Revisited})
+that MIT OpenCourseWare distributes freely. His explanations are crystal clear, but the original
+footage (a blackboard filmed in low definition) is hard to follow today.
+
+The project keeps \textbf{the professor's original voice} and replaces the picture with
+\textbf{new mathematical animations}, built with Manim and synchronized word by word with the
+audio. Each formula appears at the moment it is spoken; a portrait of the professor and subtitles
+complete the frame.
+
+\subsection{This document}
+It documents lecture \lecnum{} end to end: the production method (shared by all lectures), the
+pedagogical analysis of the lecture, the mathematical objects it handles, a comparison of what is
+said with what is written on the board, and finally the complete storyboard, segment by segment,
+illustrated with three frames taken from the final render.
+
+\subsection{Sources}
+\begin{itemize}
+  \item the lecture video (MIT OCW, RES.18-006, 300 kbit/s) and its audio track;
+  \item the official transcript (PDF);
+  \item \nbtableaux{} photographs of the boards written during the lecture.
+\end{itemize}
+\ajoutsprojet
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}
+\vspace{6pt}
+\begin{tabular}{@{}p{0.48\linewidth}@{\hspace{0.04\linewidth}}p{0.48\linewidth}@{}}
+\chiffre{\dureetotale}{minutes of lecture} & \chiffre{\nbseg}{animated segments} \\[4pt]
+\chiffre{1080p}{1920 × 1080, 60 fps} & \chiffre{±0.1 s}{sync tolerance} \\[4pt]
+\chiffre{\nbtableaux}{source boards} & \chiffre{100\%}{original audio}
+\end{tabular}
+\end{minipage}
+\clearpage
+
+\section{Production process}
+
+\begin{center}
+\begin{tikzpicture}[
+  etape/.style={rectangle,rounded corners=2pt,fill=black,text=white,minimum height=2.5cm,
+                text width=4.25cm,align=left,inner sep=7pt,font=\small},
+  fleche/.style={-latex,line width=1.2pt,ordoux}]
+  \node[etape] (a) at (0,0)    {{\color{or}\sffamily\bfseries 1. Prepare}\\[3pt]
+     Audio extraction, word-level timestamped transcript (faster-whisper), subtitles, boards.};
+  \node[etape] (b) at (5.15,0) {{\color{or}\sffamily\bfseries 2. Analyze}\\[3pt]
+     Pedagogical sequence, concepts, mathematical objects; gaps between speech and board.};
+  \node[etape] (c) at (10.3,0) {{\color{or}\sffamily\bfseries 3. Segment}\\[3pt]
+     Start of each segment in seconds; segmentation approved before any animation.};
+  \node[etape] (d) at (15.45,0){{\color{or}\sffamily\bfseries 4. Animate}\\[3pt]
+     One Manim scene per segment, timed to the words; 1080p render, then review.};
+  \node[etape] (e) at (20.6,0) {{\color{or}\sffamily\bfseries 5. Assemble}\\[3pt]
+     Clips placed at their timestamps, original audio, portrait and subtitles.};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[fleche] (\x) -- (\y);
+  \node[font=\scriptsize\ttfamily,text=grisfonce,anchor=north] at (a.south) {scripts/prepare.py};
+  \node[font=\scriptsize\ttfamily,text=grisfonce,anchor=north] at (b.south) {work/analysis.md};
+  \node[font=\scriptsize\ttfamily,text=grisfonce,anchor=north] at (c.south) {work/segments.json};
+  \node[font=\scriptsize\ttfamily,text=grisfonce,anchor=north] at (d.south) {scenes/segMM.py};
+  \node[font=\scriptsize\ttfamily,text=grisfonce,anchor=north] at (e.south) {scripts/assemble.py};
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+
+\begin{minipage}[t]{0.32\linewidth}
+\subsection{Principles}
+\begin{itemize}
+  \item \textbf{Fidelity.} Notation and content follow the speech and the boards; the
+        professor's slips of the tongue are corrected on screen and flagged.
+  \item \textbf{Transparency.} Every illustration missing from the boards is declared (the
+        “Not on the board” field of the storyboard).
+  \item \textbf{One idea at a time.} What is no longer discussed fades out before anything new;
+        key results are boxed in gold.
+  \item \textbf{Continuity.} Each scene starts exactly on the last frame of the previous one:
+        the final cut shows no jump.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\subsection{Syncing to the speech}
+The timestamped transcript gives the instant of every word. Each scene carries a
+“spoken cue → visual action” table: a formula is written on the word that says it, a figure is
+drawn during the sentence that describes it. A scene's duration is set by the segmentation
+(start of the next segment minus start of this one), to within 0.1 s.
+
+\subsection{Quality control}
+\begin{itemize}
+  \item duration, resolution and frame rate checked on every render;
+  \item still frames inspected: overlaps, reserved zones, mathematical accuracy;
+  \item uncached, uninterrupted render before copying into the project.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+\subsection{Iterations}
+\iterations
+
+\subsection{Tools}
+Python 3.13, Manim Community, faster-whisper, FFmpeg, \LaTeX. The scenes were written with the
+help of specialized AI agents (Claude Code): concept extraction and audio-synced animation. Every
+render was then reviewed frame by frame.
+\end{minipage}
+\clearpage
+
+\section{Style guide}
+
+\begin{minipage}[t]{0.40\linewidth}
+\subsection{One colour, one role}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}l@{}}
+\pastille{or}{Gold}{title, result to remember (box)}\\
+\pastille{white}{White}{text, formulas, curve under study}\\
+\pastille{gris}{Grey}{axes, ticks, labels}\\
+\pastille{bleu}{Blue}{object 1, analytic notion}\\
+\pastille{vert}{Green}{object 2, geometric notion, true}\\
+\pastille{orange}{Orange}{construction, highlight}\\
+\pastille{rouge}{Red}{error, exclusion, false}
+\end{tabular}
+\renewcommand{\arraystretch}{1.25}
+
+\vspace{6pt}
+Black background; at most three accent colours on screen; information never relies on colour
+alone. An object keeps its colour in the formula, the drawing and the label.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}
+\subsection{One zone, one content}
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+  \fill[black] (0,0) rectangle (14.22,8);
+  \node[text=or,font=\sffamily\small] at (7.11,7.45) {Title (one per segment)};
+  \draw[gris,dashed] (0.3,1.0) rectangle (13.92,6.9);
+  \node[text=white,font=\sffamily\small,align=center] at (7.11,4.6)
+       {Content: figure on the left, formulas on the right\\ (two columns centred at $x=\pm3.2$)};
+  \fill[orange!70!black,opacity=0.85] (0.2,0.15) rectangle (1.7,2.0);
+  \node[text=white,font=\sffamily\scriptsize,align=center] at (0.95,1.07) {Portrait};
+  \fill[bleufonce,opacity=0.85] (2.0,0.15) rectangle (12.22,0.85);
+  \node[text=white,font=\sffamily\scriptsize] at (7.11,0.5) {Subtitles (reserved bottom band)};
+\end{tikzpicture}
+\end{center}
+\subsection{Typography and animation}
+All text is typeset in \LaTeX{} (same family as the formulas), in English, the language of the
+lecture. Sizes: title 48, main formula 44, text 32, labels 26 minimum.
+\texttt{Write} for a formula (0.8 to 1.5 s), \texttt{Create} for a drawing (1 to 2 s),
+\texttt{Indicate} or a gold box for emphasis, \texttt{FadeOut} to free up space.
+\end{minipage}
+\clearpage

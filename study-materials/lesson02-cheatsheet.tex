@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+\geometry{top=1.5cm, bottom=1.5cm, left=1.5cm, right=1.5cm, headheight=22pt}
+
+\SetHeaderMeta{Lecture 2 \(\cdot\) Functions}{Cheat Sheet}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Cheat Sheet 2}
+  {Functions at a Glance}
+  {One A4 sheet, front and back: definition, intervals, neighbourhoods, absolute value, composition}
+  {Video 38:37 \(\cdot\) Exercises 1.4.1--1.4.9 \(\cdot\) Colours as in the video: \ana{blue} \(f\), \geo{green} \(g\) and image, \hi{orange} \(g\circ f\), \err{red} forbidden or excluded}
+
+% ==============================================================================
+% FRONT
+% ==============================================================================
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+\begin{keyresult}[1. \(f:A\to B\) \(\cdot\) 00:49--05:56]
+\small
+A \emph{rule} that assigns to \textbf{each} \(a\in A\) \textbf{an} (exactly one) element \(f(a)\in B\).
+\begin{itemize}
+  \item \textbf{Domain} \(A\) \quad \textbf{Range} \(B\) (Gross's word; today: codomain)
+  \item \textbf{Image} \(f(A)=\{f(x):x\in A\}\subseteq B\), the part of \(B\) actually used
+  \item Surplus elements of \(B\) are allowed; two \(a\)'s may share one image
+\end{itemize}
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \draw[AxisGray, thick] (0,0) ellipse (0.7 and 1.15) node[above=1.2cm, font=\scriptsize] {$A$};
+  \draw[AxisGray, thick] (3,0) ellipse (0.8 and 1.15) node[above=1.2cm, font=\scriptsize] {$B$};
+  \fill[GreenTint] (3,0.25) ellipse (0.5 and 0.6);
+  \node[font=\tiny, GeometricGreen] at (3,-0.55) {$f(A)$};
+  \foreach \y/\t in {0.6/0.55, 0/0.55, -0.6/0.05} {
+    \fill[InkBlack] (0,\y) circle (1.5pt);
+    \draw[->, AnalyticBlue, thick] (0.1,\y) -- (2.9,\t);
+  }
+  \fill[InkBlack] (3,0.55) circle (1.5pt); \fill[InkBlack] (3,0.05) circle (1.5pt);
+  \fill[InkBlack] (3,-0.85) circle (1.5pt) node[right, font=\tiny] {surplus};
+\end{tikzpicture}
+\end{keyresult}
+
+\begin{geometricbox}[2. Onto, 1-1, Inverse \(\cdot\) 05:56--13:53]
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\textbf{onto} & \(f(A)=B\): nothing in \(B\) is left over (else \(f\) maps \emph{into} \(B\))\\
+\textbf{1-1} & \(f(a_1)=f(a_2)\Rightarrow a_1=a_2\)\\
+\textbf{inverse} & reverse the arrows: \(g:B\to A\) exists \(\iff\) \(f\) is 1-1 \emph{and} onto
+\end{tabularx}
+\centering
+\begin{tikzpicture}[scale=0.6]
+  \foreach \sx/\lab/\col in {0/{invertible}/GeometricGreen, 3.6/{not 1-1}/ErrorRed, 7.2/{not onto}/ErrorRed} {
+    \begin{scope}[xshift=\sx cm]
+      \draw[AxisGray] (0,0) ellipse (0.5 and 0.9); \draw[AxisGray] (1.9,0) ellipse (0.5 and 0.9);
+      \node[below, font=\tiny, text=\col] at (0.95,-0.95) {\lab};
+    \end{scope}}
+  \foreach \y in {0.4,-0.4} {\fill (0,\y) circle (1.3pt); \fill (1.9,\y) circle (1.3pt); \draw[->, AnalyticBlue] (0.08,\y) -- (1.82,\y);}
+  \begin{scope}[xshift=3.6cm]
+    \foreach \y in {0.4,-0.4} {\fill (0,\y) circle (1.3pt); \draw[->, AnalyticBlue] (0.08,\y) -- (1.82,0);}
+    \fill (1.9,0) circle (1.3pt);
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \fill (0,0) circle (1.3pt); \draw[->, AnalyticBlue] (0.08,0) -- (1.82,0.4);
+    \fill (1.9,0.4) circle (1.3pt); \fill (1.9,-0.4) circle (1.3pt); \draw[ErrorRed] (1.9,-0.4) circle (3pt);
+  \end{scope}
+\end{tikzpicture}
+\end{geometricbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{analyticbox}[3. Free Fall, Made Honest \(\cdot\) 13:53--17:46]
+\small
+\(s=16t^2\) only between release and impact \(t_G\):
+\[
+  s(t)=\begin{cases}0, & t<0\\ 16t^2, & 0\le t\le t_G\\ 16t_G^2, & t>t_G\end{cases}
+\]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[->, AxisGray] (-1.2,0) -- (3.4,0) node[right] {\tiny $t$};
+  \draw[->, AxisGray] (0,-0.2) -- (0,2.3) node[above] {\tiny $s$};
+  \draw[AnalyticBlue, very thick] (-1.1,0) -- (0,0);
+  \draw[AnalyticBlue, very thick, domain=0:2, samples=30] plot (\x, {0.45*\x*\x});
+  \draw[AnalyticBlue, very thick] (2,1.8) -- (3.2,1.8);
+  \draw[dashed, AxisGray] (2,0) node[below, font=\tiny] {$t_G$} -- (2,1.8);
+  \node[font=\tiny, GeometricGreen, align=center] at (0.6,1.5) {1-1 while\\falling};
+\end{tikzpicture}\\
+\raggedright Experiments last an \emph{interval} of time: domains are intervals.
+\end{analyticbox}
+
+\begin{geometricbox}[4. Intervals, Point versus Dot \(\cdot\) 17:46--20:50]
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\((a,b)=\{x:a<x<b\}\) & open, endpoints excluded (\(\circ\))\\
+\([a,b]=\{x:a\le x\le b\}\) & closed, endpoints included (\(\bullet\))\\
+\([a,b)=\{x:a\le x<b\}\) & half-open
+\end{tabularx}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[->, AxisGray] (-0.4,0) -- (4.4,0);
+  \draw[GeometricGreen, ultra thick] (1,0) -- (3.2,0);
+  \fill[GeometricGreen] (1,0) circle (2.5pt) node[below=4pt] {\tiny $a$};
+  \draw[GeometricGreen, thick, fill=white] (3.2,0) circle (2.5pt) node[below=4pt] {\tiny $b$};
+  \node[right, font=\tiny\color{AxisGray}] at (3.4,0.25) {$[a,b)$};
+\end{tikzpicture}\\
+\raggedright A point has no thickness: the dot only \emph{reminds} you; the inequality decides.
+\(\tfrac12\in(0,1)\), \(0\notin(0,1)\), \(0\in[0,1]\).
+\end{geometricbox}
+\end{minipage}
+
+\begin{analyticbox}[5. Neighbourhoods of \(c\) \(\cdot\) 20:50--25:33]
+\small
+\begin{minipage}[c]{0.63\linewidth}
+\begin{itemize}
+  \item \textbf{Neighbourhood:} an open interval with \(c\) inside it.
+  \item \textbf{Symmetric:} \((c-h,c+h)\). Equal intervals \(L\pm h\) on the \(y\)-axis come from unequal ones around \(c\): keep the smaller half-width.
+  \item \textbf{Deleted:} remove \(c\) itself. \(f(x)=\dfrac{x^2-9}{x-3}\) gives \(\frac00\) at \(3\), yet \(f(x)=x+3\) for every \(x\neq3\).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \draw[->, AxisGray] (-0.5,0) -- (3.5,0) node[right] {\tiny $x$};
+  \draw[->, AxisGray] (0,-0.2) -- (0,3.2) node[above] {\tiny $y$};
+  \draw[AnalyticBlue, very thick] (0,1) -- (3.2,2.6);
+  \draw[AnalyticBlue, thick, fill=white] (1.6,1.8) circle (2.5pt);
+  \draw[dashed, AxisGray] (1.6,0) node[below, font=\tiny] {$3$} -- (1.6,1.8) -- (0,1.8) node[left, font=\tiny] {$6$};
+  \node[font=\tiny, AnalyticBlue] at (2.3,2.75) {$y=\frac{x^2-9}{x-3}$};
+\end{tikzpicture}
+\end{minipage}
+\end{analyticbox}
+
+\newpage
+% ==============================================================================
+% BACK
+% ==============================================================================
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+\begin{keyresult}[6. Distance and Absolute Value \(\cdot\) 25:33--29:40]
+\small\[
+  |x_1-x_2|=+\sqrt{(x_1-x_2)^2}=\begin{cases}x_1-x_2 \text{ if } x_1\ge x_2\\ x_2-x_1 \text{ if } x_1<x_2\end{cases}
+\]
+\small
+\textbf{Solve \(|x-3|<2\) in two ways.}
+\begin{itemize}
+  \item \geo{\textbf{Picture:}} less than \(2\) units from \(3\), so \(1<x<5\).
+  \item \ana{\textbf{Algebra:}} \((x-3)^2<4\iff(x-1)(x-5)<0\iff1<x<5\).
+\end{itemize}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[->, AxisGray, thick] (0,0) -- (6,0);
+  \foreach \x in {1,3,5} \draw[AxisGray] (\x,-0.1) -- (\x,0.1) node[below=4pt] {\small $\x$};
+  \draw[GeometricGreen, ultra thick] (1.08,0) -- (4.92,0);
+  \draw[GeometricGreen, thick, fill=white] (1,0) circle (2.5pt);
+  \draw[GeometricGreen, thick, fill=white] (5,0) circle (2.5pt);
+  \draw[<->, HighlightOrange] (1,0.3) -- node[above] {\tiny $2$} (3,0.3);
+  \draw[<->, HighlightOrange] (3,0.3) -- node[above] {\tiny $2$} (5,0.3);
+\end{tikzpicture}
+\end{keyresult}
+
+\begin{analyticbox}[7. Equality, Sum, Product \(\cdot\) 29:40--33:16]
+\small
+\begin{itemize}
+  \item \(f=g\iff\operatorname{dom}f=\operatorname{dom}g\) \textbf{and} \(f(x)=g(x)\) for every \(x\). Same image is not enough:
+        on \(\{0,1\}\), \(0\mapsto0,1\mapsto1\) and \(0\mapsto1,1\mapsto0\) differ.
+  \item \((f+g)(x)=f(x)+g(x)\), \quad \((fg)(x)=f(x)g(x)\).
+  \item With \(f(x)=2x\), \(g(x)=x+1\) on \(\{1,2,3\}\): \(h(x)=3x+1\), \(K(x)=2x^2+2x\).
+\end{itemize}
+\end{analyticbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{keyresult}[8. Composition \(q=g\circ f\) \(\cdot\) 33:16--38:37]
+\centering
+\begin{tikzpicture}[node distance=0.3cm]
+  \node (x) {\small $x$};
+  \node[draw=AnalyticBlue, fill=BlueTint, rounded corners=2pt, right=of x, inner sep=3pt] (f) {\ana{$f$}};
+  \node[right=of f] (fx) {\small $f(x)$};
+  \node[draw=GeometricGreen, fill=GreenTint, rounded corners=2pt, right=of fx, inner sep=3pt] (g) {\geo{$g$}};
+  \node[right=of g] (gfx) {\small \hi{$g(f(x))$}};
+  \draw[->] (x) -- (f); \draw[->] (f) -- (fx); \draw[->] (fx) -- (g); \draw[->] (g) -- (gfx);
+\end{tikzpicture}\\[4pt]
+\small
+\raggedright Read ``\(g\) circle \(f\)'': apply \(f\) \emph{first}. \(\operatorname{dom}(g\circ f)=\operatorname{dom}f\).\\[2pt]
+\textbf{Example:} \(f(x)=2x\), \(g(x)=x+1\)
+\begin{align*}
+  (fg)(x) &= 2x(x+1) = 2x^2+2x\\
+  (f\circ g)(x) &= f(g(x)) = 2(x+1) = 2x+2\\
+  (g\circ f)(x) &= g(f(x)) = 2x+1
+\end{align*}
+Three different functions: \(g\circ f\neq f\circ g\neq fg\).
+\end{keyresult}
+
+\begin{pitfallbox}[Classic Confusions]
+\small
+\begin{enumerate}
+  \item One input, two outputs: \err{not a function}. Two inputs, one output: allowed (just not 1-1).
+  \item Range is not image: \(B\) may be larger than \(f(A)\).
+  \item \(f^{-1}\) is the inverse function, not \(1/f\) (Exercise 1.4.9: \(f(x)=2x-7\) gives \(f^{-1}(x)=\frac{x+7}{2}\), but \(\frac1{f(x)}=\frac1{2x-7}\)).
+  \item Never divide by \(x-3\) \emph{at} \(x=3\): simplify only on the deleted neighbourhood.
+\end{enumerate}
+\end{pitfallbox}
+\end{minipage}
+
+\begin{analyticbox}[Quick Self-Test (answers upside down below)]
+\small
+\textbf{a.} \(A=\{1,2,3\}\), \(f(a)=4a\), \(B=\{4,8,12,16\}\): onto? 1-1? \quad
+\textbf{b.} Write \(|x+1|\le3\) as an interval. \quad
+\textbf{c.} \(f(x)=x^2\), \(g(x)=x+1\): \((f\circ g)(2)\) and \((g\circ f)(2)\)?\\[3pt]
+\rotatebox{180}{\footnotesize a.\ 1-1, not onto (16 unused) \quad b.\ \([-4,2]\) \quad c.\ \(9\) and \(5\)}
+\end{analyticbox}
+
+\end{document}

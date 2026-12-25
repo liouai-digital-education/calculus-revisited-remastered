@@ -1,0 +1,3047 @@
+1
+00:00:00,070 --> 00:00:03,770
+HERBERT GROSS: Hi, our lesson today concerns functions.
+
+2
+00:00:03,770 --> 00:00:06,490
+And in the certain manner of speaking, this is perhaps
+
+3
+00:00:06,490 --> 00:00:09,690
+where a course in calculus should usually begin.
+
+4
+00:00:09,690 --> 00:00:12,990
+After all, what will be studying is a relationship
+
+5
+00:00:12,990 --> 00:00:14,710
+between certain variables.
+
+6
+00:00:14,710 --> 00:00:17,800
+This is what we mean by a function in general.
+
+7
+00:00:17,800 --> 00:00:20,840
+Or at least, in particular, with our emphasis on real
+
+8
+00:00:20,840 --> 00:00:23,200
+variables and graphs that we were talking about.
+
+9
+00:00:23,200 --> 00:00:26,800
+And what we would like to do now is to motivate the concept
+
+10
+00:00:26,800 --> 00:00:31,110
+of function from a more general point of view in terms
+
+11
+00:00:31,110 --> 00:00:34,310
+of the language of sets that we have talked about and read
+
+12
+00:00:34,310 --> 00:00:36,510
+about in our supplementary notes.
+
+13
+00:00:36,510 --> 00:00:40,849
+Let's then begin with a basic general definition of what a
+
+14
+00:00:40,849 --> 00:00:44,900
+function is, after which we will specialize and talk about
+
+15
+00:00:44,900 --> 00:00:46,750
+functions of a real variable for the
+
+16
+00:00:46,750 --> 00:00:49,770
+remainder of the lecture.
+
+17
+00:00:49,770 --> 00:00:54,340
+We begin with a definition written this way.
+
+18
+00:00:54,340 --> 00:00:56,980
+A function f from A to B--
+
+19
+00:00:56,980 --> 00:00:58,270
+see, it's written this way.
+
+20
+00:00:58,270 --> 00:01:02,849
+It means f is a function from A to B means that f is a rule,
+
+21
+00:01:02,849 --> 00:01:10,610
+which assigns to each element in set A, an element in set B.
+
+22
+00:01:10,610 --> 00:01:12,500
+Now of course, this may sound like just an
+
+23
+00:01:12,500 --> 00:01:14,190
+empty bunch of words.
+
+24
+00:01:14,190 --> 00:01:16,800
+But if we come here and look a little bit at a picture, we
+
+25
+00:01:16,800 --> 00:01:19,180
+get the idea as to what's going on.
+
+26
+00:01:19,180 --> 00:01:21,880
+Namely, we may visualize our sets as circles.
+
+27
+00:01:21,880 --> 00:01:23,670
+And what does the function do?
+
+28
+00:01:23,670 --> 00:01:31,360
+The function assigns to each element of A, an element of B.
+
+29
+00:01:31,360 --> 00:01:33,900
+In fact, notice the geometric wording again.
+
+30
+00:01:33,900 --> 00:01:37,920
+This element is mapped into this element by f.
+
+31
+00:01:37,920 --> 00:01:41,410
+This element is mapped into this element by f.
+
+32
+00:01:41,410 --> 00:01:43,630
+And this element is mapped into this one.
+
+33
+00:01:43,630 --> 00:01:46,329
+And while we're looking at this, perhaps it would be a
+
+34
+00:01:46,329 --> 00:01:51,360
+good chance to emphasize not to read more into a definition
+
+35
+00:01:51,360 --> 00:01:52,840
+than what's already there.
+
+36
+00:01:52,840 --> 00:01:57,520
+You see when we say that f assigns to each element of A,
+
+37
+00:01:57,520 --> 00:02:00,600
+what we mean is we will not allow something
+
+38
+00:02:00,600 --> 00:02:03,220
+like this to happen.
+
+39
+00:02:03,220 --> 00:02:07,390
+We will not say, for example, let f send this element into
+
+40
+00:02:07,390 --> 00:02:09,510
+this one and this one.
+
+41
+00:02:09,510 --> 00:02:11,840
+This becomes non well-defined.
+
+42
+00:02:11,840 --> 00:02:13,360
+It becomes ambiguous.
+
+43
+00:02:13,360 --> 00:02:16,370
+In other words, we do not want to have to make the value
+
+44
+00:02:16,370 --> 00:02:20,030
+judgment as to which of two things we are going to look
+
+45
+00:02:20,030 --> 00:02:23,060
+back at as being what A maps into.
+
+46
+00:02:23,060 --> 00:02:25,010
+And why that's the case we'll mention
+
+47
+00:02:25,010 --> 00:02:27,880
+as our course proceeds.
+
+48
+00:02:27,880 --> 00:02:32,820
+Also, notice that when we say that each element of A is
+
+49
+00:02:32,820 --> 00:02:37,090
+assigned to an element of B, two things are implied here.
+
+50
+00:02:37,090 --> 00:02:40,510
+First of all, notice that we do not insist that all
+
+51
+00:02:40,510 --> 00:02:43,079
+of B be used up.
+
+52
+00:02:43,079 --> 00:02:46,020
+You see, in other words, here's some surplus B's over
+
+53
+00:02:46,020 --> 00:02:50,380
+here, which are not used up by A's with respect to f.
+
+54
+00:02:50,380 --> 00:02:54,900
+And secondly, whereas we prohibit the same A from
+
+55
+00:02:54,900 --> 00:03:00,540
+having two different images in B, we do not prohibit one B
+
+56
+00:03:00,540 --> 00:03:05,780
+from being the image of two different elements in A. In
+
+57
+00:03:05,780 --> 00:03:08,470
+other words, notice that even though both of these elements
+
+58
+00:03:08,470 --> 00:03:12,900
+here are assigned to the same element in B with respect to
+
+59
+00:03:12,900 --> 00:03:16,690
+f, there certainly is no violation of our definition
+
+60
+00:03:16,690 --> 00:03:22,590
+that each element here was assigned to an element here.
+
+61
+00:03:22,590 --> 00:03:25,710
+By the way, this leads in the literature to three different
+
+62
+00:03:25,710 --> 00:03:28,930
+terms that we should define right now.
+
+63
+00:03:28,930 --> 00:03:34,180
+One of these is the set A itself and that's called the
+
+64
+00:03:34,180 --> 00:03:38,720
+domain of f.
+
+65
+00:03:38,720 --> 00:03:41,090
+You see this is what f is defined on.
+
+66
+00:03:41,090 --> 00:03:43,870
+The domain is the set A over here.
+
+67
+00:03:43,870 --> 00:03:45,400
+Often abbreviated--
+
+68
+00:03:45,400 --> 00:03:47,190
+well, there are many different abbreviations.
+
+69
+00:03:47,190 --> 00:03:51,310
+Sometimes one just writes D-O-M with an f or D-O-M with
+
+70
+00:03:51,310 --> 00:03:51,830
+a subscript.
+
+71
+00:03:51,830 --> 00:03:54,180
+Or a capital D with a subscript f.
+
+72
+00:03:54,180 --> 00:03:58,140
+But we will adapt to these notations as we need them.
+
+73
+00:03:58,140 --> 00:04:02,600
+But for our purposes all the domain of f is, it's the set
+
+74
+00:04:02,600 --> 00:04:07,970
+A. It's the set on which f operates to assign values, ok.
+
+75
+00:04:07,970 --> 00:04:13,140
+And then the companion to that is the set B. And B, almost
+
+76
+00:04:13,140 --> 00:04:16,789
+again in graphic terms, is called the range of f.
+
+77
+00:04:22,730 --> 00:04:26,080
+And by the way, as you look at the range of f, you may get
+
+78
+00:04:26,080 --> 00:04:29,640
+the feeling that somehow or other, this little element
+
+79
+00:04:29,640 --> 00:04:32,000
+over here is kind of out of place.
+
+80
+00:04:32,000 --> 00:04:36,330
+That maybe somehow or other let me just circle this.
+
+81
+00:04:36,330 --> 00:04:39,290
+Let me call this the set C. Somehow or other, you get the
+
+82
+00:04:39,290 --> 00:04:45,620
+feeling that C describes much better what f does to A than
+
+83
+00:04:45,620 --> 00:04:49,550
+B. Because you see, each of the elements in C is used up
+
+84
+00:04:49,550 --> 00:04:52,852
+as being the image of at least one element in A. Somehow or
+
+85
+00:04:52,852 --> 00:04:55,860
+other you see, we could have deleted this element B without
+
+86
+00:04:55,860 --> 00:04:57,750
+too much loss of continuity.
+
+87
+00:04:57,750 --> 00:05:02,410
+And to get around this we interject still a third
+
+88
+00:05:02,410 --> 00:05:11,410
+definition, C. It's called the image of f.
+
+89
+00:05:11,410 --> 00:05:13,240
+You see, image verses range.
+
+90
+00:05:13,240 --> 00:05:15,740
+Image is the part that's actually used up
+
+91
+00:05:15,740 --> 00:05:17,490
+by f with the mapping.
+
+92
+00:05:17,490 --> 00:05:20,310
+And sometimes this is even abbreviated as follows.
+
+93
+00:05:20,310 --> 00:05:23,690
+You use the same f as one uses for the function and then a
+
+94
+00:05:23,690 --> 00:05:26,530
+capital A in parentheses to indicate what?
+
+95
+00:05:26,530 --> 00:05:32,030
+This is a set of all things of the form f of x where x is in
+
+96
+00:05:32,030 --> 00:05:35,040
+A. In other words, again, the standard notation if we want
+
+97
+00:05:35,040 --> 00:05:36,090
+to look at it this way.
+
+98
+00:05:36,090 --> 00:05:41,960
+If we call this element here a and this element here b, to
+
+99
+00:05:41,960 --> 00:05:49,130
+indicate that a was mapped into b by the function f or
+
+100
+00:05:49,130 --> 00:05:56,260
+the rule f, we often write that as f of a equals b.
+
+101
+00:05:56,260 --> 00:06:00,350
+Now in many places, including our text, there is no
+
+102
+00:06:00,350 --> 00:06:04,220
+distinction made between the image and the range.
+
+103
+00:06:04,220 --> 00:06:07,860
+And the reason for this is that in many situations, the
+
+104
+00:06:07,860 --> 00:06:11,620
+image and the range turn out to be quite the same thing.
+
+105
+00:06:11,620 --> 00:06:14,450
+In fact, if they do turn out to be the same thing, we call
+
+106
+00:06:14,450 --> 00:06:16,840
+that a rather special type of function.
+
+107
+00:06:16,840 --> 00:06:21,650
+Namely, the function from A to B is said to be onto if its
+
+108
+00:06:21,650 --> 00:06:23,740
+image equals its range.
+
+109
+00:06:23,740 --> 00:06:27,745
+Now again, in terms of words, that doesn't say very much.
+
+110
+00:06:27,745 --> 00:06:29,650
+The image equals the range.
+
+111
+00:06:29,650 --> 00:06:32,050
+What does that mean, image equals the range?
+
+112
+00:06:32,050 --> 00:06:34,270
+Perhaps the best way to see this is
+
+113
+00:06:34,270 --> 00:06:36,060
+by means of an example.
+
+114
+00:06:36,060 --> 00:06:38,040
+The example I have in mind is this.
+
+115
+00:06:38,040 --> 00:06:40,800
+And this happens many, many times in mathematics.
+
+116
+00:06:40,800 --> 00:06:42,710
+One begins with a set.
+
+117
+00:06:42,710 --> 00:06:45,170
+In this case, I picked A to be the set consisting of the
+
+118
+00:06:45,170 --> 00:06:47,520
+numbers 1, 2, and 3.
+
+119
+00:06:47,520 --> 00:06:52,230
+Frequently, one defines a function explicitly on A
+
+120
+00:06:52,230 --> 00:06:54,970
+without any regard to a second set B.
+
+121
+00:06:54,970 --> 00:06:57,630
+For example, in this illustration I've said, let f
+
+122
+00:06:57,630 --> 00:07:02,620
+of a be 4a for each a in set capital A. Well, what are the
+
+123
+00:07:02,620 --> 00:07:04,320
+elements of capital A?
+
+124
+00:07:04,320 --> 00:07:05,789
+They are 1, 2, and 3.
+
+125
+00:07:05,789 --> 00:07:08,350
+So according to this recipe, what do we have?
+
+126
+00:07:08,350 --> 00:07:11,870
+Well, f of 1 is 4.
+
+127
+00:07:11,870 --> 00:07:14,460
+f of 2, see, it's what?
+
+128
+00:07:14,460 --> 00:07:17,120
+4 times 2 is 8.
+
+129
+00:07:17,120 --> 00:07:19,650
+And f of 3.
+
+130
+00:07:19,650 --> 00:07:20,280
+That's what?
+
+131
+00:07:20,280 --> 00:07:22,360
+4 times 3 is 12.
+
+132
+00:07:22,360 --> 00:07:28,180
+Let me now invent a new set B. And the elements of B, as you
+
+133
+00:07:28,180 --> 00:07:33,830
+could probably guess, are going to be 4, 8, and 12.
+
+134
+00:07:33,830 --> 00:07:39,110
+And now I look at my function f from A to B.
+
+135
+00:07:39,110 --> 00:07:44,370
+Notice that in this case the function from A to B uses up
+
+136
+00:07:44,370 --> 00:07:46,910
+all of B. In fact, in terms of a diagram, you see
+
+137
+00:07:46,910 --> 00:07:48,190
+here's A. Has what?
+
+138
+00:07:48,190 --> 00:07:50,159
+1, 2, and 3.
+
+139
+00:07:50,159 --> 00:07:54,779
+And here's B, which is made up of 4, 8, and 12.
+
+140
+00:07:54,779 --> 00:07:56,529
+Now, what does have f do?
+
+141
+00:07:56,529 --> 00:07:59,110
+It maps 1 into 4.
+
+142
+00:07:59,110 --> 00:08:01,080
+It maps 2 into 8.
+
+143
+00:08:01,080 --> 00:08:04,400
+And it maps 3 into 12.
+
+144
+00:08:04,400 --> 00:08:05,700
+What's happened here?
+
+145
+00:08:05,700 --> 00:08:08,870
+A has not only mapped into B, but all of B
+
+146
+00:08:08,870 --> 00:08:10,350
+is used up in this.
+
+147
+00:08:10,350 --> 00:08:13,720
+In other words, notice then that the range of B and the
+
+148
+00:08:13,720 --> 00:08:17,590
+image of B in this particular case happen to be the same.
+
+149
+00:08:17,590 --> 00:08:20,910
+This will happen in every single case where we start
+
+150
+00:08:20,910 --> 00:08:25,240
+with a set A and define a function on A. Namely, we see
+
+151
+00:08:25,240 --> 00:08:29,620
+what f of x is for each x in A, take the collection of all
+
+152
+00:08:29,620 --> 00:08:34,430
+those images, call that set B, and then you see by default so
+
+153
+00:08:34,430 --> 00:08:39,630
+to speak, B will be both the range and the image of f.
+
+154
+00:08:39,630 --> 00:08:42,790
+And it's in this sense that in most textbook examples that we
+
+155
+00:08:42,790 --> 00:08:46,100
+deal with, we need not make any distinction between the
+
+156
+00:08:46,100 --> 00:08:49,320
+range of the function and the image of the function.
+
+157
+00:08:49,320 --> 00:08:52,650
+But roughly speaking then, just to keep things straight,
+
+158
+00:08:52,650 --> 00:08:56,650
+a function is called onto if the entire range is used up in
+
+159
+00:08:56,650 --> 00:08:57,730
+the mapping.
+
+160
+00:08:57,730 --> 00:09:00,330
+But if there are elements of the range which are not used
+
+161
+00:09:00,330 --> 00:09:03,130
+up as images, then the function is simply called
+
+162
+00:09:03,130 --> 00:09:05,730
+into, or not onto.
+
+163
+00:09:05,730 --> 00:09:07,990
+But at any rate, this is the concept of
+
+164
+00:09:07,990 --> 00:09:10,110
+what we mean by onto.
+
+165
+00:09:10,110 --> 00:09:13,810
+Now, a second feature that one talks about with functions
+
+166
+00:09:13,810 --> 00:09:17,470
+which in no way is connected with onto, this, but which is
+
+167
+00:09:17,470 --> 00:09:21,160
+a very important independent feature is something which is
+
+168
+00:09:21,160 --> 00:09:23,790
+called a 1:1 function.
+
+169
+00:09:23,790 --> 00:09:25,652
+Let's look at that for a moment too.
+
+170
+00:09:29,590 --> 00:09:33,530
+For example, let's suppose I have a function f defined on
+
+171
+00:09:33,530 --> 00:09:41,550
+my set A. The question is, f maps a1 into a particular
+
+172
+00:09:41,550 --> 00:09:45,470
+element of B and it maps a2 into a particular element of
+
+173
+00:09:45,470 --> 00:09:46,250
+B.
+
+174
+00:09:46,250 --> 00:09:49,460
+Now, there are two possibilities that can happen.
+
+175
+00:09:49,460 --> 00:09:59,650
+One is that f of a1 and f of a2 will be
+
+176
+00:09:59,650 --> 00:10:02,280
+different elements of b.
+
+177
+00:10:02,280 --> 00:10:04,620
+In other words, what will happen is, is that two
+
+178
+00:10:04,620 --> 00:10:08,740
+distinct elements of A will have distinct images in B.
+
+179
+00:10:08,740 --> 00:10:13,920
+On the other hand, it's possible that the two
+
+180
+00:10:13,920 --> 00:10:18,530
+different elements of A have the same element of the same
+
+181
+00:10:18,530 --> 00:10:20,030
+image in B.
+
+182
+00:10:20,030 --> 00:10:23,650
+Now, by and large, whereas nothing is wrong when this
+
+183
+00:10:23,650 --> 00:10:28,060
+happens, it does cut down our operating speed to some extent
+
+184
+00:10:28,060 --> 00:10:29,070
+when it does.
+
+185
+00:10:29,070 --> 00:10:33,150
+Because you see, frequently to study a particular function,
+
+186
+00:10:33,150 --> 00:10:38,200
+we may want to look at the image rather than the domain.
+
+187
+00:10:38,200 --> 00:10:42,410
+And somehow or other, you see if two different elements can
+
+188
+00:10:42,410 --> 00:10:46,880
+map into the same element in the image, then you see when
+
+189
+00:10:46,880 --> 00:10:51,380
+we look at the image we have no way of knowing which of
+
+190
+00:10:51,380 --> 00:10:53,500
+these two elements we're talking about.
+
+191
+00:10:53,500 --> 00:10:57,320
+So in other words then, if it should turn out that no two
+
+192
+00:10:57,320 --> 00:11:02,690
+different elements in A can have the same image in B, in
+
+193
+00:11:02,690 --> 00:11:05,840
+other words, notice what this thing here says.
+
+194
+00:11:05,840 --> 00:11:07,210
+You see, if what?
+
+195
+00:11:07,210 --> 00:11:08,840
+This is the image of a1.
+
+196
+00:11:08,840 --> 00:11:10,320
+This is the image of a2.
+
+197
+00:11:10,320 --> 00:11:11,010
+It says what?
+
+198
+00:11:11,010 --> 00:11:15,150
+If a1 and a2 have the same image, then they must be the
+
+199
+00:11:15,150 --> 00:11:16,460
+same element.
+
+200
+00:11:16,460 --> 00:11:19,440
+Now if that happens, and again as I show you over here, it
+
+201
+00:11:19,440 --> 00:11:20,570
+doesn't have to happen.
+
+202
+00:11:20,570 --> 00:11:24,190
+If that happens, the function is called 1:1.
+
+203
+00:11:24,190 --> 00:11:27,680
+For example, here is a picture I've drawn in which
+
+204
+00:11:27,680 --> 00:11:28,930
+a function is 1:1.
+
+205
+00:11:32,160 --> 00:11:35,810
+By the way, I've drawn this picture so that my function f
+
+206
+00:11:35,810 --> 00:11:36,950
+is both 1:1.
+
+207
+00:11:36,950 --> 00:11:37,660
+Meaning what?
+
+208
+00:11:37,660 --> 00:11:40,740
+That no two elements in A have the same image in B. And
+
+209
+00:11:40,740 --> 00:11:45,830
+secondly, it also happened to be onto here.
+
+210
+00:11:45,830 --> 00:11:49,710
+Namely, no element of B was left out by f.
+
+211
+00:11:49,710 --> 00:11:51,170
+Now that wasn't crucial.
+
+212
+00:11:51,170 --> 00:11:55,660
+For example, if I do this notice now that the function
+
+213
+00:11:55,660 --> 00:11:58,030
+from A to B is still 1:1.
+
+214
+00:11:58,030 --> 00:12:01,670
+No two different elements in A have the same image in B. But
+
+215
+00:12:01,670 --> 00:12:04,860
+now you see the function is no longer onto because there
+
+216
+00:12:04,860 --> 00:12:09,870
+happened to be elements in B which are not mapped into
+
+217
+00:12:09,870 --> 00:12:13,440
+under F by elements of A.
+
+218
+00:12:13,440 --> 00:12:16,520
+Now, what is nice of course is that if a function happens to
+
+219
+00:12:16,520 --> 00:12:21,060
+be both 1:1 and onto, notice that we can induce a new
+
+220
+00:12:21,060 --> 00:12:26,390
+function, which I'll call g from B to A by essentially
+
+221
+00:12:26,390 --> 00:12:27,640
+reversing the arrowheads here.
+
+222
+00:12:30,600 --> 00:12:33,610
+You see, if the function is both 1:1 and onto, by
+
+223
+00:12:33,610 --> 00:12:36,640
+reversing the arrowheads, instead of getting a function
+
+224
+00:12:36,640 --> 00:12:40,520
+from A to B, I do get a function from B to A. This
+
+225
+00:12:40,520 --> 00:12:44,160
+function is called the inverse function and will play a very
+
+226
+00:12:44,160 --> 00:12:47,770
+important role in much of our course which follows.
+
+227
+00:12:47,770 --> 00:12:50,970
+The important point to notice, however, is that if the
+
+228
+00:12:50,970 --> 00:12:56,130
+function is not both 1:1 and onto, you cannot reverse the
+
+229
+00:12:56,130 --> 00:12:57,500
+arrowheads, believe it or not.
+
+230
+00:12:57,500 --> 00:12:59,100
+Well, you say, I can reverse them, can't I?
+
+231
+00:12:59,100 --> 00:13:01,250
+Why can't I reverse them over here?
+
+232
+00:13:01,250 --> 00:13:02,290
+And the answer is well, look it.
+
+233
+00:13:02,290 --> 00:13:05,810
+If we include these being in here, suppose we reverse the
+
+234
+00:13:05,810 --> 00:13:07,310
+arrowheads now.
+
+235
+00:13:07,310 --> 00:13:08,860
+Look at B.
+
+236
+00:13:08,860 --> 00:13:10,550
+What is the domain of g?
+
+237
+00:13:10,550 --> 00:13:15,340
+Well, for B to be the domain, every element of B has to be
+
+238
+00:13:15,340 --> 00:13:17,810
+assigned to something in A by g.
+
+239
+00:13:17,810 --> 00:13:21,140
+But look at these two elements over here, g doesn't act on
+
+240
+00:13:21,140 --> 00:13:22,170
+those at all.
+
+241
+00:13:22,170 --> 00:13:25,890
+In other words, if the original function is not onto,
+
+242
+00:13:25,890 --> 00:13:28,420
+then when you reverse the arrowheads you haven't defined
+
+243
+00:13:28,420 --> 00:13:31,850
+the new function on your whole domain here.
+
+244
+00:13:31,850 --> 00:13:34,460
+In another sense, if the function was not
+
+245
+00:13:34,460 --> 00:13:36,050
+1:1 when you started.
+
+246
+00:13:36,050 --> 00:13:38,560
+In other words, suppose this happened.
+
+247
+00:13:38,560 --> 00:13:40,420
+So f was not 1:1.
+
+248
+00:13:40,420 --> 00:13:43,430
+Now you see when you try to reverse your arrowheads,
+
+249
+00:13:43,430 --> 00:13:47,990
+notice that the element here in B is assigned to two
+
+250
+00:13:47,990 --> 00:13:51,030
+different elements in A. And we agreed that we wouldn't
+
+251
+00:13:51,030 --> 00:13:53,350
+allow that to happen.
+
+252
+00:13:53,350 --> 00:13:55,100
+OK, so far so good.
+
+253
+00:13:55,100 --> 00:13:58,240
+Notice that that particular part of our course has nothing
+
+254
+00:13:58,240 --> 00:14:00,680
+to do with real variables and the like.
+
+255
+00:14:00,680 --> 00:14:03,730
+Meaning when we're talking about sets they can be sets of
+
+256
+00:14:03,730 --> 00:14:05,120
+arbitrary numbers.
+
+257
+00:14:05,120 --> 00:14:09,070
+Now what I'd like to do is zero in, on our specific
+
+258
+00:14:09,070 --> 00:14:11,750
+calculus of a single variable course.
+
+259
+00:14:11,750 --> 00:14:14,460
+And let's go back to our old friend who somehow or other
+
+260
+00:14:14,460 --> 00:14:16,580
+has made an appearance in every lecture that
+
+261
+00:14:16,580 --> 00:14:18,690
+we've had so far.
+
+262
+00:14:18,690 --> 00:14:22,390
+Let's go back to s equals 16t squared.
+
+263
+00:14:22,390 --> 00:14:25,760
+Only now, we're not going to repeat the same old stuff that
+
+264
+00:14:25,760 --> 00:14:26,870
+we did before with it.
+
+265
+00:14:26,870 --> 00:14:30,200
+We're now going to get slightly more sophisticated.
+
+266
+00:14:30,200 --> 00:14:33,640
+Namely, when we talk about s equals 16t squared, what
+
+267
+00:14:33,640 --> 00:14:35,320
+problem was being done here?
+
+268
+00:14:35,320 --> 00:14:38,090
+You are assuming that there is no air resistance.
+
+269
+00:14:38,090 --> 00:14:40,560
+An object is being held above the ground.
+
+270
+00:14:40,560 --> 00:14:44,370
+You release the object and the distance s that the object
+
+271
+00:14:44,370 --> 00:14:47,700
+falls in feet after t seconds is given
+
+272
+00:14:47,700 --> 00:14:50,400
+by s equal 16t squared.
+
+273
+00:14:50,400 --> 00:14:54,190
+Now if we think about that for a while, we realize that that
+
+274
+00:14:54,190 --> 00:14:56,190
+does not tell the whole picture.
+
+275
+00:14:56,190 --> 00:15:00,860
+Obviously, the s equals 16t squared applies only to the
+
+276
+00:15:00,860 --> 00:15:04,000
+time in which that object is falling.
+
+277
+00:15:04,000 --> 00:15:07,420
+Perhaps what we should have said was this, that until you
+
+278
+00:15:07,420 --> 00:15:11,580
+release the object it doesn't fall any distance at all.
+
+279
+00:15:11,580 --> 00:15:15,720
+Then from the instance you release it, it starts to fall
+
+280
+00:15:15,720 --> 00:15:19,070
+a distance s given by 16t squared.
+
+281
+00:15:19,070 --> 00:15:21,930
+Not forever, but until it hits the ground.
+
+282
+00:15:21,930 --> 00:15:25,180
+Let's call t sub g the time at which this
+
+283
+00:15:25,180 --> 00:15:26,660
+thing hits the ground.
+
+284
+00:15:26,660 --> 00:15:30,850
+You see this recipe that we called s equals 16t squared is
+
+285
+00:15:30,850 --> 00:15:32,550
+not in effect forever.
+
+286
+00:15:32,550 --> 00:15:37,130
+It's in effect only when t is between 0 and t sub g.
+
+287
+00:15:37,130 --> 00:15:40,920
+And by the way, hopefully once the object hits the ground it
+
+288
+00:15:40,920 --> 00:15:42,460
+won't fall any further.
+
+289
+00:15:42,460 --> 00:15:47,960
+In other words, for any time after t sub g, the distance
+
+290
+00:15:47,960 --> 00:15:51,450
+that it's fallen is 16t sub g squared.
+
+291
+00:15:51,450 --> 00:15:54,190
+Meaning this is the distance that its fallen when it hits
+
+292
+00:15:54,190 --> 00:15:57,000
+the ground and it stays there.
+
+293
+00:15:57,000 --> 00:16:01,010
+If we wanted to graph this, you see, and notice how we are
+
+294
+00:16:01,010 --> 00:16:02,970
+refining our previous result.
+
+295
+00:16:02,970 --> 00:16:06,620
+The graph is not this, you see, the graph is what?
+
+296
+00:16:06,620 --> 00:16:09,850
+The distance is 0 until t equals 0.
+
+297
+00:16:09,850 --> 00:16:13,140
+Then the distance that it falls increases up till the
+
+298
+00:16:13,140 --> 00:16:14,950
+time the object hits the ground.
+
+299
+00:16:14,950 --> 00:16:17,080
+And then it levels off like this.
+
+300
+00:16:17,080 --> 00:16:21,930
+And by the way, in terms of making a few asides, notice
+
+301
+00:16:21,930 --> 00:16:26,340
+that this curve here does represent a 1:1 function.
+
+302
+00:16:26,340 --> 00:16:31,569
+Namely, if you pick two different times in this strip,
+
+303
+00:16:31,569 --> 00:16:33,510
+you have two different distances.
+
+304
+00:16:33,510 --> 00:16:37,260
+Two different times cannot yield the same distance.
+
+305
+00:16:37,260 --> 00:16:42,010
+As opposed to the fact, let's call this t1 and t2.
+
+306
+00:16:42,010 --> 00:16:45,229
+As opposed to the fact that once the thing hits the
+
+307
+00:16:45,229 --> 00:16:48,450
+ground, our function is no longer 1:1.
+
+308
+00:16:48,450 --> 00:16:51,720
+In fact, the any two values of t once the thing has hit the
+
+309
+00:16:51,720 --> 00:16:54,840
+ground, we have the same s value.
+
+310
+00:16:54,840 --> 00:16:57,290
+In other words, what we're saying is what?
+
+311
+00:16:57,290 --> 00:17:00,450
+That once the object hits the ground, it really makes no
+
+312
+00:17:00,450 --> 00:17:03,190
+difference what t is, s is still going to
+
+313
+00:17:03,190 --> 00:17:05,990
+be 16t sub g squared.
+
+314
+00:17:05,990 --> 00:17:07,610
+Now that was just an aside.
+
+315
+00:17:07,610 --> 00:17:11,210
+The reason I mentioned this is to motivate a very important
+
+316
+00:17:11,210 --> 00:17:13,870
+type of domain that takes place when we deal with
+
+317
+00:17:13,870 --> 00:17:15,590
+functions of real numbers.
+
+318
+00:17:15,590 --> 00:17:19,300
+In most cases, when we do a physical experiment it's over
+
+319
+00:17:19,300 --> 00:17:20,560
+some time interval.
+
+320
+00:17:20,560 --> 00:17:22,600
+We put something into effect and say, let's
+
+321
+00:17:22,600 --> 00:17:24,520
+measure it for one hour.
+
+322
+00:17:24,520 --> 00:17:28,040
+Or let's measure if from now until 3 o'clock tomorrow.
+
+323
+00:17:28,040 --> 00:17:31,610
+In other words, in general, whereas a domain of a function
+
+324
+00:17:31,610 --> 00:17:34,760
+can be anything we want it to be, in most real life
+
+325
+00:17:34,760 --> 00:17:38,410
+laboratory situations, our domain happens to be a
+
+326
+00:17:38,410 --> 00:17:42,140
+connected interval, whatever that means intuitively.
+
+327
+00:17:42,140 --> 00:17:45,620
+In fact, let's try to talk about that in more detail.
+
+328
+00:17:45,620 --> 00:17:49,640
+In other words, a very special type of domain that one uses
+
+329
+00:17:49,640 --> 00:17:52,290
+when one talks about functions of a real variable.
+
+330
+00:17:52,290 --> 00:17:54,425
+They are called intervals.
+
+331
+00:17:54,425 --> 00:17:58,980
+Written as sets, if a is less than b, we talk about what?
+
+332
+00:17:58,980 --> 00:18:06,270
+The set of all x which greater than a and less than b.
+
+333
+00:18:06,270 --> 00:18:09,970
+By the way, that's called the open interval from a to b.
+
+334
+00:18:09,970 --> 00:18:13,600
+It's written this way with parentheses.
+
+335
+00:18:13,600 --> 00:18:18,900
+The set of all elements from less than b and greater than a
+
+336
+00:18:18,900 --> 00:18:22,710
+inclusively is called the closed set or the closed
+
+337
+00:18:22,710 --> 00:18:24,500
+interval from a to b.
+
+338
+00:18:24,500 --> 00:18:26,010
+And it's written this way.
+
+339
+00:18:26,010 --> 00:18:29,540
+And pictorially, you can't tell these apart.
+
+340
+00:18:29,540 --> 00:18:34,460
+Namely, if this is a and this is b, both of these
+
+341
+00:18:34,460 --> 00:18:35,810
+pictorially are what?
+
+342
+00:18:35,810 --> 00:18:38,160
+An interval as we think of it intuitively.
+
+343
+00:18:38,160 --> 00:18:39,460
+Namely, it's this stretch.
+
+344
+00:18:39,460 --> 00:18:44,290
+But in one case, the endpoints a and b are included.
+
+345
+00:18:44,290 --> 00:18:48,220
+And in the other case, the endpoints are excluded.
+
+346
+00:18:48,220 --> 00:18:50,430
+They're included in the closed interval.
+
+347
+00:18:50,430 --> 00:18:52,890
+They're excluded in the open interval.
+
+348
+00:18:52,890 --> 00:18:56,690
+And again, notice that since a point has no thickness, we
+
+349
+00:18:56,690 --> 00:19:00,160
+have no way of telling just by looking at the figure which of
+
+350
+00:19:00,160 --> 00:19:03,170
+these two is meant unless we draw in the appropriate
+
+351
+00:19:03,170 --> 00:19:04,770
+diagram this way.
+
+352
+00:19:04,770 --> 00:19:08,580
+By the way, notice also that an interval can be half open
+
+353
+00:19:08,580 --> 00:19:09,950
+and have closed.
+
+354
+00:19:09,950 --> 00:19:14,470
+I mean, for example, one could talk about how about including
+
+355
+00:19:14,470 --> 00:19:18,590
+the left endpoint but excluding the right endpoint.
+
+356
+00:19:18,590 --> 00:19:21,120
+See, why couldn't we talk about something like this?
+
+357
+00:19:21,120 --> 00:19:24,360
+In which case we would have written the half open half
+
+358
+00:19:24,360 --> 00:19:26,740
+closed interval this particular way.
+
+359
+00:19:26,740 --> 00:19:29,370
+Now again, this is all notation.
+
+360
+00:19:29,370 --> 00:19:31,310
+It's things that you can memorize.
+
+361
+00:19:31,310 --> 00:19:33,610
+Things that are emphasized in the text.
+
+362
+00:19:33,610 --> 00:19:36,070
+But the thing that I wanted to try to have you see from the
+
+363
+00:19:36,070 --> 00:19:39,840
+lecture is why we concentrate so heavily on the things
+
+364
+00:19:39,840 --> 00:19:41,180
+called intervals.
+
+365
+00:19:41,180 --> 00:19:43,920
+It's because in most situations when we deal with
+
+366
+00:19:43,920 --> 00:19:47,800
+functions of a real variable, our so-called input, is
+
+367
+00:19:47,800 --> 00:19:51,720
+usually defined on some continuous interval.
+
+368
+00:19:51,720 --> 00:19:54,840
+All times from such and such to such and such.
+
+369
+00:19:54,840 --> 00:19:57,920
+Now, by the way again, notice that the picture-- just as
+
+370
+00:19:57,920 --> 00:19:59,430
+we've been talking about before.
+
+371
+00:19:59,430 --> 00:20:01,140
+The picture comes in handy.
+
+372
+00:20:01,140 --> 00:20:05,380
+Namely, 1/2 being in the open interval from 0 to 1 does not
+
+373
+00:20:05,380 --> 00:20:07,030
+need a picture to interpret it.
+
+374
+00:20:07,030 --> 00:20:11,030
+Namely since 1/2 is greater than 0 but less than 1, by
+
+375
+00:20:11,030 --> 00:20:13,410
+definition 1/2 is in this interval.
+
+376
+00:20:13,410 --> 00:20:16,810
+On the other hand, by use of a picture, I think it becomes
+
+377
+00:20:16,810 --> 00:20:20,430
+rather easy to visualize what it is that we're saying when
+
+378
+00:20:20,430 --> 00:20:22,880
+1/2 is in this particular interval.
+
+379
+00:20:22,880 --> 00:20:25,840
+Again, notice when somebody says does 0
+
+380
+00:20:25,840 --> 00:20:27,270
+belong to this interval?
+
+381
+00:20:27,270 --> 00:20:29,760
+Notice that subtlety about open and closed,
+
+382
+00:20:29,760 --> 00:20:31,420
+point versus dot.
+
+383
+00:20:31,420 --> 00:20:37,030
+Namely, 0 does not belong to the open interval from 0 to 1,
+
+384
+00:20:37,030 --> 00:20:39,740
+but it does belong, for example, to the closed
+
+385
+00:20:39,740 --> 00:20:41,630
+interval from 0 to 1.
+
+386
+00:20:41,630 --> 00:20:44,240
+Because what is the basic difference between these two?
+
+387
+00:20:44,240 --> 00:20:46,840
+In this one, the endpoints are not included.
+
+388
+00:20:46,840 --> 00:20:49,920
+In this one, the endpoints are included.
+
+389
+00:20:49,920 --> 00:20:54,680
+Now, a companion to interval is a very important building
+
+390
+00:20:54,680 --> 00:20:56,040
+block of this course.
+
+391
+00:20:56,040 --> 00:20:58,530
+It's something called a neighborhood.
+
+392
+00:20:58,530 --> 00:21:01,620
+Now, in terms of a definition, a neighborhood isn't a very
+
+393
+00:21:01,620 --> 00:21:03,230
+exciting thing.
+
+394
+00:21:03,230 --> 00:21:07,410
+A neighborhood of a point c, a neighborhood of x equal c is
+
+395
+00:21:07,410 --> 00:21:12,110
+simply an interval which contains c inside.
+
+396
+00:21:12,110 --> 00:21:14,080
+You want c to be inside the interval.
+
+397
+00:21:14,080 --> 00:21:15,660
+Now what does that mean intuitively?
+
+398
+00:21:15,660 --> 00:21:17,450
+Well, what it means is pick any
+
+399
+00:21:17,450 --> 00:21:20,420
+interval which has c inside.
+
+400
+00:21:20,420 --> 00:21:23,160
+Maybe we can go from this point to this point.
+
+401
+00:21:23,160 --> 00:21:28,340
+This would be called a neighborhood of c.
+
+402
+00:21:28,340 --> 00:21:30,490
+By the way, you may notice I've drawn
+
+403
+00:21:30,490 --> 00:21:33,660
+this as an open interval.
+
+404
+00:21:33,660 --> 00:21:36,540
+The idea is that we really want c to
+
+405
+00:21:36,540 --> 00:21:38,640
+be inside the interval.
+
+406
+00:21:38,640 --> 00:21:41,800
+We do not want the situation where c
+
+407
+00:21:41,800 --> 00:21:43,350
+is one of the endpoints.
+
+408
+00:21:43,350 --> 00:21:46,360
+And whereas we'll talk about this in more detail later, the
+
+409
+00:21:46,360 --> 00:21:49,380
+important point is that in many of our investigations in
+
+410
+00:21:49,380 --> 00:21:53,090
+calculus we will want to study what's happening just before
+
+411
+00:21:53,090 --> 00:21:55,720
+we get to a certain point and just after
+
+412
+00:21:55,720 --> 00:21:56,960
+we leave that point.
+
+413
+00:21:56,960 --> 00:21:59,950
+And somehow or other, if we let that point be at the very
+
+414
+00:21:59,950 --> 00:22:02,840
+end of our interval, we have no information.
+
+415
+00:22:02,840 --> 00:22:05,860
+For example, if that point is the left endpoint, we don't
+
+416
+00:22:05,860 --> 00:22:08,740
+know what's happening before we get to the point.
+
+417
+00:22:08,740 --> 00:22:11,410
+If it's the right endpoint, we don't know what's happening
+
+418
+00:22:11,410 --> 00:22:12,310
+afterwards.
+
+419
+00:22:12,310 --> 00:22:14,980
+And that's why you'll find in the textbook that a
+
+420
+00:22:14,980 --> 00:22:21,120
+neighborhood is defined to be an open interval, which
+
+421
+00:22:21,120 --> 00:22:22,070
+contains c.
+
+422
+00:22:22,070 --> 00:22:25,030
+In other words, we want to make sure that c is in the
+
+423
+00:22:25,030 --> 00:22:26,150
+interior here.
+
+424
+00:22:26,150 --> 00:22:30,660
+By the way, in many cases it turns out algebraically to be
+
+425
+00:22:30,660 --> 00:22:34,160
+easier if this happens to be what we call a symmetric
+
+426
+00:22:34,160 --> 00:22:34,910
+neighborhood.
+
+427
+00:22:34,910 --> 00:22:36,550
+In other words, if c is in the middle.
+
+428
+00:22:39,360 --> 00:22:41,920
+We won't go into that right now, but if c happens to be in
+
+429
+00:22:41,920 --> 00:22:46,250
+the middle that's called a symmetric neighborhood.
+
+430
+00:22:46,250 --> 00:22:48,700
+In fact, another way of writing that is to say what?
+
+431
+00:22:48,700 --> 00:22:53,280
+Pick some definite distance h and what do you write down?
+
+432
+00:22:53,280 --> 00:22:58,620
+You write down c minus h to c plus h and that puts c right
+
+433
+00:22:58,620 --> 00:23:01,300
+in the middle of this particular interval.
+
+434
+00:23:01,300 --> 00:23:03,770
+And you see, the idea here is that when you're looking at
+
+435
+00:23:03,770 --> 00:23:05,380
+what's happening to a function,
+
+436
+00:23:05,380 --> 00:23:07,900
+you may lose symmetry.
+
+437
+00:23:07,900 --> 00:23:10,100
+For example, in this particular graph that I've
+
+438
+00:23:10,100 --> 00:23:12,900
+drawn, notice that at this particular point I've marked
+
+439
+00:23:12,900 --> 00:23:16,500
+off equal intervals on both sides of l.
+
+440
+00:23:16,500 --> 00:23:19,780
+But notice that when I come down here, they do not project
+
+441
+00:23:19,780 --> 00:23:23,150
+onto equal intervals on either side of c.
+
+442
+00:23:23,150 --> 00:23:26,800
+In other words, if this had been a straight line.
+
+443
+00:23:26,800 --> 00:23:28,760
+Frequently what we do in a case like this is we
+
+444
+00:23:28,760 --> 00:23:29,800
+say well look it.
+
+445
+00:23:29,800 --> 00:23:32,310
+If we're interested in seeing what happens near c,
+
+446
+00:23:32,310 --> 00:23:35,000
+why don't we just--
+
+447
+00:23:35,000 --> 00:23:36,110
+this is non-symmetric.
+
+448
+00:23:36,110 --> 00:23:38,900
+Why don't we just take the smaller of these two widths
+
+449
+00:23:38,900 --> 00:23:41,300
+and see what happens in the symmetric part?
+
+450
+00:23:41,300 --> 00:23:43,930
+In other words, if the neighborhood is not symmetric,
+
+451
+00:23:43,930 --> 00:23:46,040
+we can always make it symmetric.
+
+452
+00:23:46,040 --> 00:23:49,010
+And so there really isn't that much to worry about in that
+
+453
+00:23:49,010 --> 00:23:50,110
+particular respect.
+
+454
+00:23:50,110 --> 00:23:51,810
+But why are we interested in neighborhoods
+
+455
+00:23:51,810 --> 00:23:52,830
+in the first place?
+
+456
+00:23:52,830 --> 00:23:55,990
+And the answer is that in many cases what we're going to be
+
+457
+00:23:55,990 --> 00:23:59,300
+doing is studying what's happening near a particular
+
+458
+00:23:59,300 --> 00:24:02,220
+point c and want to know what's happened just before
+
+459
+00:24:02,220 --> 00:24:05,170
+and what's happening just after.
+
+460
+00:24:05,170 --> 00:24:07,540
+The next important concept that's connected with
+
+461
+00:24:07,540 --> 00:24:11,820
+neighborhoods is the idea of a deleted neighborhood.
+
+462
+00:24:11,820 --> 00:24:16,220
+And that in turn, is very strongly connected with 0/0.
+
+463
+00:24:16,220 --> 00:24:19,560
+For example, consider the function f of x which is x
+
+464
+00:24:19,560 --> 00:24:22,530
+squared minus 9 over x minus 3.
+
+465
+00:24:22,530 --> 00:24:26,340
+If we let x equal 3, if the input is 3, notice that the
+
+466
+00:24:26,340 --> 00:24:32,200
+output becomes 9 minus 9 over 3 minus 3, or 0/0.
+
+467
+00:24:32,200 --> 00:24:37,910
+On the other hand, if x is any number whatsoever except x
+
+468
+00:24:37,910 --> 00:24:41,540
+equals 3, no harm is done with this as an input.
+
+469
+00:24:41,540 --> 00:24:44,590
+Consequently, what one is talking about now is the only
+
+470
+00:24:44,590 --> 00:24:47,950
+time you get that 0/0 form is when x is 3.
+
+471
+00:24:47,950 --> 00:24:50,970
+What happens if you're in a neighborhood of 3, but not
+
+472
+00:24:50,970 --> 00:24:52,810
+equal to 3 itself?
+
+473
+00:24:52,810 --> 00:24:56,040
+You see what I'm driving at here is pick any number x in
+
+474
+00:24:56,040 --> 00:24:58,670
+this interval other than 3 itself.
+
+475
+00:24:58,670 --> 00:25:02,480
+And notice that f of x can be written this way.
+
+476
+00:25:02,480 --> 00:25:06,490
+As long as x is not equal to 3, we can cancel x minus 3
+
+477
+00:25:06,490 --> 00:25:08,270
+from numerator and denominator.
+
+478
+00:25:08,270 --> 00:25:10,160
+Remember, we can't divide by 0.
+
+479
+00:25:10,160 --> 00:25:11,570
+And now we see what?
+
+480
+00:25:11,570 --> 00:25:14,880
+That as long as x is not equal to 3, f of x is
+
+481
+00:25:14,880 --> 00:25:16,400
+perfectly well defined.
+
+482
+00:25:16,400 --> 00:25:19,850
+And consequently, this is what motivates the concept of a
+
+483
+00:25:19,850 --> 00:25:21,140
+deleted neighborhood.
+
+484
+00:25:21,140 --> 00:25:25,180
+Namely, everything is fine in this whole neighborhood except
+
+485
+00:25:25,180 --> 00:25:26,370
+for 3 itself.
+
+486
+00:25:26,370 --> 00:25:30,600
+So to avoid that unpleasantry, let's just delete that point.
+
+487
+00:25:30,600 --> 00:25:33,190
+And that's called a deleted neighborhood.
+
+488
+00:25:33,190 --> 00:25:35,390
+And you see what we do when the neighborhood is deleted,
+
+489
+00:25:35,390 --> 00:25:37,070
+we're still going to talk about what?
+
+490
+00:25:37,070 --> 00:25:39,450
+How close you are to that point.
+
+491
+00:25:39,450 --> 00:25:42,520
+And by the way, this brings us to another very fascinating
+
+492
+00:25:42,520 --> 00:25:46,640
+aspect of what's going on between our geometry and our
+
+493
+00:25:46,640 --> 00:25:47,610
+arithmetic.
+
+494
+00:25:47,610 --> 00:25:51,080
+Do you really talk about the distance between numbers?
+
+495
+00:25:51,080 --> 00:25:53,280
+I mean, is 7 near 3?
+
+496
+00:25:53,280 --> 00:25:55,736
+And the guys says, well, what do you mean, is 7 near 3?
+
+497
+00:25:55,736 --> 00:26:00,430
+Well, I would say here that 7 is very near to 3.
+
+498
+00:26:00,430 --> 00:26:03,740
+When you say that 7 is near 3, you certainly don't mean close
+
+499
+00:26:03,740 --> 00:26:05,710
+to in the geometric sense.
+
+500
+00:26:05,710 --> 00:26:08,220
+You mean the difference between them is small.
+
+501
+00:26:08,220 --> 00:26:11,140
+In other words, the next thing that we have to talk about is
+
+502
+00:26:11,140 --> 00:26:14,220
+how when we talk about being close to a point which is a
+
+503
+00:26:14,220 --> 00:26:17,870
+geometric term, how do we talk about that algebraically?
+
+504
+00:26:17,870 --> 00:26:20,830
+You see geometrically, how do you talk about the distance
+
+505
+00:26:20,830 --> 00:26:22,510
+between x1 and x2?
+
+506
+00:26:22,510 --> 00:26:25,960
+Well, if you're going this way, it's just what?
+
+507
+00:26:25,960 --> 00:26:28,540
+x2 minus x1.
+
+508
+00:26:28,540 --> 00:26:32,380
+If you're going the other way, the direct distance this way,
+
+509
+00:26:32,380 --> 00:26:35,200
+it's x1 minus x2.
+
+510
+00:26:35,200 --> 00:26:38,690
+In any event, the distance between these two points is
+
+511
+00:26:38,690 --> 00:26:40,700
+just the magnitude of the difference
+
+512
+00:26:40,700 --> 00:26:42,340
+of these two numbers.
+
+513
+00:26:42,340 --> 00:26:45,380
+And that leads, you see, to the concept that's hit quite
+
+514
+00:26:45,380 --> 00:26:47,250
+heavily in our text, and that is the
+
+515
+00:26:47,250 --> 00:26:49,120
+concept of absolute value.
+
+516
+00:26:49,120 --> 00:26:52,220
+Perhaps one of the most critical analytical geometric
+
+517
+00:26:52,220 --> 00:26:56,270
+topics that we tackle in our early part of our course.
+
+518
+00:26:56,270 --> 00:26:59,870
+Analytically, we define the absolute value written with
+
+519
+00:26:59,870 --> 00:27:01,860
+vertical bars here, x1 minus x2.
+
+520
+00:27:01,860 --> 00:27:06,010
+The absolute value of x1 minus x2 to be the positive square
+
+521
+00:27:06,010 --> 00:27:08,760
+root of x1 minus x2 squared.
+
+522
+00:27:08,760 --> 00:27:11,420
+And in plain English all this says is what?
+
+523
+00:27:11,420 --> 00:27:15,130
+See when you square and then take the positive square root,
+
+524
+00:27:15,130 --> 00:27:17,550
+you haven't undone what you've done before.
+
+525
+00:27:17,550 --> 00:27:18,630
+All you've done is what?
+
+526
+00:27:18,630 --> 00:27:21,410
+If it's positive here you haven't changed anything.
+
+527
+00:27:21,410 --> 00:27:24,970
+But if x1 minus x2 are negative, when you square it
+
+528
+00:27:24,970 --> 00:27:27,580
+and extract the positive square root, all you've done
+
+529
+00:27:27,580 --> 00:27:30,310
+is changed the sign just like you're supposed to.
+
+530
+00:27:30,310 --> 00:27:31,680
+Let me give you an example.
+
+531
+00:27:31,680 --> 00:27:35,420
+Suppose you're faced with the absolute value of x minus 3 is
+
+532
+00:27:35,420 --> 00:27:36,330
+less than 2.
+
+533
+00:27:36,330 --> 00:27:39,110
+What does this say geometrically?
+
+534
+00:27:39,110 --> 00:27:42,550
+Geometrically what it says is that x is within
+
+535
+00:27:42,550 --> 00:27:44,530
+two units of 3.
+
+536
+00:27:44,530 --> 00:27:48,880
+in terms of a picture, all you have to do now is draw in 3,
+
+537
+00:27:48,880 --> 00:27:53,210
+mark off two units on either side, and for x to be within
+
+538
+00:27:53,210 --> 00:27:55,820
+two units of 3, all you know is is that x
+
+539
+00:27:55,820 --> 00:27:56,835
+has to be in here.
+
+540
+00:27:56,835 --> 00:27:59,850
+In other words, look at how easily you can solve this
+
+541
+00:27:59,850 --> 00:28:02,000
+particular problem.
+
+542
+00:28:02,000 --> 00:28:04,300
+On the other hand, you can always go back to the basic
+
+543
+00:28:04,300 --> 00:28:06,330
+definition and say, wait a second.
+
+544
+00:28:06,330 --> 00:28:12,340
+This means the positive square root of x minus 3 squared is
+
+545
+00:28:12,340 --> 00:28:13,500
+less than 2.
+
+546
+00:28:13,500 --> 00:28:15,520
+So I will square both sides.
+
+547
+00:28:15,520 --> 00:28:20,240
+If you do that you get x minus 3 squared is less than 4.
+
+548
+00:28:20,240 --> 00:28:24,480
+If you now collect terms and expand, you get x squared
+
+549
+00:28:24,480 --> 00:28:28,250
+minus 6x plus 9 minus 4.
+
+550
+00:28:28,250 --> 00:28:28,940
+That's what?
+
+551
+00:28:28,940 --> 00:28:33,170
+Plus 5 is less than 0.
+
+552
+00:28:33,170 --> 00:28:38,540
+This factors into x minus 1 times x minus 5
+
+553
+00:28:38,540 --> 00:28:40,260
+is less than 0.
+
+554
+00:28:40,260 --> 00:28:43,320
+The only way the product of two numbers can be negative is
+
+555
+00:28:43,320 --> 00:28:45,590
+if the factors have different signs.
+
+556
+00:28:45,590 --> 00:28:50,410
+Since this is x minus 5 is less than x minus 1, this must
+
+557
+00:28:50,410 --> 00:28:52,290
+be the smaller of the two.
+
+558
+00:28:52,290 --> 00:28:55,180
+This must be the larger of the two.
+
+559
+00:28:55,180 --> 00:28:58,540
+To say that x minus 1 is greater than 0 is the same as
+
+560
+00:28:58,540 --> 00:29:00,610
+saying that x is greater than 1.
+
+561
+00:29:00,610 --> 00:29:04,190
+To say that x minus 5 is less than 0 is the same as saying
+
+562
+00:29:04,190 --> 00:29:06,420
+that x is less than 5.
+
+563
+00:29:06,420 --> 00:29:09,430
+You put that all together and notice that even though it
+
+564
+00:29:09,430 --> 00:29:13,130
+wasn't quite as comfortable, we can obtain the same answer
+
+565
+00:29:13,130 --> 00:29:16,660
+algebraically as we can obtain geometrically.
+
+566
+00:29:16,660 --> 00:29:19,025
+In other words, our relationship between algebra
+
+567
+00:29:19,025 --> 00:29:22,490
+and geometry remains the same.
+
+568
+00:29:22,490 --> 00:29:24,660
+Again, when you can draw the picture, it's
+
+569
+00:29:24,660 --> 00:29:26,140
+worth a thousand words.
+
+570
+00:29:26,140 --> 00:29:29,090
+If you can't draw the picture or you're suspicious about the
+
+571
+00:29:29,090 --> 00:29:32,790
+picture, especially when it involves point versus dot,
+
+572
+00:29:32,790 --> 00:29:36,620
+then what you do is resort to the analytic definition.
+
+573
+00:29:36,620 --> 00:29:38,620
+These do not replace one another, they
+
+574
+00:29:38,620 --> 00:29:40,370
+work hand in hand.
+
+575
+00:29:40,370 --> 00:29:43,250
+Finally, what we must talk about now is the
+
+576
+00:29:43,250 --> 00:29:44,570
+arithmetic of functions.
+
+577
+00:29:44,570 --> 00:29:47,440
+Can we combine functions to form functions?
+
+578
+00:29:47,440 --> 00:29:49,580
+And the answer is yes.
+
+579
+00:29:49,580 --> 00:29:52,810
+First of all, in talking about the arithmetic of functions,
+
+580
+00:29:52,810 --> 00:29:53,980
+what must we do?
+
+581
+00:29:53,980 --> 00:29:56,480
+We must first, at least, define what it means for two
+
+582
+00:29:56,480 --> 00:29:58,600
+functions to be equal.
+
+583
+00:29:58,600 --> 00:30:02,290
+Well, for two functions to be equal, all we insist on is
+
+584
+00:30:02,290 --> 00:30:06,130
+that first of all, they're defined on the same domain.
+
+585
+00:30:06,130 --> 00:30:10,290
+And secondly, that for each input in the domain, each
+
+586
+00:30:10,290 --> 00:30:13,280
+function gives you the same output.
+
+587
+00:30:13,280 --> 00:30:16,390
+For example, suppose a is a set whose elements
+
+588
+00:30:16,390 --> 00:30:18,030
+consists of 0 and 1.
+
+589
+00:30:18,030 --> 00:30:20,640
+And suppose b is also the set whose elements
+
+590
+00:30:20,640 --> 00:30:22,050
+consist of 0 and 1.
+
+591
+00:30:22,050 --> 00:30:27,200
+One such function would be f.
+
+592
+00:30:27,200 --> 00:30:28,810
+It maps 0 into 0.
+
+593
+00:30:28,810 --> 00:30:31,100
+It maps 1 into 1.
+
+594
+00:30:31,100 --> 00:30:33,380
+Another function, which I'll call g--
+
+595
+00:30:36,470 --> 00:30:37,720
+see, f does what?
+
+596
+00:30:37,720 --> 00:30:41,960
+It maps 0 into 0 and 1 into 1.
+
+597
+00:30:41,960 --> 00:30:43,590
+What does g do?
+
+598
+00:30:43,590 --> 00:30:47,970
+g maps 0 into 1 and 1 into 0.
+
+599
+00:30:47,970 --> 00:30:50,050
+Notice that f and g are different.
+
+600
+00:30:50,050 --> 00:30:52,210
+They both have the same domain.
+
+601
+00:30:52,210 --> 00:30:55,150
+They both have the same image.
+
+602
+00:30:55,150 --> 00:30:58,320
+But notice that element for element, they're not the same.
+
+603
+00:30:58,320 --> 00:31:01,580
+Namely, f and g do different things to 0.
+
+604
+00:31:01,580 --> 00:31:03,400
+f sends 0 into 0.
+
+605
+00:31:03,400 --> 00:31:05,070
+g sends 0 into 1.
+
+606
+00:31:05,070 --> 00:31:07,480
+So I can tell f and g apart.
+
+607
+00:31:07,480 --> 00:31:10,480
+And because I can tell them apart, they're not equal.
+
+608
+00:31:10,480 --> 00:31:13,630
+All right, so equality means I can't tell f from g.
+
+609
+00:31:13,630 --> 00:31:17,060
+Now the next kind of question is, how do you do arithmetic
+
+610
+00:31:17,060 --> 00:31:17,710
+with f and g?
+
+611
+00:31:17,710 --> 00:31:19,280
+Can I add two functions?
+
+612
+00:31:19,280 --> 00:31:21,050
+Can I multiply two functions?
+
+613
+00:31:21,050 --> 00:31:22,870
+Can I subtract two functions?
+
+614
+00:31:22,870 --> 00:31:25,300
+And the answer again, turns out to be yes.
+
+615
+00:31:25,300 --> 00:31:28,520
+And not only yes, but yes in a rather simple way.
+
+616
+00:31:28,520 --> 00:31:32,080
+Let's again do this by means of examples.
+
+617
+00:31:32,080 --> 00:31:36,740
+Suppose we defined f of x to be 2x for all x in A. Namely,
+
+618
+00:31:36,740 --> 00:31:41,250
+if A is 1, 2, 3, f of 1 will be 2, f of 2 will be 4, f
+
+619
+00:31:41,250 --> 00:31:42,850
+of 3 will be 6.
+
+620
+00:31:42,850 --> 00:31:46,460
+Let's define another function on A, let's call it g.
+
+621
+00:31:46,460 --> 00:31:50,580
+g of x will be x plus 1 for each x in A. In other words, g
+
+622
+00:31:50,580 --> 00:31:56,620
+of 1 will be 2, g of 2 will be 3, g of 3 will be 4.
+
+623
+00:31:56,620 --> 00:31:59,960
+Now the point is, can I add f of x and g of x?
+
+624
+00:31:59,960 --> 00:32:02,270
+Well, sure. f of x is 2x.
+
+625
+00:32:02,270 --> 00:32:04,110
+g of x is x plus 1.
+
+626
+00:32:04,110 --> 00:32:08,790
+So if I add these I get h of x is 3x plus 1.
+
+627
+00:32:08,790 --> 00:32:11,730
+In a similar way, could I have multiplied these two?
+
+628
+00:32:11,730 --> 00:32:12,210
+Well, sure.
+
+629
+00:32:12,210 --> 00:32:15,830
+Again, f of x is 2x, g of x is x plus 1.
+
+630
+00:32:15,830 --> 00:32:18,170
+If I multiply these together, I get what?
+
+631
+00:32:18,170 --> 00:32:21,550
+2x times x plus 1, which is the same as 2x
+
+632
+00:32:21,550 --> 00:32:23,660
+squared plus 2x.
+
+633
+00:32:23,660 --> 00:32:27,160
+Now of course this probably doesn't look too smooth
+
+634
+00:32:27,160 --> 00:32:28,800
+because there's no pictures here.
+
+635
+00:32:28,800 --> 00:32:30,370
+All we're saying is this.
+
+636
+00:32:30,370 --> 00:32:35,380
+Here's A and all you're saying is that if you add f and g,
+
+637
+00:32:35,380 --> 00:32:36,460
+what do you get?
+
+638
+00:32:36,460 --> 00:32:43,460
+If A is 1, 3x plus 1 is 4.
+
+639
+00:32:43,460 --> 00:32:46,380
+2 times 3 plus 1 is 7.
+
+640
+00:32:46,380 --> 00:32:49,500
+3 times 3 plus 1 is 10.
+
+641
+00:32:49,500 --> 00:32:52,326
+In other words, in this case, our image, if I want to call
+
+642
+00:32:52,326 --> 00:32:54,180
+it b, would look like this.
+
+643
+00:32:54,180 --> 00:32:58,130
+This would be the sum of the two functions f and g.
+
+644
+00:32:58,130 --> 00:33:00,410
+And similarly, for the product I could do the
+
+645
+00:33:00,410 --> 00:33:01,670
+same kind of a thing.
+
+646
+00:33:01,670 --> 00:33:05,310
+In other words, I can just arithmetically, since both the
+
+647
+00:33:05,310 --> 00:33:09,500
+output of f and the g machines are real numbers, and the sum
+
+648
+00:33:09,500 --> 00:33:12,970
+of two real numbers is a real number, I can add and multiply
+
+649
+00:33:12,970 --> 00:33:15,600
+functions to form functions.
+
+650
+00:33:15,600 --> 00:33:18,570
+But there's one other important way of combining
+
+651
+00:33:18,570 --> 00:33:20,050
+functions in calculus.
+
+652
+00:33:20,050 --> 00:33:23,170
+A way which is very, very important and one which we may
+
+653
+00:33:23,170 --> 00:33:25,320
+not have seen too much of before.
+
+654
+00:33:25,320 --> 00:33:27,839
+And so let me close our lecture for today with an
+
+655
+00:33:27,839 --> 00:33:31,569
+emphasis on that particular topic.
+
+656
+00:33:31,569 --> 00:33:34,150
+It's called composition of functions.
+
+657
+00:33:34,150 --> 00:33:37,289
+And to see what composition of functions means think of a
+
+658
+00:33:37,289 --> 00:33:43,278
+particular example where maybe the f machine f of x is 2x.
+
+659
+00:33:43,278 --> 00:33:44,549
+In other words, think of it this way.
+
+660
+00:33:44,549 --> 00:33:47,060
+We run x through the f machine, the
+
+661
+00:33:47,060 --> 00:33:49,200
+output will be 2x.
+
+662
+00:33:49,200 --> 00:33:53,980
+Now we run the output of the f machine into the g machine.
+
+663
+00:33:53,980 --> 00:33:56,039
+Now what does the g machine do?
+
+664
+00:33:56,039 --> 00:33:59,990
+If x is the input, x plus 1 means 1 more than the input.
+
+665
+00:33:59,990 --> 00:34:03,700
+The g machine always adds on 1 to the input to
+
+666
+00:34:03,700 --> 00:34:04,730
+give you the output.
+
+667
+00:34:04,730 --> 00:34:10,480
+Well, if the input is 2x, the output will be 2x plus 1.
+
+668
+00:34:10,480 --> 00:34:14,319
+Notice that these two together can be thought of as being one
+
+669
+00:34:14,319 --> 00:34:17,850
+function machine, which I'll call the q machine.
+
+670
+00:34:17,850 --> 00:34:20,540
+In other words, what happens for the q machine is what?
+
+671
+00:34:20,540 --> 00:34:24,360
+x runs into the f machine, the output of the f machine
+
+672
+00:34:24,360 --> 00:34:27,680
+becomes the input of the g machine, and the output of the
+
+673
+00:34:27,680 --> 00:34:31,030
+g machine is then the output of the q machine.
+
+674
+00:34:31,030 --> 00:34:34,140
+The q machine is sort of build with component parts here.
+
+675
+00:34:34,140 --> 00:34:36,930
+And the reason that this is very, very important is that
+
+676
+00:34:36,930 --> 00:34:40,010
+this comes up in calculus all the time, where the first
+
+677
+00:34:40,010 --> 00:34:43,230
+variable is related to the second variable, the second
+
+678
+00:34:43,230 --> 00:34:45,410
+variable has a definite relationship to the third
+
+679
+00:34:45,410 --> 00:34:48,720
+variable, and we now want to relate the first variable to
+
+680
+00:34:48,720 --> 00:34:50,030
+the third variable.
+
+681
+00:34:50,030 --> 00:34:52,270
+And the way we write that-- and I guess
+
+682
+00:34:52,270 --> 00:34:53,280
+this is hard to see.
+
+683
+00:34:53,280 --> 00:34:55,885
+This is not an O over here, it's a little circle, like a
+
+684
+00:34:55,885 --> 00:34:58,980
+dot, and it's called the composition of g and f.
+
+685
+00:34:58,980 --> 00:35:00,000
+It's not gof.
+
+686
+00:35:00,000 --> 00:35:02,100
+Its g circle f.
+
+687
+00:35:02,100 --> 00:35:03,760
+And the q machine is what?
+
+688
+00:35:03,760 --> 00:35:06,400
+You write it this way and maybe if you look at the
+
+689
+00:35:06,400 --> 00:35:10,170
+picture you can see exactly what's happening here.
+
+690
+00:35:10,170 --> 00:35:14,130
+You apply f to x and then apply g to the result.
+
+691
+00:35:14,130 --> 00:35:16,550
+In other words, just looking at this picture it becomes
+
+692
+00:35:16,550 --> 00:35:21,190
+rather apparent that q of x is just 2x plus 1.
+
+693
+00:35:21,190 --> 00:35:24,940
+Notice you see, that the domain of the q machine is the
+
+694
+00:35:24,940 --> 00:35:26,150
+same as the domain of f.
+
+695
+00:35:26,150 --> 00:35:29,980
+The input of the q machine is what goes into the f machine.
+
+696
+00:35:29,980 --> 00:35:33,180
+The output, the image of the q machine, is the
+
+697
+00:35:33,180 --> 00:35:35,160
+image of the g machine.
+
+698
+00:35:35,160 --> 00:35:37,890
+In other words, just this particular thing.
+
+699
+00:35:37,890 --> 00:35:40,830
+Now this type of function combination called
+
+700
+00:35:40,830 --> 00:35:43,490
+composition, is a very intricate thing.
+
+701
+00:35:43,490 --> 00:35:46,670
+It depends on the order in which you do these things.
+
+702
+00:35:46,670 --> 00:35:48,280
+This is a rather interesting point.
+
+703
+00:35:48,280 --> 00:35:51,590
+For example, when you add two numbers, a and b, it makes no
+
+704
+00:35:51,590 --> 00:35:53,890
+difference in which order you add them.
+
+705
+00:35:53,890 --> 00:35:56,460
+On the other hand, when you divide two numbers, a and b,
+
+706
+00:35:56,460 --> 00:35:59,000
+the quotient does depend on the order in
+
+707
+00:35:59,000 --> 00:36:00,200
+which you divided them.
+
+708
+00:36:00,200 --> 00:36:02,140
+Well, the same thing is true here.
+
+709
+00:36:02,140 --> 00:36:05,780
+Let's call p the function which starts with the g
+
+710
+00:36:05,780 --> 00:36:08,630
+machine followed by the f machine.
+
+711
+00:36:08,630 --> 00:36:11,710
+And as this lecture wears on, I think maybe there's a reason
+
+712
+00:36:11,710 --> 00:36:14,420
+for making this circle look like an O. Maybe this is
+
+713
+00:36:14,420 --> 00:36:17,050
+starting to look a little bit like fog at this time.
+
+714
+00:36:17,050 --> 00:36:18,020
+It's not.
+
+715
+00:36:18,020 --> 00:36:21,794
+All I want you to see is that what we do now is we start--
+
+716
+00:36:21,794 --> 00:36:24,040
+see, what are we going to do here now?
+
+717
+00:36:24,040 --> 00:36:27,070
+We're going to start with the g machine
+
+718
+00:36:27,070 --> 00:36:29,860
+first, then the f machine.
+
+719
+00:36:29,860 --> 00:36:31,620
+In other words, what happens now?
+
+720
+00:36:31,620 --> 00:36:36,280
+If the input is x, the output of the g machine is one more
+
+721
+00:36:36,280 --> 00:36:37,310
+than the input.
+
+722
+00:36:37,310 --> 00:36:41,400
+That would make the input x plus 1 to the f machine.
+
+723
+00:36:41,400 --> 00:36:42,610
+What does f do?
+
+724
+00:36:42,610 --> 00:36:46,070
+Remember, f doubles.
+
+725
+00:36:46,070 --> 00:36:48,900
+f doubles the input.
+
+726
+00:36:48,900 --> 00:36:50,430
+So the output here would be what?
+
+727
+00:36:50,430 --> 00:36:52,850
+Twice x plus 1.
+
+728
+00:36:52,850 --> 00:36:56,070
+In other words, what would p of x look like?
+
+729
+00:36:56,070 --> 00:37:02,210
+If x goes into the p machine, what comes out is twice x plus
+
+730
+00:37:02,210 --> 00:37:05,750
+1, or 2x plus 2.
+
+731
+00:37:05,750 --> 00:37:08,940
+On the other hand, when we put the f and the g machine in the
+
+732
+00:37:08,940 --> 00:37:13,690
+other order and formed q of x, what was the output?
+
+733
+00:37:13,690 --> 00:37:15,300
+Let's go back here and look.
+
+734
+00:37:15,300 --> 00:37:18,230
+The output was 2x plus 1.
+
+735
+00:37:18,230 --> 00:37:22,190
+In other words, do you build a different function machine by
+
+736
+00:37:22,190 --> 00:37:24,380
+interchanging the f and the g?
+
+737
+00:37:24,380 --> 00:37:25,990
+And the answer is yes.
+
+738
+00:37:25,990 --> 00:37:28,450
+In other words, what I'd like you to see for concluding this
+
+739
+00:37:28,450 --> 00:37:30,730
+part is that whereas everything was pretty
+
+740
+00:37:30,730 --> 00:37:33,650
+straightforward up until now, the most important new
+
+741
+00:37:33,650 --> 00:37:37,060
+concept, one which was not so intuitive is the one that's
+
+742
+00:37:37,060 --> 00:37:38,950
+called the composition of functions.
+
+743
+00:37:38,950 --> 00:37:41,690
+It's the one that occurs all the time in
+
+744
+00:37:41,690 --> 00:37:43,760
+related rates problems.
+
+745
+00:37:43,760 --> 00:37:47,240
+We'll be using it over and over again in this course.
+
+746
+00:37:47,240 --> 00:37:51,410
+And all I want you to see is that first of all when you use
+
+747
+00:37:51,410 --> 00:37:54,230
+the composition of functions, what you get depends on the
+
+748
+00:37:54,230 --> 00:37:55,640
+order in which you combine them.
+
+749
+00:37:55,640 --> 00:37:59,740
+And that secondly, and most importantly, that neither of
+
+750
+00:37:59,740 --> 00:38:02,420
+these is the same as this.
+
+751
+00:38:02,420 --> 00:38:06,440
+That combining two functions is not the same as multiplying
+
+752
+00:38:06,440 --> 00:38:08,790
+the outputs of two different functions.
+
+753
+00:38:08,790 --> 00:38:12,330
+Well, I think that's sort of enough of a
+
+754
+00:38:12,330 --> 00:38:15,300
+mouthful for one sitting.
+
+755
+00:38:15,300 --> 00:38:18,870
+Our main aim today was to introduce functions, the
+
+756
+00:38:18,870 --> 00:38:20,890
+language that we're going to be using the rest of the way.
+
+757
+00:38:20,890 --> 00:38:25,540
+Because after all if we don't have the vocabulary
+
+758
+00:38:25,540 --> 00:38:28,170
+established it will not be second nature to talk about
+
+759
+00:38:28,170 --> 00:38:29,070
+the concepts.
+
+760
+00:38:29,070 --> 00:38:32,370
+Starting next time and beyond we will deal more with
+
+761
+00:38:32,370 --> 00:38:34,820
+specific calculus contexts.
+
+762
+00:38:34,820 --> 00:38:36,530
+But until next time, goodbye.

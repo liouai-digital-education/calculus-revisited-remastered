@@ -1,0 +1,418 @@
+\documentclass[11pt]{article}
+\usepackage{portfolio}
+\input{generated}
+\def\lecnum{2}
+\def\titrecourt{Functions}
+\def\nbtableaux{6}
+\def\ajoutsprojet{%
+\subsection{What sets this lecture apart}
+Boards 3 to 6 exist only as a single sheet of four photos, in an order that is not the order of
+the lecture: each segment first had to locate its board on the sheet.}
+\def\iterations{%
+The 21 segments were produced one at a time, each approved on its render before moving on to the
+next. The review required one mathematical fix (segment 06: in the counterexample, $a_2$ received
+two arrows, which is no longer a function; its blue arrow now fades out) and one re-render after a
+cache defect (segment 07, duration off by 0.14 s).}
+
+\begin{document}
+\couverture{Functions}{Sets, intervals, neighbourhoods, absolute value and composition}
+           {images/seg16-3.jpg}
+
+\input{commun}
+
+% ---------------------------------------------------------------------------
+\section{Teaching sheet}
+
+\begin{minipage}[t]{0.47\linewidth}
+\begin{encadre}
+\textbf{In one sentence.} The lecture builds the vocabulary of functions that the whole course
+will “speak”: from a set-theoretic definition read literally to the building blocks of calculus on
+the reals (intervals, neighbourhoods, absolute value) and to operations on functions, including
+composition, the only truly new operation.
+\end{encadre}
+
+\subsection{Learning objectives}
+\begin{itemize}
+  \item define a function $f\colon A\to B$ and distinguish domain, range (codomain) and image;
+  \item recognize an onto function, a one-to-one function, and know when the inverse exists;
+  \item handle open, closed and half-open intervals and neighbourhoods (symmetric, deleted);
+  \item translate “being close” with absolute value and solve $\lvert x-3\rvert<2$ in two ways;
+  \item equality, sum, product and composition of functions; $g\circ f\ne f\circ g\ne fg$.
+\end{itemize}
+
+\subsection{Common thread}
+The thesis of lecture 1 keeps coming back: the picture and the analytic definition “do not replace
+each other, they work hand in hand”. The picture gives intuition; analysis settles the matter when
+the picture is no longer enough (“point versus dot”: a point has no thickness, so you cannot see
+whether an endpoint is included).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\subsection{Progression}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l X l l@{}}
+\toprule
+\textbf{Seg.} & \textbf{Time} & \textbf{Step} & \textbf{Function} & \textbf{Board}\\
+\midrule
+01 & \segdeb{01} & Why start with functions & motivation & --\\
+02 & \segdeb{02} & Definition; well-defined function & definition & 1\\
+03 & \segdeb{03} & What the definition does not require & clarification & 1\\
+04 & \segdeb{04} & Domain, range, image & definition & 1\\
+05 & \segdeb{05} & Onto; example $f(a)=4a$ & definition, example & 1\\
+06 & \segdeb{06} & One-to-one & definition, counterexample & 2\\
+07 & \segdeb{07} & Inverse function & definition & --\\
+08 & \segdeb{08} & Piecewise $s=16t^2$ & model & 2\\
+09 & \segdeb{09} & Graph; interval domains & interpretation & 2\\
+10 & \segdeb{10} & Intervals & definition & 3\\
+11 & \segdeb{11} & Membership in an interval & example & 3\\
+12 & \segdeb{12} & Neighbourhood & definition & 3\\
+13 & \segdeb{13} & Symmetric neighbourhood & definition, caveat & 3\\
+14 & \segdeb{14} & Deleted neighbourhood and 0/0 & motivated definition & 4\\
+15 & \segdeb{15} & Distance, absolute value & definition & 4\\
+16 & \segdeb{16} & $\lvert x-3\rvert<2$, two methods & example, synthesis & 4\\
+17 & \segdeb{17} & Equality of two functions & definition, counterex. & 5\\
+18 & \segdeb{18} & Sum and product & definition by example & 5\\
+19 & \segdeb{19} & Composition $q=g\circ f$ & definition & 6\\
+20 & \segdeb{20} & Order matters: $p=f\circ g$ & counterexample & 6\\
+21 & \segdeb{21} & $fg$, $f\circ g$, $g\circ f$; closing & synthesis & 6\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\clearpage
+
+\section{Key concepts}
+\begin{multicols}{2}
+\normalsize
+\textbf{Function, a rule between sets.} “A rule which assigns to \emph{each} element of $A$
+\emph{an} element of $B$”. The definition is read literally: nothing to add (not all of $B$ has to
+be reached, two elements may share an image), nothing to remove (each $a$ has exactly one image,
+otherwise $f$ is “ill-defined”).
+
+\textbf{Domain, range, image.} Gross calls the target set $B$ the \emph{range}; the image $f(A)$ is
+“the part actually used”. $f$ is \emph{onto} when image and range coincide; this is automatic if
+$B$ is defined as the set of images.
+
+\textbf{One-to-one and inverse.} $f(a_1)=f(a_2)\Rightarrow a_1=a_2$: two distinct inputs never
+merge. If $f$ is one-to-one and onto, reversing the arrows defines $g\colon B\to A$; without
+onto, $g$ is not defined everywhere; without one-to-one, it is no longer a function.
+
+\textbf{From physical model to piecewise function.} $s=16t^2$ holds only during the fall; the
+complete function is zero before, constant after the impact. The graph is one-to-one during the
+fall, not after: the abstract idea of one-to-one finds a concrete example.
+
+\textbf{Intervals, natural domains.} An experiment lasts “a certain interval of time”: the domains
+of real functions are intervals. Open, closed and half-open cannot be told apart on a drawing,
+hence the use of set notation.
+
+\textbf{Neighbourhoods.} A neighbourhood of $c$ is an open interval containing $c$ “in its
+interior”, used to study what happens just before and just after $c$. Symmetric: $(c-h,c+h)$, but
+a symmetry around $L$ is not carried over by $y=f(x)$; we take the smallest width (an implicit
+preparation for the $\varepsilon$–$\delta$ definition of the limit). Deleted: $c$ itself is
+removed, which allows studying $\frac{x^2-9}{x-3}$ near 3 without ever dividing by 0.
+
+\textbf{Closeness, distance, absolute value.} “Close” is geometric; its analytic counterpart is
+“their difference is small”. The distance is the magnitude of the signed difference, defined by
+$\lvert x_1-x_2\rvert=+\sqrt{(x_1-x_2)^2}$.
+
+\textbf{Operations on functions.} Equality: same domain and same value at every point (same domain
+and same image are not enough). Sum and product: defined pointwise, because the values are real
+numbers. Composition: the output of machine $f$ feeds machine $g$; $q=g\circ f$,
+$\operatorname{dom}q=\operatorname{dom}f$. It is not commutative and must not be confused with the
+product: it is “the most important new concept” of the lecture, the one behind related-rates
+problems.
+\end{multicols}
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Mathematical objects}
+\footnotesize
+\begin{longtable}{@{}p{4.3cm} p{11.2cm} l p{7.2cm}@{}}
+\toprule
+\textbf{Object} & \textbf{Form (board)} & \textbf{Board} & \textbf{Role}\\
+\midrule\endhead
+Function & $f\colon A\to B$: a rule which assigns to each $a\in A$ an element $b\in B$ & 1 & set-theoretic definition, two-set diagram\\
+Domain, range & $A=$ domain of $f$, $\operatorname{dom}f$; $B=$ range of $f$ & 1 & vocabulary\\
+Image & $C=$ Image of $f=f(A)=\{f(x) : x\in A\}$; $f(a)=b$ & 1 & part of $B$ actually reached\\
+Onto & Range $=$ Image & 1 & definition\\
+Onto example & $A=\{1,2,3\}$, $f(a)=4a$, $B=\{4,8,12\}$ & 1 & $B$ built as the set of images\\
+One-to-one & $f(a_1)=f(a_2)\Rightarrow a_1=a_2$ & 2 & implication; one-to-one and onto, then one-to-one only\\
+Inverse & $g\colon B\to A$ (spoken) & -- & reversed arrows; exists if $f$ is one-to-one and onto\\
+Free fall & $s=\begin{cases}0 & t<0\\ 16t^2 & 0\le t\le t_G\\ 16t_G^2 & t>t_G\end{cases}$ & 2 & refinement of $s=16t^2$; graph zero, increasing, then constant\\
+Intervals & $(a,b)=\{x : a<x<b\}$, $[a,b]=\{x : a\le x\le b\}$, $[a,b)=\{x : a\le x<b\}$ & 3 & natural domains of real functions\\
+Membership & $\tfrac12\in(0,1)$ since $0<\tfrac12<1$; $0\notin(0,1)$; $0\in[0,1]$ & 3 & analytic test versus reading the drawing\\
+Neighbourhood & open interval containing $c$ “in its interior” & 3 & before and after $c$\\
+Symmetric neighbourhood & $(c-h,\,c+h)$; graph $y=f(x)$ with $L+h$, $L$, $L-h$ & 3 & symmetry is not carried over by $f$\\
+0/0 form & $f(x)=\dfrac{x^2-9}{x-3}=\dfrac{(x+3)(x-3)}{x-3}$, $f(3)=\dfrac00$ & 4 & motivates the deleted neighbourhood\\
+Distance & “distance”$(x_1,x_2)=\begin{cases}x_2-x_1\\ x_1-x_2\end{cases}$ & 4 & magnitude of the difference\\
+Absolute value & $\lvert x_1-x_2\rvert=+\sqrt{(x_1-x_2)^2}$ & 4 & analytic definition\\
+Inequality & $\lvert x-3\rvert<2 \Rightarrow (x-3)^2<4 \Rightarrow x^2-6x+5<0 \Rightarrow (x-1)(x-5)<0 \Rightarrow 1<x<5$ & 4 & solved on the line, then by computation (signs)\\
+Equality of functions & $f=g$: $\operatorname{dom}f=\operatorname{dom}g\ (=A)$ and $f(x)=g(x)$ for all $x\in A$ & 5 & definition\\
+Counterexample & $A=B=\{0,1\}$; $f\colon 0\mapsto0,\ 1\mapsto1$; $g\colon 0\mapsto1,\ 1\mapsto0$ & 5 & same domain, same image, $f\ne g$\\
+Sum & $h(x)=f(x)+g(x)=2x+(x+1)=3x+1$ on $A=\{1,2,3\}$; $1\mapsto4$, $2\mapsto7$, $3\mapsto10$ & 5 & defined pointwise\\
+Product & $K(x)=f(x)g(x)=2x^2+2x$ & 5 & the name $K$ is not spoken\\
+Composition & $q=g\circ f$, $q(x)=g(f(x))=2x+1$; $\operatorname{dom}q=\operatorname{dom}f$ & 6 & machines in a chain\\
+Analogy & $a+b=b+a$, $a\div b\ne b\div a$ & 6 & order can matter\\
+Reverse composition & $p=f\circ g$, $p(x)=2(x+1)=2x+2$ & 6 & $p\ne q$\\
+Final comparison & $f(x)g(x)=2x(x+1)$, $f\circ g(x)=2x+2$, $g\circ f(x)=2x+1$ & 6 & three different functions\\
+\bottomrule
+\end{longtable}
+\normalsize
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Fidelity to the sources}
+\begin{minipage}[t]{0.31\linewidth}
+\subsection{Said but not written}
+\normalsize
+\begin{itemize}
+  \item the whole introduction and the closing;
+  \item the forbidden arrow from one element to two images (illegible on the photo);
+  \item the word \emph{into} (not onto);
+  \item the whole passage on the inverse function;
+  \item the rejected parabola (“the graph is not this”);
+  \item $x\ne3$ and the result $x+3$ (only suggested by the crossings-out);
+  \item the intermediate line $x^2-6x+9-4$;
+  \item the values $f(1),f(2),f(3)$ and $g(1),g(2),g(3)$;
+  \item the “fog” joke about the notation $g\circ f$.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\subsection{Written but not said}
+\normalsize
+\begin{itemize}
+  \item the name $K(x)$ of the product;
+  \item the marks $t_3$, $t_4$ on the graph of the fall;
+  \item the title “Functions of a Real Variable”;
+  \item a stray “37” on board 4, unrelated to the lecture (ignored).
+\end{itemize}
+\subsection{Slips corrected on screen}
+\begin{itemize}
+  \item “2 times 3 plus 1 is 7”: the screen shows $3\cdot2+1=7$;
+  \item “the range of B” for “of $f$”;
+  \item “closed set” for “closed interval”;
+  \item “$l$” for the value $L$ on the board.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+\subsection{Adaptation choices}
+\normalsize
+\begin{itemize}
+  \item passages without a board get a sober illustration, always flagged;
+  \item the ambiguous sentence “7 is very near to 3” is not displayed;
+  \item included endpoints as filled dots, excluded ones as hollow dots, throughout;
+  \item constant colours: $f$ blue, $g$ green, $q=g\circ f$ orange, $p=f\circ g$ white;
+  \item on-screen text stays in English, the language of the voice.
+\end{itemize}
+\subsection{Locating the boards}
+2 × 2 sheet: board 3 top left (intervals, neighbourhoods), board 4 bottom left (deleted
+neighbourhood, absolute value), board 5 top right (arithmetic of functions), board 6 bottom right
+(composition).
+\end{minipage}
+\clearpage
+
+\section{Original boards}
+\begin{center}
+\includegraphics[width=0.48\linewidth]{images/boards/tableau1.jpg}\hfill
+\includegraphics[width=0.48\linewidth]{images/boards/tableau2.jpg}\\[2pt]
+{\footnotesize\color{grisfonce}Board 1: definition, domain, image, onto. Board 2: one-to-one,
+piecewise $s=16t^2$ and its graph.}
+\end{center}
+\clearpage
+\begin{center}
+\includegraphics[width=\linewidth,height=0.84\textheight,keepaspectratio]{images/boards/board3-1.jpg}\\[2pt]
+{\footnotesize\color{grisfonce}Boards 3 to 6, photographed on a single sheet (source: MIT
+OpenCourseWare).}
+\end{center}
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Storyboard}
+\vspace{-4pt}
+{\small Three still frames per segment, taken from the final render (without portrait or
+subtitles). Times are those of the assembled video.}
+\par\vspace{6pt}
+
+\storyseg{01}{Why functions}{Motivation}
+{Functions are “where a course in calculus should begin”. Plan: the language of sets, then
+functions of a real variable.}
+{Title “Functions”, boxed informal definition, then the three-step plan.}
+{The function as a relation between variables.}
+{The whole segment (no board); the screen restates the speech.}
+
+\storyseg{02}{Definition of a function}{Definition, counterexample}
+{A rule which assigns to \emph{each} element of $A$ \emph{an} element of $B$; do not read more
+into the definition than it says; an element sent to two images makes $f$ “ill-defined”.}
+{Boxed definition (\emph{rule}, \emph{each} underlined), two sets joined by blue arrows; the
+double arrow appears in red, crossed out.}
+{$f\colon A\to B$, $a\in A$, $b\in B$.}
+{The forbidden arrow (illegible on the photo) and the remark on reading the definition.}
+\clearpage
+
+\storyseg{03}{What the definition does not require}{Clarification}
+{Not all of $B$ has to be used (“surplus B's”); an element of $B$ can be the image of two elements
+of $A$.}
+{“Surplus” elements in $B$, then two arrows converging on an element circled in orange; the two
+rules are written on the right.}
+{Onto not required; many-to-one allowed.}
+{$B$ has two unreached elements instead of one (drawing choice).}
+
+\storyseg{04}{Domain, range, image}{Definition}
+{$A$ is the domain ($\operatorname{dom}f$), $B$ the \emph{range}; the part actually used is the
+image $C=f(A)$; for one element, $f(a)=b$.}
+{The definitions are written on the right; the image turns green in $B$; boxed $C=f(A)$, then
+$a\xrightarrow{f}b$.}
+{$\operatorname{dom}f$, $C=f(A)=\{f(x) : x\in A\}$, $f(a)=b$.}
+{The set-builder notation for $f(A)$, said but not written.}
+\clearpage
+
+\storyseg{05}{Onto functions}{Definition, example}
+{$f$ is \emph{onto} if its image equals its \emph{range}. Example $f(a)=4a$ on $\{1,2,3\}$: $B$
+is built as the set of images, so $f$ is onto by construction; otherwise \emph{into}.}
+{Boxed “Range = Image”; the example unfolds line by line with its diagram $1\mapsto4$,
+$2\mapsto8$, $3\mapsto12$; “Range $\ne$ Image: into, or not onto”.}
+{$A=\{1,2,3\}$, $f(a)=4a$, $B=\{4,8,12\}$.}
+{The word \emph{into}.}
+
+\storyseg{06}{One-to-one functions}{Definition, counterexample}
+{A property independent of onto: two distinct elements have distinct images, otherwise we no
+longer know which element we are talking about.}
+{Counterexample: $a_2$ sent to $f(a_1)$ in red (its blue arrow fades out); boxed implication;
+diagrams “1:1 and onto”, then one-to-one but not onto (elements circled in red).}
+{$f(a_1)=f(a_2)\Rightarrow a_1=a_2$.}
+{The red arrow of the counterexample (doubtful on the photo).}
+\clearpage
+
+\storyseg{07}{Inverse function}{Definition, counterexamples}
+{If $f$ is one-to-one and onto, reversing the arrows defines $g\colon B\to A$, the inverse;
+otherwise $g$ is not defined everywhere or is not a function.}
+{Boxed statement, reversed green arrows, then the two failures in red: “not 1:1” and
+“$g$ not defined on all of $B$”.}
+{$g\colon B\to A$; one-to-one and onto conditions.}
+{The whole segment, including the title “Inverse functions”: no board.}
+
+\storyseg{08}{Function of a real variable}{Transition, model}
+{Back to “our old friend” $s=16t^2$: the formula holds only between release and impact $t_G$;
+after that the distance stays $16t_G^2$.}
+{$s=16t^2$, sketch of the object above the ground, piecewise definition built line by line.}
+{$s=0$ if $t<0$; $16t^2$ if $0\le t\le t_G$; $16t_G^2$ if $t>t_G$.}
+{Nothing: matches board 2.}
+\clearpage
+
+\storyseg{09}{Graph and domain}{Geometric interpretation}
+{The graph is not the whole parabola: it is zero, rises, then levels off. One-to-one during the
+fall ($t_1$, $t_2$), not after. Experiments take place over intervals of time.}
+{Full parabola crossed out in red, then the piecewise graph; “1:1 \coche{}” on the rising part;
+domain highlighted: “a connected interval”.}
+{Graph of $s$; $t_1<t_2$; interval domain.}
+{The rejected parabola and the mention of the connected domain.}
+
+\storyseg{10}{Intervals}{Definition}
+{Open, closed, half-open; they cannot be told apart on a drawing, “a point has no thickness”. The
+input of a function is usually an interval.}
+{Three boxed definitions; graduated line with filled or hollow endpoint and its legend;
+“Input: usually a continuous interval”.}
+{$(a,b)$, $[a,b]$, $[a,b)$ in set notation.}
+{The filled dot / hollow dot convention and its legend.}
+\clearpage
+
+\storyseg{11}{Membership in an interval}{Example}
+{$\tfrac12\in(0,1)$ is checked without a drawing but is easy to visualize; $0\notin(0,1)$ whereas
+$0\in[0,1]$: the “point versus dot” subtlety.}
+{Analytic test, line $0\ \tfrac12\ 1$, then the two cases for 0.}
+{$\tfrac12\in(0,1)$, $0<\tfrac12<1$, $0\notin(0,1)$, $0\in[0,1]$.}
+{Nothing: matches board 3.}
+
+\storyseg{12}{Neighbourhood}{Definition}
+{A neighbourhood of $c$ is an interval that contains $c$ “in its interior”; open, to study what
+happens just before and just after $c$.}
+{Boxed definition, “(open)” added afterwards as on the board; orange before/after arrows.}
+{Neighbourhood of $x=c$.}
+{The before/after arrows.}
+\clearpage
+
+\storyseg{13}{Symmetric neighbourhood}{Definition, caveat}
+{$(c-h,c+h)$. Equal intervals around $L$ do not project to equal intervals around $c$; we keep the
+smallest width.}
+{Box for the symmetric neighbourhood; graph $y=f(x)$ with $L\pm h$, asymmetric projection (orange)
+then the retained symmetric part (green).}
+{$(c-h,c+h)$, $y=f(x)$, $L\pm h$.}
+{The construction of the smallest width, said but not drawn.}
+
+\storyseg{14}{Deleted neighbourhood}{Motivated definition}
+{$f(x)=\frac{x^2-9}{x-3}$ gives $\frac00$ at 3; for $x\ne3$ we simplify; “let's delete that
+point”: this is a deleted neighbourhood.}
+{Computation of $f(3)$, factoring, factors crossed out in red, $=x+3$; on the line, 3 becomes a
+hollow dot; boxed definition.}
+{$f(x)=\frac{(x+3)(x-3)}{x-3}=x+3$ for $x\ne3$.}
+{$\frac{9-9}{3-3}$, $x\ne3$, $=x+3$, the green sample point, the boxed wording.}
+\clearpage
+
+\storyseg{15}{Distance and absolute value}{Definition}
+{“Is 7 close to 3?” Not in the geometric sense: their difference is small. The distance is
+$x_2-x_1$ or $x_1-x_2$; the absolute value is its magnitude.}
+{Three sentences, then “distance”$(x_1,x_2)$ with blue and green arrows; the boxed definition is
+written as it is spoken.}
+{$\lvert x_1-x_2\rvert=+\sqrt{(x_1-x_2)^2}$.}
+{The sentences about 7 and 3, the two lines of explanation, the colours.}
+
+\storyseg{16}{$\lvert x-3\rvert<2$, two methods}{Example, synthesis}
+{$x$ is less than two units from 3. Then: square, expand, factor, study the signs. The picture and
+the analysis “work hand in hand”.}
+{On the left the shaded line $1\ 3\ 5$; on the right the derivation line by line; two boxed
+$1<x<5$; “Picture” and “Analytic definition” frames.}
+{$(x-3)^2<4$, $x^2-6x+5<0$, $(x-1)(x-5)<0$, $1<x<5$.}
+{The line $x^2-6x+9-4$, the “2” arcs, the two frames and their labels.}
+\clearpage
+
+\storyseg{17}{Equality of two functions}{Definition, counterexample}
+{Same domain, and same output for each input. $f$ and $g$ on $\{0,1\}$ have the same domain and
+the same image, yet $f\ne g$: “we must not be able to tell them apart”.}
+{Boxed definition; diagrams of $f$ (blue) and $g$ (green) with their tables; \coche{} and ×;
+$f(0)=0$, $g(0)=1\Rightarrow f\ne g$.}
+{$\operatorname{dom}f=\operatorname{dom}g$, $f(x)=g(x)$ for all $x\in A$.}
+{The diagram of $g$, the \coche{} and × marks, the conclusion.}
+
+\storyseg{18}{Sum and product}{Definition by example}
+{Functions can be added, multiplied and subtracted, because their values are real numbers.}
+{Data and values in grey; boxed $h$ and $K$; diagram of $h$; final justification.}
+{$h(x)=3x+1$, $K(x)=2x^2+2x$; $1\mapsto4$, $2\mapsto7$, $3\mapsto10$.}
+{Grey values, computations of $h(n)$ (slip corrected to $3\cdot2+1$), justification.}
+\clearpage
+
+\storyseg{19}{Composition}{Definition}
+{$x$ goes into machine $f$, its output $2x$ into machine $g$: this is the “$q$-machine”. We write
+$g\circ f$, “g circle f”, not “gof”; $\operatorname{dom}q=\operatorname{dom}f$.}
+{Chain of machines in an orange frame, boxed formula, $q(x)=2x+1$,
+$\operatorname{dom}q=\operatorname{dom}f$ underlined with a wave.}
+{$q=g\circ f$, $q(x)=g(f(x))=2x+1$.}
+{The “q-machine” label and the colours.}
+
+\storyseg{20}{Order matters}{Counterexample, analogy}
+{$a+b=b+a$ but $a\div b\ne b\div a$. $p=f\circ g$ applies $g$ first, then $f$: $2x+2$, not
+$2x+1$.}
+{Arithmetic analogy; mirrored $p$-machine; $p(x)$ under $q(x)$, boxed $p\ne q$.}
+{$p=f\circ g$, $p(x)=2(x+1)=2x+2$.}
+{$p\ne q$ and the “p-machine” label.}
+\clearpage
+
+\storyseg{21}{Conclusion}{Synthesis, closing}
+{The result depends on the order, and composing is not multiplying the outputs. Today's goal:
+introduce the language of functions.}
+{Boxed brace $fg$, $f\circ g$, $g\circ f$; “Closing” screen, three lines, “Goodbye.”.}
+{$f(x)g(x)=2x(x+1)$, $f\circ g(x)=2x+2$, $g\circ f(x)=2x+1$.}
+{The brace frame and the closing screen.}
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Credits and licence}
+\begin{minipage}[t]{0.6\linewidth}
+Adapted from \emph{Calculus Revisited: Single Variable Calculus} (RES.18-006), Prof. Herbert
+Gross, MIT OpenCourseWare. Licence CC BY-NC-SA 4.0.
+
+Changes: the original video is replaced by new Manim animations; a portrait and subtitles are
+added; the opening and closing credits are removed. The lecture audio is the original. The
+animations were made with the assistance of AI.
+
+Independent, non-commercial adaptation, not affiliated with MIT or OpenCourseWare, shared under
+the same CC BY-NC-SA 4.0 licence.
+\end{minipage}
+\end{document}

@@ -1,0 +1,115 @@
+% Shared layout of the portfolio design documents (XeLaTeX). Colours: assets/charte_graphique.md
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{portfolio}
+
+\RequirePackage[a4paper,landscape,margin=1.5cm,top=1.6cm,bottom=1.5cm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\setmainfont{Libertinus Serif}
+\setsansfont{Libertinus Sans}
+\setmathfont{Libertinus Math}
+\newfontfamily\symboles{Segoe UI Symbol}
+\newcommand{\coche}{{\symboles ✓}}
+\RequirePackage[english]{babel}
+\RequirePackage{graphicx,xcolor,tikz,array,tabularx,booktabs,longtable,enumitem,multicol}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fancyhdr,titlesec,microtype}
+\RequirePackage[hidelinks]{hyperref}
+
+% Style-guide palette
+\definecolor{or}{HTML}{FFD866}
+\definecolor{ordoux}{HTML}{B8901A}   % gold readable on white
+\definecolor{gris}{HTML}{A8A8A8}
+\definecolor{grisfonce}{HTML}{5A5A5A}
+\definecolor{bleu}{HTML}{5CC8F2}
+\definecolor{bleufonce}{HTML}{1F7FA8}
+\definecolor{vert}{HTML}{8BD17C}
+\definecolor{orange}{HTML}{FF9F45}
+\definecolor{rouge}{HTML}{FF6B6B}
+\definecolor{papier}{HTML}{F6F4EF}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.2em}
+\renewcommand{\arraystretch}{1.25}
+
+% Headings
+\titleformat{\section}{\sffamily\LARGE\bfseries\color{black}}{}{0pt}{}[{\color{ordoux}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{bleufonce}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\sffamily\footnotesize\color{grisfonce}Lecture \lecnum\ · \titrecourt}
+\fancyhead[R]{\sffamily\footnotesize\color{grisfonce}Calculus Revisited, animated}
+\fancyfoot[R]{\sffamily\footnotesize\color{grisfonce}\thepage}
+
+% Key figure
+\newcommand{\chiffre}[2]{%
+  \begin{tcolorbox}[colback=black,colframe=black,arc=2pt,width=\linewidth,
+    left=6pt,right=6pt,top=6pt,bottom=6pt,halign=center]
+  {\sffamily\fontsize{22}{24}\selectfont\color{or}#1}\par\vspace{2pt}
+  {\sffamily\small\color{gris}#2}
+  \end{tcolorbox}}
+
+% Colour swatch for the style guide
+\newcommand{\pastille}[3]{%
+  \tikz[baseline=-0.6ex]\fill[#1,draw=grisfonce,line width=0.3pt] (0,-0.1) rectangle (0.9,0.35);%
+  \hspace{4pt}\textbf{#2}\hspace{3pt}{\color{grisfonce}\small#3}}
+
+% Text box
+\newtcolorbox{encadre}[1][]{colback=papier,colframe=ordoux,boxrule=0.6pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,#1}
+
+% --- Storyboard -----------------------------------------------------------
+% \storyseg{NN}{title}{teaching function}{speech}{on screen}{objects}{not on the board}
+\newcommand{\segdeb}[1]{\csname segdeb#1\endcsname}
+\newcommand{\segfin}[1]{\csname segfin#1\endcsname}
+\newcommand{\storyseg}[7]{%
+  \begin{tcolorbox}[enhanced,colback=white,colframe=black,boxrule=0.5pt,arc=2pt,
+    left=6pt,right=6pt,top=4pt,bottom=5pt,
+    title={\sffamily\bfseries\color{or}#1\hspace{8pt}\color{white}#2\hfill
+           \mdseries\color{gris}\small#3\hspace{10pt}\color{or}\segdeb{#1}\,--\,\segfin{#1}},
+    coltitle=white,colbacktitle=black,toptitle=2pt,bottomtitle=2pt]
+  \noindent
+  \includegraphics[width=0.329\linewidth]{images/seg#1-1.jpg}\hfill
+  \includegraphics[width=0.329\linewidth]{images/seg#1-2.jpg}\hfill
+  \includegraphics[width=0.329\linewidth]{images/seg#1-3.jpg}\par\vspace{3pt}
+  \footnotesize
+  \begin{minipage}[t]{0.495\linewidth}
+    \textbf{\color{bleufonce}Speech.} #4\par\vspace{2pt}
+    \textbf{\color{bleufonce}On screen.} #5
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\linewidth}
+    \textbf{\color{bleufonce}Objects.} #6\par\vspace{2pt}
+    \textbf{\color{rouge!80!black}Not on the board.} #7
+  \end{minipage}
+  \end{tcolorbox}\vfill}
+
+% Cover: \couverture{title}{subtitle}{image}
+\newcommand{\couverture}[3]{%
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[black] (current page.south west) rectangle (current page.north east);
+    \node[anchor=north west,inner sep=0] at ([xshift=1.6cm,yshift=-1.6cm]current page.north west)
+      {\begin{minipage}{11.5cm}
+        {\sffamily\small\color{gris}MIT OpenCourseWare · Calculus Revisited · Herbert Gross}\par\vspace{18pt}
+        {\sffamily\fontsize{15}{18}\selectfont\color{or}Lecture \lecnum}\par\vspace{6pt}
+        {\sffamily\bfseries\fontsize{36}{40}\selectfont\color{white}#1}\par\vspace{12pt}
+        {\large\color{gris}#2}\par\vspace{28pt}
+        {\sffamily\color{white}Design document}\par
+        {\sffamily\small\color{gris}Pedagogy, mathematical objects and storyboard}
+       \end{minipage}};
+    \node[anchor=south east,inner sep=0] at ([xshift=-1.4cm,yshift=1.8cm]current page.south east)
+      {\includegraphics[width=14.5cm]{#3}};
+    \node[anchor=south west,inner sep=0] at ([xshift=1.6cm,yshift=1.4cm]current page.south west)
+      {\begin{minipage}{11cm}\sffamily\footnotesize\color{gris}
+        Manim animations synchronized to the original lecture audio\\
+        Produced by Cédric Bohnert · \the\year\end{minipage}};
+  \end{tikzpicture}
+  \null\clearpage}
+
+\endinput

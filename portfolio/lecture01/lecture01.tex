@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage{portfolio}
+\input{generated}
+\def\lecnum{1}
+\def\titrecourt{Analytic Geometry}
+\def\nbtableaux{6}
+\def\ajoutsprojet{%
+\subsection{What sets this lecture apart}
+Pilot lecture: it established the method, the style guide and the shared style module
+(\texttt{assets/charte.py}) reused by every later lecture.}
+\def\iterations{%
+After a first complete version, a review was recorded in a request file organized by segment
+(nearly sixty adjustments: figure placement, tick marks, arrows, boxes, illustrations to add or
+remove). The requests were applied segment by segment; those that applied to the whole course
+fed into the style guide.}
+
+\begin{document}
+\couverture{Analytic Geometry}{“A picture is worth a thousand words”: numbers, points, lines
+and systems}{images/seg19-3.jpg}
+
+\input{commun}
+
+% ---------------------------------------------------------------------------
+\section{Teaching sheet}
+
+\begin{minipage}[t]{0.47\linewidth}
+\begin{encadre}
+\textbf{In one sentence.} Every analytic notion (increasing, comparing, belonging, solving) has a
+geometric translation (rising, lying to the right, lying inside the circle, intersecting) that
+guides intuition without replacing rigour, provided the picture can still be drawn; because the
+line locally approximates any curve, it becomes the basic building block of analytic geometry.
+\end{encadre}
+
+\subsection{Learning objectives}
+\begin{itemize}
+  \item move from a number to a point on the line, then from an ordered pair to a point in the plane;
+  \item see a function as an input → output machine, including with two inputs;
+  \item understand what a picture proves, and when it can no longer be drawn;
+  \item read an equation in $(x,y)$ as a set of points (circle, line, region);
+  \item define slope, and derive parallelism and perpendicularity from it;
+  \item write the equation of a line and solve a system as an intersection.
+\end{itemize}
+
+\subsection{Common thread}
+“A picture is worth a thousand words”, but only if it can be drawn: the counterexample of
+$(a+b)^4$, with no possible figure in four dimensions, shows that the algebra remains valid when
+the picture is missing.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}
+\subsection{Progression}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l X l l@{}}
+\toprule
+\textbf{Seg.} & \textbf{Time} & \textbf{Step} & \textbf{Function} & \textbf{Board}\\
+\midrule
+01 & \segdeb{01} & Title and restatement & motivation & --\\
+02 & \segdeb{02} & “Profits rose”: increasing, rising & motivation & 1\\
+03 & \segdeb{03} & 5/3 and 6/3: the number as a point & historical motivation & 1\\
+04 & \segdeb{04} & Ordered pairs, Descartes' geometry & definition & 1\\
+05 & \segdeb{05} & Analytic / geometric dictionary & summary & 1\\
+06 & \segdeb{06} & The machine $s=16t^2$ & example & 2\\
+07 & \segdeb{07} & Pair as input: $V=\pi r^2h$ & generalization & 2\\
+08 & \segdeb{08} & Limits of pictures: dimensions & caveat & --\\
+09 & \segdeb{09} & $(a+b)^2$ & geometric proof & 2\\
+10 & \segdeb{10} & $(a+b)^3$ & generalization & 2\\
+11 & \segdeb{11} & $(a+b)^4$, no possible figure & counterexample & 2\\
+12 & \segdeb{12} & Aside on vocabulary & observation & --\\
+13 & \segdeb{13} & Sets and the circle & definition, example & 3\\
+14 & \segdeb{14} & Interior, exterior & generalization & 3\\
+15 & \segdeb{15} & Why lines & transition & 3\\
+16 & \segdeb{16} & Logarithmic interpolation & example, caveat & 3\\
+17 & \segdeb{17} & Slope & definition & 5\\
+18 & \segdeb{18} & Slope and trigonometric tangent & restatement & 5\\
+19 & \segdeb{19} & Angle between two lines & derivation & 5\\
+20 & \segdeb{20} & Line parallel to the $y$-axis & definition & 4\\
+21 & \segdeb{21} & General equation of a line & definition & 4\\
+22 & \segdeb{22} & Complete example & worked example & 4\\
+23 & \segdeb{23} & Systems and intersection & synthesis & 6\\
+24 & \segdeb{24} & Conclusion & summary & --\\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\clearpage
+
+\section{Key concepts}
+\begin{multicols}{2}
+\textbf{Analytic / geometric identification.} Every analytic notion has a geometric translation
+that helps intuition without replacing rigour: this is the thesis of the lecture, repeated at
+every step.
+
+\textbf{Number line and Descartes' geometry.} A number is a point on the line; an ordered pair is
+a point in the plane. “Ordered” matters: $(2,3)\ne(3,2)$.
+
+\textbf{The machine.} A function takes an input and returns an output; the input can be a pair,
+such as $(r,h)$ for the volume of a cylinder.
+
+\textbf{Dimensional limit.} Drawing a graph takes (input dimension) + (output dimension)
+dimensions. Beyond three, no picture is possible, but the algebra still works.
+
+\textbf{Proof by dissection.} $(a+b)^2$ and $(a+b)^3$ can be read off a dissected square and cube;
+the proof is \emph{illustrative}, not \emph{necessary}, as $(a+b)^4$ shows.
+
+\textbf{Solution set and locus.} An equation in $(x,y)$ defines a set of points; the membership
+test is algebraic, and the interpretation (circle, interior, exterior) comes on top.
+
+\textbf{Local approximation.} The tangent line approximates a curve near a point: that is why
+lines are studied first (the derivative is on the horizon). Linear interpolation replaces the
+curve with a chord; the error depends on the concavity.
+
+\textbf{Slope.} An objective measure of a subjective notion (“very steep”): $\Delta y/\Delta x$,
+independent of the order of the points and of the choice of points (similar triangles).
+$m=\tan\varphi$ only if both axes use the same scale.
+
+\textbf{Parallel, perpendicular.} Limiting cases of a single formula,
+$\tan(\varphi_1-\varphi_2)=\frac{m_1-m_2}{1+m_1m_2}$: zero numerator, then zero denominator.
+
+\textbf{Lines, half-planes, systems.} Writing $\{(x,y) : x=a\}$ avoids confusing a line with a
+point. A system of equations is an intersection of lines; its three cases (one, no, infinitely
+many solutions) correspond to intersecting, parallel and coincident lines. Inequalities describe
+regions.
+\end{multicols}
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Mathematical objects}
+\footnotesize
+\begin{longtable}{@{}p{4.6cm} p{11cm} l p{7.1cm}@{}}
+\toprule
+\textbf{Object} & \textbf{Form (board)} & \textbf{Board} & \textbf{Role}\\
+\midrule\endhead
+Number as a point & $5\div3$, $6\div3$, graduated segment with $\tfrac53$ & 1 & number ↔ point identification\\
+Ordered pair & $(2,3)$, $(3,2)$ & 1 & order changes the point\\
+Dictionary & greater than ↔ higher than / to the right of; increasing ↔ rising & 1 & vocabulary\\
+Distance function & $s=16t^2$; $t\to[\,16t^2\,]\to$ distance & 2 & the function as a machine\\
+Cylinder volume & $V=\pi r^2h$; $(2,3)\mapsto12\pi$, $(3,2)\mapsto18\pi$ & 2 & two-dimensional input\\
+Square of a sum & $(a+b)^2=a^2+2ab+b^2$, square dissected into $a^2$, $ab$, $ab$, $b^2$ & 2 & proof by areas\\
+Cube of a sum & $(a+b)^3=a^3+3a^2b+3ab^2+b^3$ & 2 & proof by volumes\\
+Fourth power & $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$ & 2 & no possible figure (4 dimensions)\\
+Circle & $S=\{(x,y) : x^2+y^2=25\}$; $(3,4)\in S$, $(1,2)\notin S$ & 3 & membership ↔ circle of radius 5\\
+Interior, exterior & $x^2+y^2<25$, $x^2+y^2>25$, $x^2+y^2=25$ & 3 & inequality ↔ region\\
+Tangent & curve, point $p$, tangent line, angle $\theta$ & 3 & local approximation\\
+Interpolation & $\log2=0.301$, $\log4=0.602$; estimate $0.452$, value $\log3=0.477$ & 3 & error of linear approximation\\
+Slope & slope $=\dfrac{\text{rise}}{\text{run}}=\dfrac{\Delta y}{\Delta x}=\dfrac{y_2-y_1}{x_2-x_1}$ & 5 & invariant definition\\
+Trigonometric slope & $m=\tan\varphi$ & 5 & valid with equal scales\\
+Angle between lines & $\tan(\varphi_1-\varphi_2)=\dfrac{m_1-m_2}{1+m_1m_2}$ & 5 & difference formula\\
+Parallel, perpendicular & $l_1\parallel l_2\iff m_1=m_2$; $l_1\perp l_2\iff m_1m_2=-1$ & 5 & limiting cases\\
+Vertical line & $\{(x,y) : x=a\}\to x=a$ & 4 & set language\\
+Point-slope & $m=\dfrac{y-y_1}{x-x_1}$ & 4 & general equation\\
+Example & $m=3$, $(2,5)\in l$, $y-5=3(x-2)$, $y=3x-1$; $(8,23)\in l$, $(8,12)\notin l$ & 4 & worked example, membership test\\
+System & $y=3x-1$, $y=x+1$ $\Rightarrow$ $x=1$, $(1,2)\in l_1\cap l_2$ & 6 & solution ↔ intersection\\
+System of inequalities & $y<x+1$ and $y>3x-1$ & 6 & region of the plane\\
+\bottomrule
+\end{longtable}
+\normalsize
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Fidelity to the sources}
+\begin{minipage}[t]{0.31\linewidth}
+\subsection{Said but not written}
+\begin{itemize}
+  \item the title and the opening restatement;
+  \item the dimension argument (segment 08);
+  \item the aside on “squared”, “cubed”, “to the fourth power”;
+  \item the cube dissected into eight volumes;
+  \item the conclusion and the pointer to the textbook.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\subsection{Reading the boards}
+\begin{itemize}
+  \item the photo of board 2 clearly reads $a^2+2ab+b^2$ (the “$2abr$” of an automatic reading
+        is an artefact);
+  \item “$m=\tan'g$” reads as $m=\tan\varphi$, consistent with board 5;
+  \item a few fragments at the bottom of board 1 belong to another, badly framed board:
+        flagged, not reconstructed.
+\end{itemize}
+No substantive gap between speech and writing on the central mathematical points.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}
+\subsection{Adaptation choices}
+\begin{itemize}
+  \item spoken arguments get a figure: 3D axes $(r,h,V)$, $2\times2\times2$ cube,
+        square / cube / cross column;
+  \item graphs redrawn with tick marks and thin arrows;
+  \item results boxed only when they are meant to be remembered;
+  \item angle written $\varphi$ throughout;
+  \item on-screen text in English, the language of the voice.
+\end{itemize}
+\end{minipage}
+\clearpage
+
+\section{Original boards}
+\begin{center}
+\includegraphics[width=0.48\linewidth,height=0.82\textheight,keepaspectratio]{images/boards/board1-1.jpg}\hfill
+\includegraphics[width=0.48\linewidth,height=0.82\textheight,keepaspectratio]{images/boards/board1-2.jpg}\\[2pt]
+{\footnotesize\color{grisfonce}The six boards of the lecture, photographed on two sheets
+(source: MIT OpenCourseWare).}
+\end{center}
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Storyboard}
+\vspace{-4pt}
+{\small Three still frames per segment, taken from the final render (without portrait or
+subtitles). Times are those of the assembled video.}
+\par\vspace{6pt}
+
+\storyseg{01}{Title and restatement}{Motivation}
+{The lecture “should have been called \emph{Functions}”; it is titled \emph{Analytic Geometry},
+“or a picture is worth a thousand words”: we reason analytically, but we like to visualize.}
+{Title and subtitle, then “Analytic → Visualize”.}
+{The analytic / geometric thesis.}
+{The “Analytic → Visualize” arrow (no board).}
+
+\storyseg{02}{“Profits rose”}{Motivation}
+{Everyday language already translates analysis into geometry: profits that are increasing are
+profits that are rising.}
+{“Increasing → Rising”, graduated Time / Profits axes, increasing arc drawn in green.}
+{Increasing function, rising graph.}
+{Nothing essential: the graph of board 1, redrawn.}
+\clearpage
+
+\storyseg{03}{The number as a point}{Historical motivation}
+{You cannot split five sticks into three, but you can split a segment of length 5: the number
+becomes a point on the line.}
+{Grouped sticks, segments of length 6 and 5 split into three, then “Numbers ↔ Points” with the
+number line and a graph.}
+{$6\div3=2$, $\tfrac53$ as a point.}
+{The sticks and the final graph, illustrating the argument.}
+
+\storyseg{04}{Ordered pairs}{Definition}
+{Descartes: an ordered pair is a point in the plane, and order matters.}
+{Graduated axes, points $(2,3)$ then $(3,2)$, “Order matters in space”, analytic and geometric
+views.}
+{$(2,3)\ne(3,2)$.}
+{The “analytic view” and “geometric view” captions.}
+\clearpage
+
+\storyseg{05}{Analytic / geometric dictionary}{Summary}
+{“Greater than” becomes “higher than” or “to the right of”; “increasing” becomes “rising”; hence
+the question of how functions and graphs are related.}
+{Two-column table, comparison $3>2$ on the axes, then “Function ↔ Graph”.}
+{$3>2$; function and graph.}
+{The “Function” and “Graph” boxes.}
+
+\storyseg{06}{The machine $s=16t^2$}{Example}
+{The “distance machine” takes the time $t$ and returns $16t^2$.}
+{Machine $t\to$ Distance machine $\to16t^2$, then the parabola with “rising / falling” and
+“increasing / decreasing”.}
+{$s=16t^2$.}
+{The parabola, added during the review.}
+\clearpage
+
+\storyseg{07}{Pair as input}{Generalization}
+{The volume of a cylinder takes a pair $(r,h)$; $(2,3)$ and $(3,2)$ give different volumes:
+order matters again.}
+{Cylinder, boxed $V=\pi r^2h$, V-machine, then the two computations.}
+{$V=\pi r^2h$; $12\pi$, $18\pi$.}
+{The cylinder drawing.}
+
+\storyseg{08}{Limits of pictures}{Caveat}
+{Two measurements as input require three dimensions; with three, we can no longer draw. “A
+picture is worth a thousand words, if you can draw it.”}
+{3D axes $(r,h,V)$, dimension count, “3 (input) + 1 (output) = 4 dimensions” and a red cross.}
+{Graph dimension = input + output.}
+{The whole segment (spoken argument), including the 3D axes.}
+\clearpage
+
+\storyseg{09}{$(a+b)^2$}{Geometric proof}
+{A square of side $a+b$ splits into $a^2$, two rectangles $ab$ and $b^2$.}
+{Identity, subdivided square, area computed on the right and boxed.}
+{$(a+b)^2=a^2+2ab+b^2$.}
+{Nothing: matches board 2.}
+
+\storyseg{10}{$(a+b)^3$}{Generalization}
+{Same idea in volume: a cube split into eight blocks.}
+{Boxed identity, $2\times2\times2$ cube in perspective, side $a+b$ marked with a brace.}
+{$(a+b)^3=a^3+3a^2b+3ab^2+b^3$.}
+{The cube, mentioned but not drawn on the board.}
+\clearpage
+
+\storyseg{11}{$(a+b)^4$}{Counterexample}
+{The binomial expansion gives the fourth power, but no figure is possible: the algebra stays
+correct without a picture.}
+{Boxed expansion, then the column $(a+b)^2$, $(a+b)^3$, $(a+b)^4$ with square, cube and red
+cross.}
+{$(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$.}
+{The summary column.}
+
+\storyseg{12}{Aside on vocabulary}{Observation}
+{We say \emph{squared} and \emph{cubed}, but \emph{to the fourth power}: geometry has left its
+mark on the vocabulary of algebra.}
+{Three powers with their names, square, cube, crossed-out empty box; “No picture → algebra still
+works”.}
+{Powers 2, 3, 4.}
+{The whole segment.}
+\clearpage
+
+\storyseg{13}{Sets and the circle}{Definition, example}
+{$(3,4)$ satisfies $x^2+y^2=25$, $(1,2)$ does not; by Pythagoras, $S$ is the circle of radius 5.}
+{Membership test in two columns, circle on the axes, boxed “$S$ = circle of radius 5”.}
+{$S=\{(x,y) : x^2+y^2=25\}$, $(3,4)\in S$, $(1,2)\notin S$.}
+{Nothing: matches board 3.}
+
+\storyseg{14}{Interior, exterior}{Generalization}
+{$(1,2)$ is less than 5 from the origin: it lies inside. Interior, exterior and circle correspond
+to $<$, $>$ and $=$.}
+{Point $(1,2)$ inside the circle, “distance $<5$”, three boxed cases.}
+{$x^2+y^2<25$, $>25$, $=25$.}
+{The “distance $<5$” label.}
+\clearpage
+
+\storyseg{15}{Why lines}{Transition}
+{Lines are used to approximate any curve locally: the tangent line at $p$.}
+{Curve, point $p$, orange tangent “local approximation”, then “approximation worsens further
+from $p$”.}
+{Tangent line at a point.}
+{The last caption, added during the review.}
+
+\storyseg{16}{Logarithmic interpolation}{Example, caveat}
+{Between $\log2$ and $\log4$, linear interpolation gives $0.452$ for $\log3$, which is $0.477$:
+the chord lies below the curve.}
+{Logarithm curve, orange chord, gap marked, then “Valid only if the interval is small”.}
+{$\log2=0.301$, $\log4=0.602$, $\log3=0.477$.}
+{The graduated axes and the conclusion box.}
+\clearpage
+
+\storyseg{17}{Slope}{Definition}
+{Slope = rise / run. It depends neither on the order of the two points (double sign change) nor
+on their choice (similar triangles).}
+{“slope = rise/run” on the left, line and triangle, formulas, second similar triangle.}
+{$\dfrac{\Delta y}{\Delta x}=\dfrac{y_2-y_1}{x_2-x_1}=\dfrac{y_1-y_2}{x_1-x_2}$.}
+{Nothing: matches board 5.}
+
+\storyseg{18}{Slope and tangent}{Restatement}
+{$m=\tan\varphi$, provided both axes use the same scale; otherwise we keep $\Delta y/\Delta x$.}
+{Angle $\varphi$, “$m$ = slope = $\tan\varphi$”; same $\Delta y/\Delta x$, different angle after
+a change of scale.}
+{$m=\tan\varphi$, $m=\Delta y/\Delta x$.}
+{The visual demonstration of the change of scale.}
+\clearpage
+
+\storyseg{19}{Angle between two lines}{Derivation}
+{The angle-difference formula gives the angle between two lines; zero numerator: parallel; zero
+denominator: perpendicular.}
+{Two lines and their angles, formulas in a column, then the two special cases.}
+{$\tan\varphi=\dfrac{m_1-m_2}{1+m_1m_2}$; $l_1\perp l_2\iff m_1m_2=-1$.}
+{Nothing: matches board 5.}
+
+\storyseg{20}{Line parallel to the $y$-axis}{Definition}
+{We write $\{(x,y) : x=a\}$ rather than “$x=a$”, which could denote a point of the real line.}
+{Vertical line and its points $(a,\cdot)$, boxed $x=a$, counterexample on the real line.}
+{$\{(x,y) : x=a\}$.}
+{The listed points and the real line of the counterexample.}
+\clearpage
+
+\storyseg{21}{General equation}{Definition}
+{A line is determined by a point and a slope.}
+{Line, points $(x_1,y_1)$ and $(x,y)$, formula on the right.}
+{$m=\dfrac{y-y_1}{x-x_1}$.}
+{Nothing: matches board 4.}
+
+\storyseg{22}{Complete example}{Worked example}
+{Slope 3 through $(2,5)$: $y=3x-1$. $(8,23)$ is on the line, $(8,12)$ below it.}
+{Computation, boxed $y=3x-1$, then the two tests on the figure.}
+{$y-5=3(x-2)$, $y=3x-1$.}
+{The points $(8,23)$ and $(8,12)$ placed on the figure.}
+\clearpage
+
+\storyseg{23}{Systems and intersection}{Synthesis}
+{Solving $y=3x-1$, $y=x+1$ gives $(1,2)$: the intersection of the lines. Inequalities describe
+regions; three possible cases.}
+{Two columns lines / regions; solution and point $(1,2)$; intersecting, parallel, coincident.}
+{$(1,2)\in l_1\cap l_2$; $y<x+1$, $y>3x-1$.}
+{The examples in both columns and the three cases drawn.}
+
+\storyseg{24}{Conclusion}{Summary}
+{The goal was to show how to identify analytic results with geometric pictures; the textbook
+gives the details.}
+{“Closing”, then a system and its graph above “Analytic ↔ Geometric”.}
+{Back to the thesis.}
+{The whole segment.}
+\clearpage
+
+% ---------------------------------------------------------------------------
+\section{Credits and licence}
+\begin{minipage}[t]{0.6\linewidth}
+Adapted from \emph{Calculus Revisited: Single Variable Calculus} (RES.18-006), Prof. Herbert
+Gross, MIT OpenCourseWare. Licence CC BY-NC-SA 4.0.
+
+Changes: the original video is replaced by new Manim animations; a portrait and subtitles are
+added; the opening and closing credits are removed. The lecture audio is the original. The
+animations were made with the assistance of AI.
+
+Independent, non-commercial adaptation, not affiliated with MIT or OpenCourseWare, shared under
+the same CC BY-NC-SA 4.0 licence.
+\end{minipage}
+\end{document}

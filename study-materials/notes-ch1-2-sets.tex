@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+
+\SetHeaderMeta{Modernized Notes \(\cdot\) Chapters I and II}{The Language of Sets}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\U}{\mathcal{U}}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Modernized Supplementary Notes}
+  {The Language of Sets}
+  {Chapter I: An Introduction to the Theory of Sets \(\cdot\) Chapter II: The Arithmetic of Sets}
+  {Study Guide Units 1 and 2 \(\cdot\) Exercises 1.1.1--1.1.4 and 1.2.1--1.2.4 \(\cdot\) Rewritten in modern notation; Gross's examples and analogies kept}
+
+\begin{keyresult}[How These Notes Relate to the Original]
+Herbert Gross wrote these two chapters so that a calculus student could read the rest of the course
+without stumbling on the vocabulary of sets. This edition keeps his order, his examples and his
+analogies, and changes only the notation and the layout:
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Idea} & \textbf{Gross (original)} & \textbf{This edition}\\
+\midrule
+membership & \(a\,\varepsilon\,A\), \(a\not\varepsilon\,A\) & \(a\in A\), \(a\notin A\)\\
+subset & \(A\subset B\) (equality allowed) & \(A\subseteq B\); proper subset \(A\subsetneq B\)\\
+universe of discourse & \(I\) & \(\U\)\\
+complement & \(A'\) & \(A'\) (also written \(A^{c}\) or \(\overline{A}\))\\
+whole numbers, rationals & \(W\), \(R\) & \(\N=\{0,1,2,\dots\}\), \(\Q\); reals \(\R\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{keyresult}
+
+% ==============================================================================
+\section*{Chapter I: An Introduction to the Theory of Sets}
+
+\section{Why Sets? ``Modern'' Means ``Meaningful''}
+The number line is about 2\,500 years old; the theory of sets dates from around 1850. Yet the
+language of sets is what we call ``modern mathematics''. Gross's point is that \emph{modern} should be
+read as \emph{meaningful}: sets give us a single, precise vocabulary in which arithmetic, algebra,
+geometry and calculus can all be stated. Like the gentleman who discovered he had been speaking prose
+all his life, we have been using sets for years without the name. Solving an equation, for example,
+is nothing but describing a set.
+
+\section{Well-Defined Sets and Membership}
+\begin{keyresult}[Definition]
+A \textbf{set} is a collection of objects, its \textbf{elements}, described so precisely that for every
+object \(x\) there is an objective yes-or-no answer to the question ``does \(x\) belong to the set?''.
+Such a set is called \textbf{well defined}.
+\end{keyresult}
+
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\begin{geometricbox}[Well Defined]
+\begin{itemize}
+  \item the people born on 2 April 1929;
+  \item the rational numbers \(\Q\);
+  \item the New England states.
+\end{itemize}
+\end{geometricbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{pitfallbox}[Not Well Defined]
+\begin{itemize}
+  \item the beautiful paintings;
+  \item the good students in this class;
+  \item the large numbers.
+\end{itemize}
+Membership depends on opinion.
+\end{pitfallbox}
+\end{minipage}
+
+\medskip
+\textbf{Notation.} \(x\in A\) reads ``\(x\) is an element of \(A\)'' (Gross wrote a Greek epsilon, \(\varepsilon\), the
+ancestor of today's \(\in\)); \(x\notin A\) is its negation. For instance \(3\in\N\), \(\tfrac12\notin\N\),
+\(\tfrac12\in\Q\).
+
+\begin{pitfallbox}[\(\in\) Relates an Element to a Set]
+The New England states form a set, and Maine is one of its elements. But Maine is not a set of
+states: Maine is itself a set (of people), and a resident of Portland belongs to Maine, not to the set of
+New England states. Membership does not ``pass through'' levels: from \(x\in A\) and \(A\in\mathcal F\) you
+\emph{cannot} conclude \(x\in\mathcal F\).
+\end{pitfallbox}
+
+\section{Subsets and Equality}
+\begin{keyresult}[Subset]
+\(A\subseteq B\) means: every element of \(A\) is an element of \(B\), that is, ``all \(A\)'s are \(B\)'s'':
+\[
+  A\subseteq B \iff (\text{for every } x,\; x\in A\Rightarrow x\in B).
+\]
+\(A\) is a \textbf{proper} subset of \(B\), written \(A\subsetneq B\), if moreover some element of \(B\) is not in \(A\).
+\end{keyresult}
+
+\noindent\begin{minipage}[c]{0.56\textwidth}
+\textbf{Examples.} \(\N\subseteq\Z\subseteq\Q\subseteq\R\subseteq\C\), and each inclusion is proper.
+
+\medskip
+\textbf{\(\subseteq\) is not like \(\le\).} Two numbers can always be compared, but two sets need not be.
+Neither the set of Frenchmen nor the set of musicians is a subset of the other: some Frenchmen are not
+musicians, and some musicians are not French.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.40\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \draw[AxisGray] (-2.3,-1.4) rectangle (2.3,1.4);
+  \node[font=\scriptsize, AxisGray] at (-1.95,1.15) {$\U$};
+  \fill[BlueTint, opacity=0.8] (-0.55,0) circle (1cm);
+  \fill[GreenTint, opacity=0.8] (0.55,0) circle (1cm);
+  \draw[AnalyticBlue, thick] (-0.55,0) circle (1cm);
+  \draw[GeometricGreen, thick] (0.55,0) circle (1cm);
+  \node[font=\scriptsize, AnalyticBlue] at (-1.05,0) {French};
+  \node[font=\scriptsize, GeometricGreen] at (1.1,0) {musicians};
+\end{tikzpicture}\\
+\footnotesize neither set contains the other
+\end{minipage}
+
+\begin{keyresult}[Equality of Sets]
+\[
+  A=B \iff A\subseteq B \text{ and } B\subseteq A.
+\]
+To prove that two sets are equal, prove two inclusions.
+\end{keyresult}
+Gross's illustration: let \(A\) be the set of triangles with two equal sides and \(B\) the set of triangles
+with two equal angles. Every triangle with two equal sides has two equal angles (\(A\subseteq B\)), and
+conversely (\(B\subseteq A\)). Hence \(A=B\): two different descriptions, one set, the isosceles triangles.
+
+\section{Venn Diagrams}
+A set is pictured as the inside of a closed curve, drawn inside a rectangle that stands for the
+universe. Circles are customary, but any closed curve will do: the picture only shows which regions
+are inside which. Remember from Lecture~1 that a picture \emph{illustrates} a relation; it does not
+prove it.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \begin{scope}
+    \draw[AxisGray] (-2,-1.3) rectangle (2,1.3);
+    \fill[GreenTint] (0,0) circle (1.1cm); \draw[GeometricGreen, thick] (0,0) circle (1.1cm);
+    \fill[BlueTint] (-0.25,0) circle (0.55cm); \draw[AnalyticBlue, thick] (-0.25,0) circle (0.55cm);
+    \node[font=\scriptsize] at (-0.25,0) {$A$}; \node[font=\scriptsize] at (0.65,0.1) {$B$};
+    \node[font=\footnotesize, below] at (0,-1.3) {$A\subseteq B$};
+  \end{scope}
+  \begin{scope}[xshift=5cm]
+    \draw[AxisGray] (-2,-1.3) rectangle (2,1.3);
+    \draw[AnalyticBlue, thick] (-0.5,0) circle (0.9cm); \draw[GeometricGreen, thick] (0.5,0) circle (0.9cm);
+    \node[font=\scriptsize] at (-0.9,0) {$A$}; \node[font=\scriptsize] at (0.9,0) {$B$};
+    \node[font=\footnotesize, below] at (0,-1.3) {overlapping sets};
+  \end{scope}
+  \begin{scope}[xshift=10cm]
+    \draw[AxisGray] (-2,-1.3) rectangle (2,1.3);
+    \draw[AnalyticBlue, thick] (-1,0) circle (0.7cm); \draw[GeometricGreen, thick] (1,0) circle (0.7cm);
+    \node[font=\scriptsize] at (-1,0) {$A$}; \node[font=\scriptsize] at (1,0) {$B$};
+    \node[font=\footnotesize, below] at (0,-1.3) {no common element};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{pitfallbox}[\(\in\) versus \(\subseteq\)]
+A set is a \emph{subset} of itself (\(A\subseteq A\): ``take whatever you want'', including everything), but it is
+not, in the sets we meet, an \emph{element} of itself. Likewise \(2\in\{1,2,3\}\) but \(\{2\}\subseteq\{1,2,3\}\);
+writing \(2\subseteq\{1,2,3\}\) or \(\{2\}\in\{1,2,3\}\) is wrong.
+\end{pitfallbox}
+
+\section{The Empty Set and the Universe of Discourse}
+\begin{keyresult}[The Empty Set]
+The \textbf{empty set} \(\varnothing\) is the set with no elements. It is a subset of every set: since it has
+no element, no element of \(\varnothing\) can fail to belong to \(A\).
+\end{keyresult}
+``No dog has two heads'' says that the set of two-headed dogs is empty. The set of whole numbers that
+are both even and odd is empty too. We shall need \(\varnothing\) constantly, because the common part of two
+sets may contain nothing.
+
+\begin{pitfallbox}[\(\varnothing\) Is Not \(0\), and Not \(\{0\}\)]
+\(\{0\}\) has one element, the number \(0\); \(\varnothing\) has none. The solution set of \(x+1=1\) is \(\{0\}\);
+the solution set of \(x+1=x\) is \(\varnothing\).
+\end{pitfallbox}
+
+\textbf{Universe of discourse.} Every discussion takes place inside a set \(\U\) of admissible objects, and
+for every set \(A\) under discussion
+\[
+  \varnothing\subseteq A\subseteq\U .
+\]
+Changing the universe changes the answers:
+\begin{itemize}
+  \item \(x^2+1\) cannot be factored over \(\R\), but over \(\C\) it is \((x+i)(x-i)\);
+  \item the graph of \(x=1\) is a single point on the number line, a vertical line in the plane, and a
+        plane in space. (Lecture~2 makes the same remark: always say in which universe you are.)
+\end{itemize}
+
+\section{Describing a Set: Roster and Set-Builder}
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\begin{analyticbox}[Roster (Listing)]
+List the elements between braces:
+\[ \{1,3\},\qquad \{\text{M},\text{i},\text{s},\text{p}\}. \]
+Order and repetition do not matter: the letters of ``Mississippi'' form a four-element set, and
+\(\{1,3\}=\{3,1\}=\{1,1,3\}\).
+\end{analyticbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{geometricbox}[Set-Builder (a Membership Test)]
+Give the property that decides membership:
+\[ \{x : x^2-4x+3=0\}. \]
+Read: ``the set of all \(x\) such that \(x^2-4x+3=0\)''. The letter \(x\) is a dummy: \(\{y:y^2-4y+3=0\}\) is the same set.
+\end{geometricbox}
+\end{minipage}
+
+\medskip
+\textbf{The weakness of a roster.} A finite list never determines ``the rest''. If \(a_n=n\) then
+\(a_1,\dots,a_4=1,2,3,4\), but so does
+\[
+  a_n=n+(n-1)(n-2)(n-3)(n-4),
+\]
+whose fifth term is \(5+4\cdot3\cdot2\cdot1=29\). Gross's other puzzles make the same point: what letter follows
+o, t, t, f, f, s, s? (e, for ``eight'': these are initials of the number names.) What follows 31, 30, \dots?
+(It depends on the month: the list of month lengths reaches 28.) Some sets are too large to list (a phone
+book), and some rosters change with time (the New England states of 1865 are not those of today).
+
+\begin{keyresult}[The Unifying Thread]
+Much of mathematics consists in converting a \textbf{set-builder} description (implicit: a test) into a
+\textbf{roster} description (explicit: a list). Algebra is the art of doing this.
+\end{keyresult}
+\textbf{Example.} \(S=\{x:x^2-4x+3=0\}\). Testing is easy: \(4^2-4\cdot4+3=3\neq0\), so \(4\notin S\);
+\(1-4+3=0\), so \(1\in S\). Listing requires algebra: \(x^2-4x+3=(x-1)(x-3)\), so \(S=\{1,3\}\).
+Each step of the algebra replaces an equation by an \emph{equivalent} one, which is precisely an equation with
+the same solution set.
+
+% ==============================================================================
+\section*{Chapter II: The Arithmetic of Sets}
+
+\section{Union, Intersection, Complement}
+\begin{keyresult}[Three Operations]
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\textbf{union} & \(A\cup B=\{x:x\in A \text{ or } x\in B\}\) & the ``merger''; \emph{or} is inclusive (both allowed)\\
+\textbf{intersection} & \(A\cap B=\{x:x\in A \text{ and } x\in B\}\) & the ``shrinker''\\
+\textbf{complement} & \(A'=\{x\in\U:x\notin A\}\) & depends on \(\U\)\\
+\textbf{relative complement} & \(B-A=B\cap A'\) & the elements of \(B\) that are not in \(A\)
+\end{tabularx}
+\end{keyresult}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+  \foreach \sx/\lab in {0/{$A\cup B$}, 4.6/{$A\cap B$}, 9.2/{$A'$}, 13.8/{$B-A$}} {
+    \begin{scope}[xshift=\sx cm]
+      \draw[AxisGray] (-1.9,-1.25) rectangle (1.9,1.25);
+      \node[font=\footnotesize, below] at (0,-1.25) {\lab};
+    \end{scope}}
+  \fill[BlueTint] (-0.45,0) circle (0.85cm); \fill[BlueTint] (0.45,0) circle (0.85cm);
+  \begin{scope}[xshift=4.6cm]
+    \begin{scope} \clip (-0.45,0) circle (0.85cm); \fill[GreenTint!70!GeometricGreen!40] (0.45,0) circle (0.85cm); \end{scope}
+  \end{scope}
+  \begin{scope}[xshift=9.2cm]
+    \fill[OrangeTint] (-1.9,-1.25) rectangle (1.9,1.25); \fill[white] (-0.45,0) circle (0.85cm);
+  \end{scope}
+  \begin{scope}[xshift=13.8cm]
+    \fill[BlueTint] (0.45,0) circle (0.85cm); \fill[white] (-0.45,0) circle (0.85cm);
+  \end{scope}
+  \foreach \sx in {0,4.6,9.2,13.8} {
+    \begin{scope}[xshift=\sx cm]
+      \draw[AnalyticBlue, thick] (-0.45,0) circle (0.85cm); \draw[GeometricGreen, thick] (0.45,0) circle (0.85cm);
+      \node[font=\tiny] at (-0.85,0.75) {$A$}; \node[font=\tiny] at (0.85,0.75) {$B$};
+    \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+Gross's examples: ``Tom or Jerry may come'' does not forbid both from coming; in a deck of cards, ``a
+spade or a face card'' includes the face cards that are spades. The empty set is what makes
+intersection always possible: the even numbers and the odd numbers have intersection \(\varnothing\). The union of
+three disjoint pieces recovers the union:
+\[
+  A\cup B=(A\cap B')\cup(A\cap B)\cup(B\cap A').
+\]
+
+\begin{analyticbox}[Worked Example (Gross)]
+\(\U=\{1,2,\dots,10\}\), \(A=\{1,2,3,5,7,9\}\), \(B=\{1,3,5,6,8,9\}\), \(C=\{1,2,3,4,5,7\}\).
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\(A\cup B\) & \(\{1,2,3,5,6,7,8,9\}\) & \(A'\) & \(\{4,6,8,10\}\)\\
+\(A\cap B\) & \(\{1,3,5,9\}\) & \(B'\) & \(\{2,4,7,10\}\)\\
+\((A\cup B)\cap C\) & \(\{1,2,3,5,7\}\) & \(A'\cup B'\) & \(\{2,4,6,7,8,10\}\)\\
+\((A\cup B)'\) & \(\{4,10\}\) & \(A'\cap B'\) & \(\{4,10\}\)
+\end{tabular}
+\end{center}
+Notice \((A\cup B)'=A'\cap B'\) here; Exercise 1.2.3 asks you to prove it in general (De Morgan's law).
+\end{analyticbox}
+
+\section{Counting: Union Is Not Addition}
+Write \(N(A)\) for the number of elements of a finite set \(A\) (today often \(|A|\) or \(\#A\)).
+
+\noindent\begin{minipage}[c]{0.58\textwidth}
+Math~209 has 20 students and Biology~232 has 30; 7 students take both. How many students take at least
+one of the two? Adding gives 50, but the 7 are counted twice:
+\[
+  N(A\cup B)=N(A)+N(B)-N(A\cap B)=20+30-7=43.
+\]
+The two extreme cases are \(50\) (no common student, \(A\cap B=\varnothing\)) and \(30\) (every Math student also takes Biology, \(A\subseteq B\)).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[AxisGray] (-2.2,-1.3) rectangle (2.2,1.3);
+  \draw[AnalyticBlue, thick] (-0.6,0) circle (1cm); \draw[GeometricGreen, thick] (0.6,0) circle (1cm);
+  \node[font=\small] at (-1.0,0) {13}; \node[font=\small, HighlightOrange] at (0,0) {7}; \node[font=\small] at (1.05,0) {23};
+  \node[font=\tiny, AnalyticBlue] at (-1.2,1.1) {Math 209}; \node[font=\tiny, GeometricGreen] at (1.3,1.1) {Bio 232};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{keyresult}[Inclusion--Exclusion for Two Sets]
+For finite sets, \(N(A\cup B)=N(A)+N(B)-N(A\cap B)\). Union and addition agree exactly when the sets are
+\textbf{mutually exclusive} (\(A\cap B=\varnothing\)).
+\end{keyresult}
+\textbf{Cards.} Hearts or ``face cards'' (here Gross counts Ace, King, Queen, Jack, four per suit):
+\(13+16-4=25\) cards out of 52, not 29.
+
+\begin{pitfallbox}[Finite Sets Only]
+For infinite sets the formula is meaningless: the odd whole numbers and the whole numbers have
+``as many'' elements, and subtracting infinities has no meaning.
+\end{pitfallbox}
+
+\section{Three Sets}
+\begin{keyresult}[Inclusion--Exclusion for Three Sets]
+\[
+  N(A\cup B\cup C)=N(A)+N(B)+N(C)-N(A\cap B)-N(A\cap C)-N(B\cap C)+N(A\cap B\cap C).
+\]
+\end{keyresult}
+\noindent\begin{minipage}[c]{0.5\textwidth}
+\textbf{Why it works (Gross's counting picture).} Write in each region how many times the right-hand
+side counts it. The three single terms count a region once per set containing it (1, 2 or 3 times);
+the pairwise terms remove one count per pair (0, 1 or 3 times); the triple term adds one back for the
+centre. Every region ends up counted exactly once:
+\[
+  \text{centre: } 3-3+1=1,\quad \text{lens: } 2-1=1,\quad \text{single: } 1.
+\]
+The same reasoning gives the four-set formula: add the singles, subtract the pairs, add the triples,
+subtract the quadruple.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[AxisGray] (-2.4,-2.1) rectangle (2.4,2.1);
+  \fill[BlueTint, opacity=0.6] (-0.6,0.35) circle (1.2cm);
+  \fill[GreenTint, opacity=0.6] (0.6,0.35) circle (1.2cm);
+  \fill[OrangeTint, opacity=0.6] (0,-0.65) circle (1.2cm);
+  \draw[AnalyticBlue, thick] (-0.6,0.35) circle (1.2cm);
+  \draw[GeometricGreen, thick] (0.6,0.35) circle (1.2cm);
+  \draw[HighlightOrange, thick] (0,-0.65) circle (1.2cm);
+  \node[font=\scriptsize] at (-1.25,0.75) {1}; \node[font=\scriptsize] at (1.25,0.75) {1}; \node[font=\scriptsize] at (0,-1.45) {1};
+  \node[font=\scriptsize] at (0,0.85) {2}; \node[font=\scriptsize] at (-0.75,-0.45) {2}; \node[font=\scriptsize] at (0.75,-0.45) {2};
+  \node[font=\scriptsize\bfseries] at (0,0) {3};
+  \node[font=\scriptsize, AnalyticBlue] at (-1.9,1.75) {$A$}; \node[font=\scriptsize, GeometricGreen] at (1.9,1.75) {$B$};
+  \node[font=\scriptsize, HighlightOrange] at (1.4,-1.75) {$C$};
+\end{tikzpicture}\\
+\footnotesize how often \(N(A)+N(B)+N(C)\) counts each region
+\end{minipage}
+
+\begin{analyticbox}[Worked Example (Gross): Language Classes]
+A school reports: 90 students take French, 80 German, 110 Spanish; 35 take French and German, 40 French and
+Spanish, 50 German and Spanish; 20 take all three. Fill the diagram \emph{from the centre outwards}:
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[AnalyticBlue, thick] (-0.75,0.4) circle (1.35cm);
+  \draw[GeometricGreen, thick] (0.75,0.4) circle (1.35cm);
+  \draw[HighlightOrange, thick] (0,-0.8) circle (1.35cm);
+  \node[font=\small] at (-1.45,0.85) {35}; \node[font=\small] at (1.45,0.85) {15}; \node[font=\small] at (0,-1.6) {40};
+  \node[font=\small] at (0,1.0) {15}; \node[font=\small] at (-0.85,-0.5) {20}; \node[font=\small] at (0.85,-0.5) {30};
+  \node[font=\small\bfseries] at (0,0) {20};
+  \node[font=\scriptsize, AnalyticBlue] at (-2.2,1.6) {French}; \node[font=\scriptsize, GeometricGreen] at (2.2,1.6) {German};
+  \node[font=\scriptsize, HighlightOrange] at (1.6,-2.0) {Spanish};
+  \node[font=\footnotesize, align=left, anchor=west] at (3.2,0) {French and German only: \(35-20=15\)\\ French and Spanish only: \(40-20=20\)\\ German and Spanish only: \(50-20=30\)\\ French only: \(90-20-15-20=35\)\\ German only: \(80-20-15-30=15\)\\ Spanish only: \(110-20-20-30=40\)};
+\end{tikzpicture}
+\end{center}
+Total: \(35+15+40+15+20+30+20=175\), which agrees with \(90+80+110-35-40-50+20=175\). In particular, 15 take German only.
+Exercise 1.2.4 is built the same way.
+\end{analyticbox}
+
+\section{Summary}
+\textbf{Next:} Exercises 1.1.1--1.1.4 and 1.2.1--1.2.4 in the \emph{Units 1 and 2 Workbook}. The table below is the whole of Chapters I and II on one screen.
+\vspace{-4pt}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Idea} & \textbf{What to remember}\\
+\midrule
+well-defined set & objective membership test\\
+\(\in\) versus \(\subseteq\) & element of a set / set inside a set; \(\varnothing\subseteq A\) and \(A\subseteq A\) always\\
+equality & \(A=B\iff A\subseteq B\) and \(B\subseteq A\)\\
+\(\varnothing\), \(\U\) & \(\varnothing\neq\{0\}\); every answer depends on the universe\\
+roster, set-builder & algebra turns a test into a list; equivalent equations have equal solution sets\\
+\(\cup\), \(\cap\), \('\) & inclusive or, and, not (relative to \(\U\)); De Morgan: \((A\cup B)'=A'\cap B'\)\\
+counting & \(N(A\cup B)=N(A)+N(B)-N(A\cap B)\); fill three-set diagrams from the centre\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

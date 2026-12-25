@@ -1,0 +1,10 @@
+This repository uses two licences.
+
+1. Course content: CC BY-NC-SA 4.0
+   Everything not listed under 2. See LICENSE-CONTENT.md.
+
+2. Generic tools: MIT. See LICENSE-CODE.
+   - scripts/
+   - assets/charte.py
+   - portfolio/build.py
+   - study-materials/build.py

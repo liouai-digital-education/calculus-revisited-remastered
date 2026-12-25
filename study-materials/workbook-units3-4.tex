@@ -1,0 +1,602 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+
+\SetHeaderMeta{Block I \(\cdot\) Units 3 and 4}{Self-Study Workbook}
+% axes helper: \ax{xmin}{xmax}{ymin}{ymax}
+\newcommand{\ax}[4]{\draw[->, AxisGray] (#1,0) -- (#2,0) node[right, font=\tiny] {$x$}; \draw[->, AxisGray] (0,#3) -- (0,#4) node[above, font=\tiny] {$y$};}
+% graph panel for 1.4.2: jump at #1 from level #2 (open) to #3 (filled), back to level #2 at #4
+\newcommand{\tpanel}[6]{%
+  \begin{tikzpicture}[scale=0.36]
+    \draw[->, AxisGray] (-4.3,0) -- (4.4,0); \draw[->, AxisGray] (0,-2.4) -- (0,5.4);
+    \foreach \t in {-3,-2,-1,1,2,3} \draw[AxisGray] (\t,-0.1) -- (\t,0.1);
+    \draw[#6, very thick] (-4.2,#2) -- (#1,#2); \draw[#6, very thick] (#1,#3) -- (#4,#2) -- (4.2,#2);
+    \draw[#6, thick, fill=white] (#1,#2) circle (4pt); \fill[#6] (#1,#3) circle (4pt);
+    \node[font=\scriptsize, anchor=north] at (0,-2.5) {#5};
+  \end{tikzpicture}}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Study Guide Block I}
+  {Units 3 and 4: Analytic Geometry and Functions}
+  {Exercises, bridges replacing the textbook sections, graded hints and fully worked solutions with graphs}
+  {Unit 3: Lecture 1, Exercises 1.3.1--1.3.8 \(\cdot\) Unit 4: Lecture 2 and Notes Chapter III, Exercises 1.4.1--1.4.9}
+
+\begin{keyresult}[How to Use This Workbook]
+The Study Guide sends you to \emph{Thomas' Calculus}, sections 1.1--1.7, for these units. You do not need the book:
+each unit opens with a short \hi{\textbf{bridge}} containing exactly what the exercises use.
+\begin{enumerate}
+  \item \textbf{Part I, Exercises.} Watch the lecture, read the bridge, then try every exercise.
+  \item \textbf{Part II, Hints.} Two levels: \textbf{Hint 1} names the idea, \textbf{Hint 2} sets up the computation. No hint gives the answer.
+  \item \textbf{Part III, Solutions.} Every exercise is solved in full, with a graph or a figure.
+\end{enumerate}
+\textbf{(L)} is the Study Guide's own mark and is kept as in the original. Unmarked exercises (1.3.2, 1.3.5, 1.3.8) are treated just as fully.
+\end{keyresult}
+
+\section*{Part I: Exercises}
+
+% ==============================================================================
+% PART I: EXERCISES & BRIDGES
+% ==============================================================================
+\section{Unit 3: Analytic Geometry (Exercises 1.3.1--1.3.8)}
+
+\begin{bridgebox}[Bridge for Unit 3 (replaces Thomas 1.1--1.5)]
+\small
+\begin{itemize}
+  \item \textbf{Distance between \(P_1(x_1,y_1)\) and \(P_2(x_2,y_2)\):} \(d(P_1, P_2) = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}\).
+  \item \textbf{Line equations:} point-slope \(y - y_1 = m(x - x_1)\); slope-intercept \(y = mx + b\); general form \(Ax + By + C = 0\).
+  \item \textbf{Perpendicular lines:} slopes \(m_1m_2=-1\) (Lecture 1, segment 19). \textbf{Distance from a point to a line:} drop the perpendicular, find its foot, measure (1.3.4 does exactly this). The shortcut \(d = \dfrac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}\) for the line \(Ax+By+C=0\) summarizes that computation.
+  \item \textbf{Order in \(\mathbb{R}\):} \(a < b \iff b - a > 0\). The only facts used in 1.3.7--1.3.8: the sum and the product of two positive numbers are positive.
+\end{itemize}
+\end{bridgebox}
+
+\begin{enumerate}[label=\textbf{1.3.\arabic*}]
+  \item \textbf{(L)} The \(x\)- and \(y\)-intercepts of a line \(L\) are respectively \(a\) and \(b\). Show that \emph{an} equation of \(L\) is
+  \[
+    \frac{x}{a} + \frac{y}{b} = 1, \quad \text{if } ab \neq 0.
+  \]
+
+  \item The perpendicular distance \(ON\) from the origin to line \(L\) is \(p\), and \(ON\) makes an angle \(\theta\) with the positive \(x\)-axis. Show that \emph{an} equation of \(L\) is given by
+  \[
+    x\cos\theta + y\sin\theta = p.
+  \]
+
+  \item \textbf{(L)} Find the coordinates of the point \(P(x,y)\) which is so located that the line \(L_1\), which passes through \(P\) and the origin, has slope equal to \(2\), and the line \(L_2\), which passes through the point \(P\) and the point \(A(-1,0)\), has slope equal to \(1\).
+
+  \item \textbf{(L)}
+  \begin{enumerate}[label=\alph*.]
+    \item Find the equation of the line \(L\) through \(A(-2,2)\) and perpendicular to the line \(L': 2x + y = 4\).
+    \item Find the point \(B\) at which the lines \(L\) and \(L'\) of (a) intersect.
+    \item Find the perpendicular distance from the point \(A(-2,2)\) to the line \(L'\) whose equation is \(2x + y = 4\).
+  \end{enumerate}
+
+  \item Find the perpendicular distance from the point \(B(4,1)\) to the line \(3x - y = 5\).
+
+  \item \textbf{(L)} In terms of the constants \(m\), \(b'\), and \(b''\), find the perpendicular distance between the parallel lines whose equations are \(y = mx + b'\) and \(y = mx + b''\).
+
+  \item \textbf{(L)} If \(a\) and \(b\) are any two real numbers we say that \(a\) is less than \(b\) and write \(a < b\) if (and only if) \(b - a\) is positive (that is, \(b = a + h\) where \(h\) is positive). If \(a < b\) we also say that \(b\) is greater than \(a\) and write \(b > a\). Prove that:
+  \begin{enumerate}[label=(\alph*)]
+    \item If \(a < b\) then \(a + c < b + c\) and \(a - c < b - c\).
+    \item If \(a < b\) and \(c < d\) then \(a + c < b + d\). Is it also true in this case that \(a - c < b - d\)? Explain.
+  \end{enumerate}
+
+  \item Prove the following properties of inequalities:
+  \begin{enumerate}[label=(\alph*)]
+    \item If \(a < b\) and \(c\) is positive then \(ac < bc\). What happens if we remove the restriction that \(c\) be positive?
+    \item If \(a < b\) and \(a\) and \(b\) are either both positive or else both negative (another way of writing this is to say that \(ab > 0\)) then \(\dfrac{1}{b} < \dfrac{1}{a}\).
+  \end{enumerate}
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+\section{Unit 4: Functions (Exercises 1.4.1--1.4.9)}
+
+\begin{bridgebox}[Bridge for Unit 4 (replaces Thomas 1.6--1.7)]
+\small
+\begin{itemize}
+  \item \textbf{Counting functions:} a function \(A\to B\) chooses one image for each input. If \(A\) has \(m\) elements and \(B\) has \(n\), the choices are independent: \(n\cdot n\cdots n=n^m\) functions.
+  \item \textbf{Graph transformations of \(y = f(x)\)} (to check, not to memorize: plot a few points):
+  \(f(x+c)\) shifts \emph{left} by \(c\); \(f(x)+c\) shifts \emph{up} by \(c\); \(f(-x)\) reflects across the \(y\)-axis; \(-f(x)\) reflects across the \(x\)-axis; \(f(kx)\) (\(k>0\)) scales horizontally by \(1/k\); \(kf(x)\) scales vertically by \(k\).
+  \item \textbf{Absolute value:} \(|u|=+\sqrt{u^2}\) is the distance from \(u\) to \(0\), and \(|x-c|\) the distance from \(x\) to \(c\) (Lecture 2).
+  \item \textbf{Quadratic formula:} \(ay^2 + by + c = 0 \implies y = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}\), real iff \(b^2 - 4ac \ge 0\).
+\end{itemize}
+\end{bridgebox}
+
+\begin{enumerate}[label=\textbf{1.4.\arabic*}]
+  \item \textbf{(L)} Let \(A = \{1,2,3\}\).
+  \begin{enumerate}[label=(\alph*)]
+    \item How many elements belong to the set \(\{f : A \to A\}\)?
+    \item How many of these elements are 1-1?
+    \item If \(f(1) = 2\), \(f(2) = 3\), and \(f(3) = 1\), describe \(f^{-1} : A \to A\).
+  \end{enumerate}
+
+  \item \textbf{(L)} Define \(f\) on the set of real numbers by:
+  \[
+    f(x) =
+    \begin{cases}
+      2 - x, & \text{if } 0 \le x \le 2,\\
+      0, & \text{otherwise.}
+    \end{cases}
+  \]
+  \begin{enumerate}[label=(\alph*)]
+    \item Graph \(y = f(x)\).
+    \item Describe each of the following functions and sketch the graph of each:\\
+    (1) \(f(-x)\) \quad (2) \(-f(x)\) \quad (3) \(f(x+3)\) \quad (4) \(f(x)+3\) \quad (5) \(f(2x)\) \quad (6) \(2f(x)\) \quad (7) \(f(2x+3)\).
+  \end{enumerate}
+
+  \item \textbf{(L)} Find the minimum and maximum values of \(f(x,y)\) if \(f(x,y) = 3x + 4y\), and the domain \(S\) of \(f\) is defined by the simultaneous inequalities
+  \[
+    x + y \ge 2, \qquad y \le 3x + 2, \qquad 5x \le 10 - y.
+  \]
+
+  \item \textbf{(L)}
+  \begin{enumerate}[label=(\alph*)]
+    \item Let \(C\) and \(F\) denote, respectively, corresponding centigrade and Fahrenheit temperature readings. Given that the \(F\) versus \(C\) graph is a straight line, find its equation from the data that \(C = 0\) when \(F = 32\) and \(C = 100\) when \(F = 212\) (that is, \((0,32)\) and \((100,212)\) are points on the graph).
+    \item Is there a temperature at which \(C = F\)? If so, what is this temperature?
+  \end{enumerate}
+
+  \item \textbf{(L)}
+  \begin{enumerate}[label=(\alph*)]
+    \item Prove that \(|a| < |b|\) if and only if \(a^2 < b^2\).
+    \item Prove that \(|a + b| \le |a| + |b|\).
+    \item Prove that \(|a - b| \ge \big|\,|a| - |b|\,\big|\).
+  \end{enumerate}
+
+  \item \textbf{(L)} Describe the domain of the variable \(x\) without the use of the ``absolute value'' symbol if it is known that \(2 < |x - 3| \le 4\).
+
+  \item \textbf{(L)} Solve the following equation for \(x\) in terms of \(y\). On the basis of the assumption that \(x\) and \(y\) are real variables, discuss the possible sets of values of \(x\) and of \(y\), the domain and the range of the functions being defined by the formula
+  \[
+    y = \sqrt{\frac{x}{x + 1}}
+  \]
+  which here gives \(y\) in terms of \(x\).
+
+  \item \textbf{(L)} Separate the equation \(x^2 + xy + y^2 = 3\) into two equations, each of which determines \(y\) as a (single-valued) function of \(x\).
+
+  \item \textbf{(L)} Given \(f(x) = 2x - 7\), show that \(f^{-1}(x)\) is not the same as \(\dfrac{1}{f(x)}\).
+\end{enumerate}
+
+% ==============================================================================
+% PART II: PROGRESSIVE HINTS
+% ==============================================================================
+\newpage
+\section*{Part II: Graded Hints}
+
+\subsection*{Unit 3}
+\begin{hintbox}[1.3.1]
+\hint{1}{The intercepts give two points of \(L\). Which ones?}
+\hint{2}{\((a,0)\) and \((0,b)\): compute the slope, write point-slope form through \((a,0)\), then divide by \(b\).}
+\end{hintbox}
+\begin{hintbox}[1.3.2]
+\hint{1}{Locate the foot \(N\) of the perpendicular in terms of \(p\) and \(\theta\).}
+\hint{2}{\(N=(p\cos\theta,p\sin\theta)\), and \(L\) is the line through \(N\) perpendicular to \(ON\), whose slope is \(\tan\theta\). Treat separately the cases where a slope does not exist.}
+\end{hintbox}
+\begin{hintbox}[1.3.3]
+\hint{1}{Each slope condition is an equation in \(x\) and \(y\).}
+\hint{2}{Slope of \(OP\) is \(\frac yx\), slope of \(AP\) is \(\frac{y}{x+1}\). Two linear equations: intersect them.}
+\end{hintbox}
+\begin{hintbox}[1.3.4]
+\hint{1}{Read the slope of \(L'\), then use \(m_1m_2=-1\).}
+\hint{2}{\(L'\) has slope \(-2\), so \(L\) has slope \(\frac12\). \(B\) solves a \(2\times2\) system; the distance in (c) is the length \(AB\).}
+\end{hintbox}
+\begin{hintbox}[1.3.5]
+\hint{1}{Imitate 1.3.4: perpendicular, foot, length.}
+\hint{2}{The perpendicular through \(B(4,1)\) to a line of slope \(3\) has slope \(-\frac13\). Or use the bridge's shortcut and compare.}
+\end{hintbox}
+\begin{hintbox}[1.3.6]
+\hint{1}{Pick a convenient point on the first line.}
+\hint{2}{\((0,b')\) is on \(y=mx+b'\). Its distance to \(mx-y+b''=0\) is the answer, since the lines are parallel.}
+\end{hintbox}
+\begin{hintbox}[1.3.7]
+\hint{1}{Translate every \(<\) into ``a difference is positive''.}
+\hint{2}{For (b) look at \((b+d)-(a+c)\). For the question about \(a-c<b-d\), try numbers where \(d\) is much larger than \(c\).}
+\end{hintbox}
+\begin{hintbox}[1.3.8]
+\hint{1}{Again, study a difference.}
+\hint{2}{\(bc-ac=c(b-a)\): what is the sign of a product? For (b), \(\frac1a-\frac1b=\frac{b-a}{ab}\).}
+\end{hintbox}
+
+\subsection*{Unit 4}
+\begin{hintbox}[1.4.1]
+\hint{1}{Count the choices for \(f(1)\), \(f(2)\), \(f(3)\).}
+\hint{2}{For 1-1, each choice removes one option for the next. For (c), reverse each arrow.}
+\end{hintbox}
+\begin{hintbox}[1.4.2]
+\hint{1}{Graph \(f\) first, paying attention to the point \(x=0\).}
+\hint{2}{For \(f(\text{expression})\), ask when \(0\le\text{expression}\le2\): that is where the slanted piece appears. Check one point, e.g. where the expression equals \(0\).}
+\end{hintbox}
+\begin{hintbox}[1.4.3]
+\hint{1}{Draw the three boundary lines and shade \(S\).}
+\hint{2}{\(S\) is a triangle. A linear function \(3x+4y\) takes its extreme values at corners: the level lines \(3x+4y=k\) are parallel.}
+\end{hintbox}
+\begin{hintbox}[1.4.4]
+\hint{1}{A straight line through two known points.}
+\hint{2}{Slope \(\Delta F/\Delta C\), intercept \(32\). Then solve \(C=F\).}
+\end{hintbox}
+\begin{hintbox}[1.4.5]
+\hint{1}{Work with squares: \(|u|^2=u^2\).}
+\hint{2}{(b) compare \((|a|+|b|)^2\) with \((a+b)^2\); \(ab\le|ab|\). (c) write \(a=(a-b)+b\) and use (b).}
+\end{hintbox}
+\begin{hintbox}[1.4.6]
+\hint{1}{Read \(|x-3|\) as a distance on the number line.}
+\hint{2}{More than \(2\) but at most \(4\) units from \(3\): two pieces, one on each side of \(3\). Watch the endpoints.}
+\end{hintbox}
+\begin{hintbox}[1.4.7]
+\hint{1}{\(y\) is a square root: when is it real, and what sign does it have?}
+\hint{2}{Study the sign of \(\frac{x}{x+1}\) on the three intervals cut by \(-1\) and \(0\). Then square, solve for \(x\), and see which \(y\) are reached.}
+\end{hintbox}
+\begin{hintbox}[1.4.8]
+\hint{1}{Read the equation as a quadratic in \(y\).}
+\hint{2}{\(y^2+xy+(x^2-3)=0\): the quadratic formula gives two values. Where is the discriminant nonnegative?}
+\end{hintbox}
+\begin{hintbox}[1.4.9]
+\hint{1}{Find \(f^{-1}\) by solving \(y=2x-7\) for \(x\).}
+\hint{2}{Compare \(f^{-1}\) and \(\frac1f\) at one number, and compare their domains.}
+\end{hintbox}
+
+% ==============================================================================
+% PART III: FULL SOLUTIONS
+% ==============================================================================
+\newpage
+\section*{Part III: Worked Solutions}
+
+\subsection*{Unit 3}
+
+\begin{solutionbox}[1.3.1 (L) --- Two-Intercept Form]
+Since \(ab \neq 0\), the intercepts \((a,0)\) and \((0,b)\) are distinct points with \(a \neq 0\) and \(b \neq 0\). The slope of \(L\) is
+\[
+  m = \frac{b - 0}{0 - a} = -\frac{b}{a}.
+\]
+Using point-slope form through \((a,0)\):
+\[
+  y - 0 = -\frac{b}{a}(x - a) \implies \frac{y}{b} = -\frac{x}{a} + 1 \implies \frac{x}{a} + \frac{y}{b} = 1.
+\]
+\begin{center}\begin{tikzpicture}[scale=0.55]
+  \ax{-0.8}{4.6}{-0.8}{3.4}
+  \draw[GeometricGreen, very thick] (-0.5,3) -- (4.3,-0.6);
+  \fill[AnalyticBlue] (3.5,0) circle (3pt) node[below, font=\scriptsize] {$(a,0)$};
+  \fill[AnalyticBlue] (0,2.625) circle (3pt) node[left, font=\scriptsize] {$(0,b)$};
+  \node[font=\scriptsize, GeometricGreen] at (2.8,1.6) {$\frac xa+\frac yb=1$};
+\end{tikzpicture}\\ \footnotesize Check: \((a,0)\) and \((0,b)\) both satisfy the equation, and a line is determined by two points.\end{center}
+\end{solutionbox}
+
+\begin{solutionbox}[1.3.2 --- Normal Form of a Line]
+Let \(N\) be the foot of the perpendicular from \(O(0,0)\) to \(L\). Since \(ON = p\) and \(ON\) makes angle \(\theta\) with the positive \(x\)-axis, \(N = (p\cos\theta,\, p\sin\theta)\).
+\begin{center}\begin{tikzpicture}[scale=0.55]
+  \ax{-0.8}{4.8}{-0.8}{3.8}
+  \draw[HighlightOrange, thick] (0,0) -- (1.8,1.5) node[midway, above left, font=\scriptsize] {$p$};
+  \draw[GeometricGreen, very thick] (3.6,-0.66) -- (0.2,3.42) node[above, font=\scriptsize] {$L$};
+  \fill[AnalyticBlue] (1.8,1.5) circle (3pt) node[right, font=\scriptsize] {$N(p\cos\theta,p\sin\theta)$};
+  \draw[AxisGray] (0.7,0) arc (0:39.8:0.7); \node[font=\scriptsize] at (1.05,0.3) {$\theta$};
+  \draw[AxisGray] (1.8,1.5) ++(-140.2:0.3) -- ++(129.8:0.3) -- ++(39.8:0.3);
+\end{tikzpicture}\end{center}
+\begin{itemize}
+  \item If \(\sin\theta \neq 0\) and \(\cos\theta \neq 0\), the slope of \(ON\) is \(\tan\theta = \frac{\sin\theta}{\cos\theta}\), so the perpendicular line \(L\) has slope \(-\frac{\cos\theta}{\sin\theta}\). Thus:
+  \[
+    y - p\sin\theta = -\frac{\cos\theta}{\sin\theta}(x - p\cos\theta)
+    \implies x\cos\theta + y\sin\theta = p(\cos^2\theta + \sin^2\theta) = p.
+  \]
+  \item If \(\sin\theta = 0\), then \(\cos\theta = \pm 1\) and \(L\) is the vertical line \(x = \pm p\), which still satisfies \(x\cos\theta + y\sin\theta = p\). Similarly if \(\cos\theta = 0\), \(L\) is \(y = \pm p\), matching \(x\cos\theta + y\sin\theta = p\).
+\end{itemize}
+\end{solutionbox}
+
+\begin{solutionbox}[1.3.3 (L) --- Point Determined by Two Slopes]
+Since \(L_1\) passes through \((0,0)\) and \(P(x,y)\) with slope \(2\):
+\[
+  \frac{y - 0}{x - 0} = 2 \implies y = 2x \quad (x \neq 0).
+\]
+Since \(L_2\) passes through \(A(-1,0)\) and \(P(x,y)\) with slope \(1\):
+\[
+  \frac{y - 0}{x - (-1)} = 1 \implies y = x + 1 \quad (x \neq -1).
+\]
+Equating \(y\): \(2x = x + 1 \implies x = 1\), so \(y = 2\). Hence \(P = (1, 2)\).
+\begin{center}\begin{tikzpicture}[scale=0.6]
+  \ax{-1.8}{2.6}{-0.6}{3.2}
+  \draw[AnalyticBlue, very thick] (-0.25,-0.5) -- (1.4,2.8) node[right, font=\scriptsize] {$L_1$: slope 2};
+  \draw[GeometricGreen, very thick] (-1.5,-0.5) -- (2.0,3.0) node[right, font=\scriptsize] {$L_2$: slope 1};
+  \fill[HighlightOrange] (1,2) circle (3pt) node[right, font=\scriptsize] {$P(1,2)$};
+  \fill (-1,0) circle (2.5pt) node[below left, font=\scriptsize] {$A(-1,0)$};
+  \node[below right, font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}\end{center}
+\end{solutionbox}
+
+\begin{solutionbox}[1.3.4 (L) --- Perpendicular Line, Intersection, and Distance]
+\begin{enumerate}[label=\alph*.]
+  \item \(L': 2x + y = 4 \iff y = -2x + 4\), so \(m' = -2\). Any perpendicular line \(L\) has slope \(m = -\frac{1}{m'} = \frac{1}{2}\). Through \(A(-2,2)\):
+  \[
+    y - 2 = \frac{1}{2}(x + 2) \implies y = \frac{1}{2}x + 3 \quad (\text{or } x - 2y + 6 = 0).
+  \]
+  \item Substitute \(y = \frac{1}{2}x + 3\) into \(2x + y = 4\):
+  \[
+    2x + \frac{1}{2}x + 3 = 4 \implies \frac{5}{2}x = 1 \implies x = \frac{2}{5}, \quad y = \frac{1}{2}\cdot\frac{2}{5} + 3 = \frac{16}{5}.
+  \]
+  Thus \(B = \left(\frac{2}{5},\, \frac{16}{5}\right)\).
+  \item The perpendicular distance from \(A\) to \(L'\) is \(d(A, B)\):
+  \begin{align*}
+    d(A,B) &= \sqrt{\left(\frac{2}{5} - (-2)\right)^2 + \left(\frac{16}{5} - 2\right)^2}
+    = \sqrt{\left(\frac{12}{5}\right)^2 + \left(\frac{6}{5}\right)^2}\\
+    &= \sqrt{\frac{144 + 36}{25}} = \frac{\sqrt{180}}{5} = \frac{6\sqrt{5}}{5}.
+  \end{align*}
+  \begin{center}\begin{tikzpicture}[scale=0.6]
+    \ax{-3}{3}{-0.6}{4.8}
+    \draw[GeometricGreen, very thick] (-0.3,4.6) -- (2.3,-0.6) node[right, font=\scriptsize] {$L'$: $2x+y=4$};
+    \draw[AnalyticBlue, very thick] (-3,1.5) -- (2.4,4.2) node[right, font=\scriptsize] {$L$};
+    \fill[AnalyticBlue] (-2,2) circle (3pt) node[below, font=\scriptsize] {$A(-2,2)$};
+    \fill[HighlightOrange] (0.4,3.2) circle (3pt) node[right=2pt, font=\scriptsize] {$B(\frac25,\frac{16}5)$};
+    \draw[HighlightOrange, thick, decorate, decoration={brace, amplitude=4pt, mirror}] (-2,2) -- (0.4,3.2) node[midway, below right, font=\scriptsize] {$\frac{6\sqrt5}{5}\approx2.68$};
+  \end{tikzpicture}\end{center}
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.3.5 --- Distance from \(B(4,1)\) to \(3x - y = 5\)]
+\textbf{Method of 1.3.4.} The line \(y=3x-5\) has slope \(3\); the perpendicular through \(B\) is \(y-1=-\frac13(x-4)\). Intersecting:
+\(3x-5=1-\frac{x-4}{3}\iff 9x-15=7-x\iff x=\frac{11}{5}\), so the foot is \(N\bigl(\frac{11}5,\frac85\bigr)\) and
+\(BN=\sqrt{\bigl(\frac95\bigr)^2+\bigl(\frac35\bigr)^2}=\frac{\sqrt{90}}{5}=\frac{3\sqrt{10}}{5}\approx1.90\).\\[3pt]
+\textbf{Shortcut.} Rewrite the line as \(3x - y - 5 = 0\) (\(A=3, B_0=-1, C=-5\)). Using the point-to-line distance formula:
+\[
+  d = \frac{|3(4) - 1(1) - 5|}{\sqrt{3^2 + (-1)^2}} = \frac{|12 - 1 - 5|}{\sqrt{10}} = \frac{6}{\sqrt{10}} = \frac{3\sqrt{10}}{5}.
+\]
+\begin{center}\begin{tikzpicture}[scale=0.6]
+  \ax{-0.6}{5}{-1.2}{3.4}
+  \draw[GeometricGreen, very thick] (1.33,-1) -- (2.8,3.4) node[right, font=\scriptsize] {$3x-y=5$};
+  \fill[AnalyticBlue] (4,1) circle (3pt) node[right, font=\scriptsize] {$B(4,1)$};
+  \fill[HighlightOrange] (2.2,1.6) circle (3pt) node[left, font=\scriptsize] {$N$};
+  \draw[HighlightOrange, thick] (4,1) -- (2.2,1.6);
+\end{tikzpicture}\end{center}
+\end{solutionbox}
+
+\begin{solutionbox}[1.3.6 (L) --- Distance Between Two Parallel Lines]
+Pick the \(y\)-intercept \((0, b')\) on \(y = mx + b'\), and compute its perpendicular distance to the second line \(mx - y + b'' = 0\):
+\[
+  d = \frac{|m(0) - b' + b''|}{\sqrt{m^2 + (-1)^2}} = \frac{|b'' - b'|}{\sqrt{m^2 + 1}}.
+\]
+\noindent\begin{minipage}[c]{0.55\linewidth}
+\emph{Geometric check.} The vertical gap between the lines is \(|b''-b'|\). The perpendicular distance is the vertical gap times \(\cos\varphi\), where \(m=\tan\varphi\); since \(\cos\varphi=\frac1{\sqrt{1+\tan^2\varphi}}\), we get the same formula.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}\centering
+\begin{tikzpicture}[scale=0.55]
+  \ax{-0.6}{4}{-0.6}{4}
+  \draw[AnalyticBlue, very thick] (-0.3,0.35) -- (3.8,2.4) node[right, font=\tiny] {$b'$};
+  \draw[GeometricGreen, very thick] (-0.3,1.85) -- (3.8,3.9) node[right, font=\tiny] {$b''$};
+  \draw[AxisGray, dashed] (0,0.5) -- (0,2);
+  \draw[HighlightOrange, thick] (0,0.5) -- (-0.3,1.1);
+  \draw[HighlightOrange, thick] (1.5,1.25) -- (0.9,2.45);
+\end{tikzpicture}\end{minipage}
+\end{solutionbox}
+
+\begin{solutionbox}[1.3.7 (L) --- Additive Properties of Inequalities]
+\begin{enumerate}[label=(\alph*)]
+  \item Suppose \(a < b\), so \(b - a = h > 0\). Then \((b + c) - (a + c) = b - a = h > 0\), so \(a + c < b + c\). Replacing \(c\) by \(-c\) gives \(a - c < b - c\).
+  \item Suppose \(a < b\) and \(c < d\), so \(b - a = h_1 > 0\) and \(d - c = h_2 > 0\). Then
+  \[
+    (b + d) - (a + c) = (b - a) + (d - c) = h_1 + h_2 > 0 \implies a + c < b + d.
+  \]
+  However, \(a - c < b - d\) is \textbf{not} necessarily true. Counter-example: take \(a = 1 < b = 2\) and \(c = 0 < d = 10\). Then \(a - c = 1\), whereas \(b - d = -8\), so \(a - c > b - d\).
+  \begin{center}\begin{tikzpicture}[scale=0.7]
+    \draw[->, AxisGray] (-0.5,0) -- (6.5,0);
+    \fill[AnalyticBlue] (1,0) circle (2.5pt) node[below, font=\scriptsize] {$a$};
+    \fill[AnalyticBlue] (2.6,0) circle (2.5pt) node[below, font=\scriptsize] {$b$};
+    \fill[GeometricGreen] (3.4,0) circle (2.5pt) node[below, font=\scriptsize] {$a+c$};
+    \fill[GeometricGreen] (5,0) circle (2.5pt) node[below, font=\scriptsize] {$b+c$};
+    \draw[->, HighlightOrange] (1,0.25) to[bend left] node[above, font=\tiny] {$+c$} (3.4,0.25);
+    \draw[->, HighlightOrange] (2.6,0.25) to[bend left] node[above, font=\tiny] {$+c$} (5,0.25);
+  \end{tikzpicture}\\ \footnotesize Adding \(c\) slides both points by the same amount: their order is unchanged.\end{center}
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.3.8 --- Multiplicative \& Reciprocal Properties of Inequalities]
+\begin{enumerate}[label=(\alph*)]
+  \item Since \(a < b\) and \(c > 0\), both \(b - a > 0\) and \(c > 0\). Their product \(bc - ac = c(b - a)\) is positive, so \(ac < bc\).
+  If we remove \(c > 0\): for \(c = 0\) we get \(ac = bc = 0\); for \(c < 0\) we have \(-c > 0\), so \(bc - ac = c(b-a) < 0\), reversing the inequality to \(ac > bc\).
+  \item Since \(a < b\) and \(ab > 0\):
+  \[
+    \frac{1}{a} - \frac{1}{b} = \frac{b - a}{ab}.
+  \]
+  The numerator \(b - a > 0\) (since \(a < b\)) and the denominator \(ab > 0\) (same sign), so the quotient is positive; hence \(\dfrac{1}{b} < \dfrac{1}{a}\).
+\end{enumerate}
+\end{solutionbox}
+
+% ------------------------------------------------------------------------------
+\subsection*{Unit 4}
+
+\begin{solutionbox}[1.4.1 (L) --- Counting Functions \& Inverse on \(A=\{1,2,3\}\)]
+\begin{enumerate}[label=(\alph*)]
+  \item Each of the \(3\) inputs \(1, 2, 3\) can be assigned any of \(3\) values in \(A\), giving \(3 \times 3 \times 3 = 3^3 = 27\) functions.
+  \item For \(f\) to be 1-1, \(f(1)\) has \(3\) choices, \(f(2)\) has \(2\) remaining choices, and \(f(3)\) has \(1\) choice, giving \(3! = 6\) one-to-one functions.
+  \item Since \(f(1)=2\), \(f(2)=3\), \(f(3)=1\), reversing the assignments gives \(f^{-1} : A \to A\) defined by \(f^{-1}(2) = 1\), \(f^{-1}(3) = 2\), and \(f^{-1}(1) = 3\).
+  In order: \(f^{-1}(1)=3\), \(f^{-1}(2)=1\), \(f^{-1}(3)=2\). Check: \(f^{-1}(f(1))=f^{-1}(2)=1\), and similarly for \(2\) and \(3\).
+  \begin{center}\begin{tikzpicture}[scale=0.7]
+    \foreach \x/\l in {0/A, 2.6/A} {\draw[AxisGray, thick] (\x,0) ellipse (0.55 and 1.05); \node[font=\scriptsize] at (\x,1.25) {$\l$};}
+    \foreach \k/\y in {1/0.6, 2/0, 3/-0.6} {\node[font=\scriptsize] (L\k) at (0,\y) {$\k$}; \node[font=\scriptsize] (R\k) at (2.6,\y) {$\k$};}
+    \draw[->, AnalyticBlue, thick] (L1) -- (R2); \draw[->, AnalyticBlue, thick] (L2) -- (R3); \draw[->, AnalyticBlue, thick] (L3) -- (R1);
+    \node[font=\scriptsize, AnalyticBlue] at (1.3,-1.3) {$f$};
+    \begin{scope}[xshift=5.2cm]
+      \foreach \x/\l in {0/A, 2.6/A} {\draw[AxisGray, thick] (\x,0) ellipse (0.55 and 1.05); \node[font=\scriptsize] at (\x,1.25) {$\l$};}
+      \foreach \k/\y in {1/0.6, 2/0, 3/-0.6} {\node[font=\scriptsize] (M\k) at (0,\y) {$\k$}; \node[font=\scriptsize] (N\k) at (2.6,\y) {$\k$};}
+      \draw[->, GeometricGreen, thick] (M2) -- (N1); \draw[->, GeometricGreen, thick] (M3) -- (N2); \draw[->, GeometricGreen, thick] (M1) -- (N3);
+      \node[font=\scriptsize, GeometricGreen] at (1.3,-1.3) {$f^{-1}$};
+    \end{scope}
+  \end{tikzpicture}\end{center}
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.4.2 (L) --- Transformations of a Piecewise Function]
+\begin{enumerate}[label=(\alph*)]
+  \item \(y = f(x)\) equals the line segment from \((0,2)\) to \((2,0)\) on \([0,2]\), and \(0\) outside \([0,2]\). (Note the jump discontinuity at \(x=0\).)
+  \item Formulas and geometric descriptions:
+  \begin{enumerate}[label=(\arabic*)]
+    \item \(f(-x) = \begin{cases} 2+x, & -2 \le x \le 0 \\ 0, & \text{otherwise} \end{cases}\) (reflection across \(y\)-axis).
+    \item \(-f(x) = \begin{cases} x-2, & 0 \le x \le 2 \\ 0, & \text{otherwise} \end{cases}\) (reflection across \(x\)-axis).
+    \item \(f(x+3) = \begin{cases} -x-1, & -3 \le x \le -1 \\ 0, & \text{otherwise} \end{cases}\) (shift left by \(3\)).
+    \item \(f(x)+3 = \begin{cases} 5-x, & 0 \le x \le 2 \\ 3, & \text{otherwise} \end{cases}\) (shift up by \(3\)).
+    \item \(f(2x) = \begin{cases} 2-2x, & 0 \le x \le 1 \\ 0, & \text{otherwise} \end{cases}\) (horizontal compression by factor \(2\)).
+    \item \(2f(x) = \begin{cases} 4-2x, & 0 \le x \le 2 \\ 0, & \text{otherwise} \end{cases}\) (vertical stretch by factor \(2\)).
+    \item \(f(2x+3) = \begin{cases} -2x-1, & -\frac{3}{2} \le x \le -\frac{1}{2} \\ 0, & \text{otherwise} \end{cases}\) (shift left \(3\), then compress horizontally by \(2\); check: the jump sits where \(2x+3=0\), i.e.\ \(x=-\frac32\)).
+  \end{enumerate}
+\end{enumerate}
+
+\begin{center}
+\tpanel{0}{0}{2}{2}{(a) $f(x)$}{AnalyticBlue}\hfill
+\begin{tikzpicture}[scale=0.36]
+    \draw[->, AxisGray] (-4.3,0) -- (4.4,0); \draw[->, AxisGray] (0,-2.4) -- (0,5.4);
+    \foreach \t in {-3,-2,-1,1,2,3} \draw[AxisGray] (\t,-0.1) -- (\t,0.1);
+    \draw[GeometricGreen, very thick] (-4.2,0) -- (-2,0) -- (0,2); \draw[GeometricGreen, very thick] (0,0) -- (4.2,0);
+    \draw[GeometricGreen, thick, fill=white] (0,0) circle (4pt); \fill[GeometricGreen] (0,2) circle (4pt);
+    \node[font=\scriptsize, anchor=north] at (0,-2.5) {(1) $f(-x)$};
+\end{tikzpicture}\hfill
+\tpanel{0}{0}{-2}{2}{(2) $-f(x)$}{HighlightOrange}\hfill
+\tpanel{-3}{0}{2}{-1}{(3) $f(x+3)$}{GeometricGreen}\\[4pt]
+\tpanel{0}{3}{5}{2}{(4) $f(x)+3$}{GeometricGreen}\hfill
+\tpanel{0}{0}{2}{1}{(5) $f(2x)$}{GeometricGreen}\hfill
+\tpanel{0}{0}{4}{2}{(6) $2f(x)$}{GeometricGreen}\hfill
+\tpanel{-1.5}{0}{2}{-0.5}{(7) $f(2x+3)$}{HighlightOrange}\\[2pt]
+\footnotesize Ticks at integers. A filled dot belongs to the graph; the hollow dot marks the excluded end of the zero piece.
+\end{center}
+\end{solutionbox}
+
+\begin{solutionbox}[1.4.3 (L) --- Linear Optimization on a Triangular Domain]
+The boundary lines intersect at three vertices:
+\begin{itemize}
+  \item \(x+y=2\) and \(y=3x+2 \implies 4x+2=2 \implies (0,2)\).
+  \item \(x+y=2\) and \(5x+y=10 \implies 4x=8 \implies (2,0)\).
+  \item \(y=3x+2\) and \(5x+y=10 \implies 8x+2=10 \implies (1,5)\).
+\end{itemize}
+\noindent\begin{minipage}[c]{0.5\linewidth}
+Evaluating \(f(x,y) = 3x + 4y\) at the vertices of the triangle \(S\):
+\begin{itemize}
+  \item \(f(0,2) = 0 + 8 = 8\)
+  \item \(f(2,0) = 6 + 0 = 6\) \quad (\textbf{minimum})
+  \item \(f(1,5) = 3 + 20 = 23\) \quad (\textbf{maximum})
+\end{itemize}
+Hence \(\min_S f = 6\) at \((2,0)\) and \(\max_S f = 23\) at \((1,5)\).\\[3pt]
+\emph{Why corners?} The level lines \(3x+4y=k\) are parallel (slope \(-\frac34\)). Sliding one across \(S\), the last point it touches is a corner.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.5]
+  \ax{-1}{3.4}{-0.8}{6}
+  \fill[GreenTint] (0,2) -- (2,0) -- (1,5) -- cycle;
+  \draw[AxisGray, dashed] (-0.6,2.6) -- (2.6,-0.6) node[below, font=\tiny] {$x+y=2$};
+  \draw[AxisGray, dashed] (-0.8,-0.4) -- (1.25,5.75) node[left, font=\tiny] {$y=3x+2$};
+  \draw[AxisGray, dashed] (0.8,6) -- (2.3,-1.5) node[right, font=\tiny] {$5x+y=10$};
+  \draw[GeometricGreen, thick] (0,2) -- (2,0) -- (1,5) -- cycle;
+  \draw[HighlightOrange, thick] (-0.6,6.05) -- (2.2,3.95) node[right, font=\tiny] {$3x+4y=23$};
+  \fill[AnalyticBlue] (0,2) circle (4pt) node[left, font=\tiny] {$(0,2)$};
+  \fill[AnalyticBlue] (2,0) circle (4pt) node[below left, font=\tiny] {$(2,0)$};
+  \fill[HighlightOrange] (1,5) circle (4pt) node[above right, font=\tiny] {$(1,5)$};
+\end{tikzpicture}
+\end{minipage}
+\end{solutionbox}
+
+\begin{solutionbox}[1.4.4 (L) --- Temperature Conversion]
+\begin{enumerate}[label=(\alph*)]
+  \item Slope \(\dfrac{212 - 32}{100 - 0} = \dfrac{180}{100} = \dfrac{9}{5}\). With \(F\)-intercept \(32\): \(F = \dfrac{9}{5}C + 32\).
+  \item Set \(C = F\): \(C = \dfrac{9}{5}C + 32 \implies -\dfrac{4}{5}C = 32 \implies C = -40\). Thus \(C = F = -40^\circ\).
+  \begin{center}\begin{tikzpicture}[scale=0.022]
+    \draw[->, AxisGray] (-60,0) -- (115,0) node[right, font=\tiny] {$C$};
+    \draw[->, AxisGray] (0,-60) -- (0,225) node[above, font=\tiny] {$F$};
+    \draw[AnalyticBlue, very thick] (-55,-67) -- (105,221) node[right, font=\tiny] {$F=\frac95C+32$};
+    \draw[AxisGray, dashed] (-55,-55) -- (110,110) node[right, font=\tiny] {$F=C$};
+    \fill[AnalyticBlue] (0,32) circle (90pt) node[left, font=\tiny] {$32$};
+    \fill[AnalyticBlue] (100,212) circle (90pt) node[left, font=\tiny] {$(100,212)$};
+    \fill[HighlightOrange] (-40,-40) circle (90pt) node[below right, font=\tiny] {$(-40,-40)$};
+  \end{tikzpicture}\end{center}
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.4.5 (L) --- Triangle Inequality \& Variants]
+\begin{enumerate}[label=(\alph*)]
+  \item Since \(|a|, |b| \ge 0\) and \(|u|^2 = u^2\):
+  \[
+    |a| < |b| \iff |b| - |a| > 0 \iff (|b| - |a|)(|b| + |a|) > 0 \iff b^2 - a^2 > 0 \iff a^2 < b^2.
+  \]
+  (Note: if \(|a| = |b| = 0\), neither \(|a|<|b|\) nor \(a^2<b^2\) holds; if \(|b|>0\), \(|a|+|b|>0\).)
+  \item Compute \((|a| + |b|)^2 - |a + b|^2 = (a^2 + 2|a||b| + b^2) - (a^2 + 2ab + b^2) = 2(|ab| - ab) \ge 0\). Since both \(|a+b|\) and \(|a|+|b|\) are nonnegative, \(|a + b| \le |a| + |b|\).
+  \item Write \(a = (a - b) + b\). By (b), \(|a| \le |a - b| + |b|\), so \(|a| - |b| \le |a - b|\). Swapping \(a\) and \(b\) gives \(|b| - |a| \le |b - a| = |a - b|\). Combining both yields \(\big|\,|a| - |b|\,\big| \le |a - b|\).
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.4.6 (L) --- Absolute-Value Inequalities]
+\(2 < |x - 3| \le 4\) means the distance from \(x\) to \(3\) is strictly greater than \(2\) and at most \(4\):
+\[
+  -4 \le x - 3 < -2 \quad \text{or} \quad 2 < x - 3 \le 4
+  \quad\Longleftrightarrow\quad
+  -1 \le x < 1 \quad \text{or} \quad 5 < x \le 7.
+\]
+In interval notation: \([-1, 1) \cup (5, 7]\).
+\begin{center}\begin{tikzpicture}[scale=0.75]
+  \draw[->, AxisGray, thick] (-2.5,0) -- (8.5,0);
+  \foreach \x in {-1,1,3,5,7} \draw[AxisGray] (\x,-0.1) -- (\x,0.1) node[below=4pt, font=\scriptsize] {$\x$};
+  \draw[GeometricGreen, ultra thick] (-1,0) -- (0.92,0); \draw[GeometricGreen, ultra thick] (5.08,0) -- (7,0);
+  \fill[GeometricGreen] (-1,0) circle (3pt); \draw[GeometricGreen, thick, fill=white] (1,0) circle (3pt);
+  \draw[GeometricGreen, thick, fill=white] (5,0) circle (3pt); \fill[GeometricGreen] (7,0) circle (3pt);
+  \draw[<->, HighlightOrange] (1,0.45) -- node[above, font=\tiny] {$2$} (3,0.45);
+  \draw[<->, HighlightOrange] (3,0.45) -- node[above, font=\tiny] {$2$} (5,0.45);
+  \draw[<->, AnalyticBlue] (-1,0.9) -- node[above, font=\tiny] {$4$} (3,0.9);
+  \draw[<->, AnalyticBlue] (3,0.9) -- node[above, font=\tiny] {$4$} (7,0.9);
+\end{tikzpicture}\\ \footnotesize Distance to \(3\) more than \(2\) (hollow dots at \(1\) and \(5\)) and at most \(4\) (filled dots at \(-1\) and \(7\)).\end{center}
+\end{solutionbox}
+
+\begin{solutionbox}[1.4.7 (L) --- Domain, Range, and Inversion of \(y = \sqrt{\frac{x}{x+1}}\)]
+For \(y\) to be real, we require \(x + 1 \neq 0\) and \(\dfrac{x}{x+1} \ge 0\). Studying the signs of \(x\) and \(x+1\):
+\begin{itemize}
+  \item \textbf{Domain:} \(x \in (-\infty, -1) \cup [0, \infty)\).
+  \item \textbf{Solving for \(x\):} Since \(y \ge 0\), squaring gives \(y^2 = \dfrac{x}{x+1} \implies y^2 x + y^2 = x \implies x(1 - y^2) = y^2\), so
+  \[
+    x = \frac{y^2}{1 - y^2} \qquad (y \ge 0,\; y \neq 1).
+  \]
+  \item \textbf{Range:} Because \(y \ge 0\) and \(\dfrac{x}{x+1} = 1 - \dfrac{1}{x+1}\) can never equal \(1\), the range is \([0, 1) \cup (1, \infty)\).
+  \item \textbf{Sign table.} For \(x<-1\) both \(x\) and \(x+1\) are negative: quotient positive, and greater than \(1\), so \(y>1\). For \(-1<x<0\) the quotient is negative: no real \(y\). For \(x\ge0\) the quotient lies in \([0,1)\), so \(0\le y<1\). The two branches of the graph match the two pieces of the range, and \(x=\frac{y^2}{1-y^2}\) returns each \(y\) to its \(x\).
+\end{itemize}
+\begin{center}\begin{tikzpicture}[scale=0.55]
+  \ax{-7}{7}{-0.5}{4.2}
+  \fill[RedTint] (-1,0) rectangle (0,4); \node[font=\tiny, ErrorRed, align=center] at (-2.3,3.5) {no real $y$ on $(-1,0)$};
+  \draw[AxisGray, dashed] (-7,1) -- (7,1) node[right, font=\tiny] {$y=1$};
+  \draw[AxisGray, dashed] (-1,-0.3) -- (-1,4) ;
+  \draw[AnalyticBlue, very thick, domain=0:6.8, samples=60] plot (\x, {sqrt(\x/(\x+1))});
+  \draw[AnalyticBlue, very thick, domain=-6.8:-1.07, samples=80] plot (\x, {sqrt(\x/(\x+1))});
+  \fill[AnalyticBlue] (0,0) circle (3pt);
+  \node[font=\tiny] at (-1,-0.45) {$-1$};
+  \node[font=\tiny, AnalyticBlue] at (4.5,0.55) {$0\le y<1$}; \node[font=\tiny, AnalyticBlue] at (-4.8,1.55) {$y>1$};
+\end{tikzpicture}\end{center}
+\end{solutionbox}
+
+\begin{solutionbox}[1.4.8 (L) --- Separating an Implicit Curve into Functions]
+Treat \(x^2 + xy + y^2 = 3\) as a quadratic in \(y\): \(y^2 + xy + (x^2 - 3) = 0\). By the quadratic formula:
+\[
+  y = \frac{-x \pm \sqrt{x^2 - 4(x^2 - 3)}}{2} = \frac{-x \pm \sqrt{12 - 3x^2}}{2},
+\]
+valid for \(12 - 3x^2 \ge 0\), i.e.\ \(-2 \le x \le 2\). The two single-valued functions are
+\[
+  f_+(x) = \frac{-x + \sqrt{12 - 3x^2}}{2}, \qquad f_-(x) = \frac{-x - \sqrt{12 - 3x^2}}{2} \qquad (x \in [-2, 2]).
+\]
+\noindent\begin{minipage}[c]{0.55\linewidth}
+The curve is a tilted ellipse. At \(x=\pm2\) the square root vanishes and the two branches meet, at \((2,-1)\) and \((-2,1)\): there the tangent is vertical, exactly where Gross's Notes (Chapter III, Section 4) tell us to cut a curve into single-valued pieces. \(f_+\) is the upper arc, \(f_-\) the lower arc.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.75]
+  \ax{-2.7}{2.7}{-2.6}{2.6}
+  \draw[GeometricGreen, very thick, domain=-2:2, samples=80] plot (\x, {(-\x+sqrt(max(12-3*\x*\x,0)))/2});
+  \draw[AnalyticBlue, very thick, domain=-2:2, samples=80] plot (\x, {(-\x-sqrt(max(12-3*\x*\x,0)))/2});
+  \fill[HighlightOrange] (2,-1) circle (2.5pt) node[right, font=\tiny] {$(2,-1)$};
+  \fill[HighlightOrange] (-2,1) circle (2.5pt) node[left, font=\tiny] {$(-2,1)$};
+  \node[font=\tiny, GeometricGreen] at (0.6,2.1) {$f_+$}; \node[font=\tiny, AnalyticBlue] at (-0.6,-2.1) {$f_-$};
+\end{tikzpicture}\end{minipage}
+\end{solutionbox}
+
+\begin{solutionbox}[1.4.9 (L) --- Inverse Function vs.\ Reciprocal]
+For \(f(x) = 2x - 7\), setting \(y = 2x - 7\) gives \(x = \dfrac{y + 7}{2}\), so
+\[
+  f^{-1}(x) = \frac{x + 7}{2}, \qquad \text{whereas} \qquad \frac{1}{f(x)} = \frac{1}{2x - 7}.
+\]
+They are clearly different functions (for instance, at \(x = 1\), \(f^{-1}(1) = 4\) whereas \(\frac{1}{f(1)} = -\frac{1}{5}\); moreover \(f^{-1}\) is defined at \(x = \frac{7}{2}\) while \(\frac{1}{f}\) is not).
+\begin{center}\begin{tikzpicture}[scale=0.42]
+  \ax{-4}{9}{-6}{7}
+  \draw[AxisGray, dashed] (-4,-4) -- (7,7) node[right, font=\tiny] {$y=x$};
+  \draw[AnalyticBlue, very thick] (0.5,-6) -- (7,7) node[above, font=\tiny] {$f$};
+  \draw[GeometricGreen, very thick] (-4,1.5) -- (9,8) node[right, font=\tiny] {$f^{-1}$};
+  \draw[HighlightOrange, very thick, domain=-4:3.3, samples=40] plot (\x, {1/(2*\x-7)});
+  \draw[HighlightOrange, very thick, domain=3.7:9, samples=40] plot (\x, {1/(2*\x-7)});
+  \draw[AxisGray, dotted] (3.5,-6) -- (3.5,7); \node[font=\tiny, HighlightOrange] at (5.4,-1.2) {$\frac1f$};
+\end{tikzpicture}\\ \footnotesize \(f\) and \(f^{-1}\) are mirror images in \(y=x\); \(\frac1f\) has a vertical asymptote at \(x=\frac72\).\end{center}
+\end{solutionbox}
+
+\end{document}

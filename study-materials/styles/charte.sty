@@ -1,0 +1,280 @@
+% ==============================================================================
+% charte.sty — Graphic Charter for Calculus Revisited (Printable Edition)
+% Adapted from the Manim & Dossier design system for crisp white-paper printing
+% ==============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{charte}[2026/12/11 Calculus Revisited Printable Graphic Charter]
+
+% --- Packages -----------------------------------------------------------------
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[english]{babel}
+\RequirePackage{mathpazo}          % Classic academic serif + math matching dossiers
+\RequirePackage[scaled=0.92]{helvet}
+\RequirePackage{microtype}
+\RequirePackage[a4paper, top=2.2cm, bottom=2.1cm, left=2.0cm, right=2.0cm, headheight=22pt]{geometry}
+
+\RequirePackage{amsmath, amssymb, amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.geometric, patterns, decorations.pathreplacing}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{multicol}
+\RequirePackage{hyperref}
+
+% --- Semantic Color Palette (Print-Optimized) ---------------------------------
+% Original Manim dark-mode roles adapted for high contrast on white paper:
+%   Gold   : titles, key results to remember (frames)
+%   Ink    : body text, formulas, studied curve (replaces White)
+%   Gray   : axes, ticks, captions
+%   Blue   : object 1, analytic notion
+%   Green  : object 2, geometric notion, true
+%   Orange : construction, highlight
+%   Red    : error, exclusion, false
+
+\definecolor{GoldRule}{HTML}{A6820A}
+\definecolor{GoldDark}{HTML}{7D5F00}
+\definecolor{GoldTint}{HTML}{FBF7E6}
+
+\definecolor{InkBlack}{HTML}{1A1A1A}
+\definecolor{AxisGray}{HTML}{666666}
+\definecolor{LightGray}{HTML}{E6E6E6}
+
+\definecolor{AnalyticBlue}{HTML}{0B64A0}
+\definecolor{BlueTint}{HTML}{EEF6FB}
+
+\definecolor{GeometricGreen}{HTML}{2A7B36}
+\definecolor{GreenTint}{HTML}{EFF8F0}
+
+\definecolor{HighlightOrange}{HTML}{CC6200}
+\definecolor{OrangeTint}{HTML}{FFF4EA}
+
+\definecolor{ErrorRed}{HTML}{C0292B}
+\definecolor{RedTint}{HTML}{FDF0F0}
+
+% --- Hyperref Setup -----------------------------------------------------------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=AnalyticBlue,
+  urlcolor=AnalyticBlue,
+  citecolor=AnalyticBlue
+}
+
+% --- Semantic Inline Helpers --------------------------------------------------
+\newcommand{\ana}[1]{\textcolor{AnalyticBlue}{#1}}
+\newcommand{\geo}[1]{\textcolor{GeometricGreen}{#1}}
+\newcommand{\hi}[1]{\textcolor{HighlightOrange}{#1}}
+\newcommand{\err}[1]{\textcolor{ErrorRed}{#1}}
+\newcommand{\gold}[1]{\textcolor{GoldDark}{#1}}
+
+% --- Section Styling ----------------------------------------------------------
+\titleformat{\section}
+  {\Large\bfseries\color{InkBlack}}
+  {\thesection.}{0.5em}{}
+  [\vspace{2pt}{\color{GoldRule}\hrule height 1pt}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{AnalyticBlue}}
+  {\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{GoldDark}}
+  {\thesubsubsection}{0.5em}{}
+
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+% --- Header & Footer ----------------------------------------------------------
+\newcommand{\CourseHeaderTitle}{Calculus Revisited}
+\newcommand{\CourseDocType}{Study Material}
+\newcommand{\SetHeaderMeta}[2]{%
+  \renewcommand{\CourseHeaderTitle}{#1}%
+  \renewcommand{\CourseDocType}{#2}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{AxisGray}\CourseHeaderTitle}
+\fancyhead[R]{\small\color{AxisGray}\CourseDocType}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{GoldRule}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\scriptsize\color{AxisGray}Adapted from Prof.\ Herbert Gross (MIT OCW, RES.18-006) \(\cdot\) CC BY-NC-SA 4.0}
+\fancyfoot[R]{\small\color{AxisGray}\thepage}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\scriptsize\color{AxisGray}Adapted from Prof.\ Herbert Gross (MIT OCW, RES.18-006) \(\cdot\) CC BY-NC-SA 4.0}
+  \fancyfoot[R]{\small\color{AxisGray}\thepage}
+}
+
+% --- Title Banner Macro -------------------------------------------------------
+\newcommand{\MakeDocBanner}[4]{%
+  % #1 = Kicker (e.g., MIT OpenCourseWare · Calculus Revisited · Lesson 1)
+  % #2 = Main Title
+  % #3 = Subtitle
+  % #4 = Metadata line (e.g., Duration · Format · License)
+  \thispagestyle{plain}
+  \noindent
+  \begin{tcolorbox}[
+    enhanced,
+    colback=white,
+    colframe=GoldRule,
+    boxrule=0pt,
+    leftrule=3.5pt,
+    arc=0pt,
+    left=12pt, right=8pt, top=6pt, bottom=6pt,
+    after skip=10pt
+  ]
+    {\small\sffamily\bfseries\color{GoldDark}#1}\\[3pt]
+    {\huge\bfseries\color{InkBlack}#2}\\[4pt]
+    {\large\color{AxisGray}#3}\\[6pt]
+    {\footnotesize\sffamily\color{AxisGray}#4}
+  \end{tcolorbox}
+  {\color{GoldRule}\hrule height 1.2pt}
+  \vspace{8pt}
+}
+
+% --- Pedagogical Boxes --------------------------------------------------------
+\newtcolorbox{keyresult}[1][Key Result]{
+  enhanced,
+  breakable,
+  colback=GoldTint,
+  colframe=GoldRule,
+  coltitle=GoldDark,
+  fonttitle=\bfseries\sffamily\small,
+  title={#1},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={colback=white, colframe=GoldRule, boxrule=0.6pt, arc=2pt},
+  boxrule=0.9pt,
+  arc=3pt,
+  top=8pt, bottom=6pt, left=8pt, right=8pt,
+  before skip=8pt, after skip=8pt
+}
+
+\newtcolorbox{analyticbox}[1][Analytic View]{
+  enhanced,
+  breakable,
+  colback=BlueTint,
+  colframe=AnalyticBlue,
+  coltitle=AnalyticBlue,
+  fonttitle=\bfseries\sffamily\small,
+  title={#1},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={colback=white, colframe=AnalyticBlue, boxrule=0.6pt, arc=2pt},
+  boxrule=0.7pt,
+  arc=2pt,
+  top=8pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{geometricbox}[1][Geometric View]{
+  enhanced,
+  breakable,
+  colback=GreenTint,
+  colframe=GeometricGreen,
+  coltitle=GeometricGreen,
+  fonttitle=\bfseries\sffamily\small,
+  title={#1},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={colback=white, colframe=GeometricGreen, boxrule=0.6pt, arc=2pt},
+  boxrule=0.7pt,
+  arc=2pt,
+  top=9pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{pitfallbox}[1][Watch Out / Common Pitfall]{
+  enhanced,
+  breakable,
+  colback=RedTint,
+  colframe=ErrorRed,
+  coltitle=ErrorRed,
+  fonttitle=\bfseries\sffamily\small,
+  title={#1},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={colback=white, colframe=ErrorRed, boxrule=0.6pt, arc=2pt},
+  boxrule=0.7pt,
+  arc=2pt,
+  top=9pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{bridgebox}[1][Self-Study Bridge (Replacing Textbook Reference)]{
+  enhanced,
+  breakable,
+  colback=OrangeTint,
+  colframe=HighlightOrange,
+  coltitle=HighlightOrange,
+  fonttitle=\bfseries\sffamily\small,
+  title={#1},
+  attach boxed title to top left={yshift=-2mm, xshift=4mm},
+  boxed title style={colback=white, colframe=HighlightOrange, boxrule=0.6pt, arc=2pt},
+  boxrule=0.7pt,
+  arc=2pt,
+  top=9pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{solutionbox}[1][Solution]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=AxisGray,
+  leftrule=2.5pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+  coltitle=InkBlack,
+  colbacktitle=LightGray!70,
+  fonttitle=\bfseries\sffamily\small,
+  title={#1},
+  arc=0pt,
+  left=8pt, right=4pt, top=4pt, bottom=4pt,
+  before skip=4pt, after skip=8pt
+}
+
+\newtcolorbox{hintbox}[1][Hints]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=HighlightOrange,
+  leftrule=2.5pt, rightrule=0pt, toprule=0pt, bottomrule=0pt,
+  coltitle=HighlightOrange,
+  colbacktitle=OrangeTint,
+  fonttitle=\bfseries\sffamily\small,
+  title={#1},
+  arc=0pt,
+  left=8pt, right=4pt, top=4pt, bottom=4pt,
+  before skip=4pt, after skip=8pt
+}
+
+\newtcolorbox{spokenbox}[1][Said in the Lecture]{
+  enhanced,
+  breakable,
+  colback=LightGray!35,
+  colframe=AxisGray,
+  coltitle=InkBlack,
+  fonttitle=\bfseries\sffamily\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  top=9pt, bottom=6pt, left=8pt, right=8pt
+}
+
+% Graded hints: \hint{1}{text}
+\newcommand{\hint}[2]{\par\noindent\textbf{\sffamily\small\color{HighlightOrange}Hint #1.}\ #2\par}
+% Mastery check box
+\newcommand{\tickbox}{\(\square\)}
+% Function-machine node style
+\tikzset{machine/.style={draw=GoldRule, fill=GoldTint, rounded corners=2pt, inner sep=4pt, font=\small}}
+
+% --- List Spacing -------------------------------------------------------------
+\setlist[itemize]{nosep, leftmargin=1.4em}
+\setlist[enumerate]{nosep, leftmargin=1.6em}
+
+\endinput

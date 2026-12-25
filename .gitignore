@@ -1,0 +1,15 @@
+_archive/
+assets/portrait_gross.png
+__pycache__/
+media/
+lectures/*/source/
+lectures/*/work/audio.mp3
+lectures/*/work/boards/
+lectures/*/renders/
+lectures/*/final/*.mp4
+*.stackdump
+portfolio/*/build/
+portfolio/*/images/
+portfolio/*/generated.tex
+!study-materials/styles/charte.sty
+study-materials/build/

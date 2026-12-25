@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+
+\SetHeaderMeta{Lecture 2 \(\cdot\) Functions}{Lecture Companion}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Block I, Unit 4}
+  {Lecture 2: Functions}
+  {Sets, intervals, neighbourhoods, absolute value and composition}
+  {Video 38:37 \(\cdot\) 21 segments \(\cdot\) 6 original boards \(\cdot\) Study Guide lecture 1.020 \(\cdot\) Exercises 1.4.1--1.4.9}
+
+\begin{keyresult}[The Lecture in One Sentence]
+This lecture builds the vocabulary of functions that the whole course will speak: a set-theoretic
+definition read word by word, then the tools of calculus on the real line (intervals, neighbourhoods,
+absolute value), and finally operations on functions, among which \hi{composition} is the only
+genuinely new one.
+\end{keyresult}
+
+\noindent\begin{minipage}[t]{0.52\textwidth}
+\subsection*{What You Should Be Able to Do}
+\begin{itemize}
+  \item state the definition of \(f:A\to B\) and tell apart domain, range and image;
+  \item decide whether a function is \emph{onto} or \emph{one-to-one}, and say when an inverse exists;
+  \item use open, closed and half-open intervals, and symmetric and deleted neighbourhoods;
+  \item express ``close to'' with \(|x_1-x_2|\) and solve \(|x-3|<2\) in two ways;
+  \item compute sums, products and compositions, and never confuse \(fg\), \(f\circ g\) and \(g\circ f\).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\subsection*{Common Thread: ``Point versus Dot''}
+The thesis of Lecture 1 returns: the picture and the analytic definition ``work hand in hand''. A point
+has no thickness, so a drawing cannot show whether an endpoint belongs to an interval; only the
+inequality can.
+\subsection*{Colour Key in This Lecture}
+\small
+\ana{\textbf{Blue}} \(f\), analytic side \quad \geo{\textbf{Green}} \(g\), image, true\\
+\hi{\textbf{Orange}} \(q=g\circ f\), highlight \quad \textbf{White on screen} \(p=f\circ g\)\\
+\err{\textbf{Red}} forbidden arrow, excluded point
+\end{minipage}
+
+% ------------------------------------------------------------------------------
+\section{Timestamped Roadmap}
+The marker \geo{\(\leftrightarrow\)} flags a move between the analytic statement and its picture.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}c c X l c@{}}
+\toprule
+\textbf{Seg.} & \textbf{Time} & \textbf{What happens} & \textbf{Role} & \textbf{Board} \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART A --- FUNCTIONS BETWEEN SETS}\\
+01 & 00:00 & Why a calculus course should begin with functions & motivation & -- \\
+02 & 00:49 & \geo{\(\leftrightarrow\)} Definition of \(f:A\to B\); an ill-defined ``function'' & definition & 1 \\
+03 & 02:28 & What the definition does \emph{not} require & clarification & 1 \\
+04 & 03:22 & Domain, range, image \(f(A)\) & definition & 1 \\
+05 & 05:56 & Onto versus \emph{into}; example \(f(a)=4a\) & definition, example & 1 \\
+06 & 09:10 & One-to-one: \(f(a_1)=f(a_2)\Rightarrow a_1=a_2\) & definition & 2 \\
+07 & 12:13 & Inverse function \(g:B\to A\) & definition & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART B --- FUNCTIONS OF A REAL VARIABLE}\\
+08 & 13:53 & Free fall \(s=16t^2\), made piecewise & model & 2 \\
+09 & 15:57 & \geo{\(\leftrightarrow\)} Its graph; one-to-one while falling; interval domains & interpretation & 2 \\
+10 & 17:46 & \geo{\(\leftrightarrow\)} Open, closed, half-open intervals; filled and hollow dots & definition & 3 \\
+11 & 19:55 & \(\tfrac12\in(0,1)\), \(0\notin(0,1)\), \(0\in[0,1]\) & example & 3 \\
+12 & 20:50 & Neighbourhood of \(c\) & definition & 3 \\
+13 & 22:26 & \geo{\(\leftrightarrow\)} Symmetric neighbourhood; the asymmetry created by \(f\) & definition, caveat & 3 \\
+14 & 24:05 & Deleted neighbourhood and the \(0/0\) of \(\frac{x^2-9}{x-3}\) & motivated definition & 4 \\
+15 & 25:33 & Distance and absolute value & definition & 4 \\
+16 & 27:30 & \geo{\(\leftrightarrow\)} \(|x-3|<2\): picture and algebra & example, synthesis & 4 \\
+\midrule
+\multicolumn{5}{@{}l}{\sffamily\footnotesize\color{GoldDark}PART C --- OPERATIONS ON FUNCTIONS}\\
+17 & 29:40 & Equality of functions; counterexample on \(\{0,1\}\) & definition & 5 \\
+18 & 31:14 & Sum and product on \(A=\{1,2,3\}\) & definition by example & 5 \\
+19 & 33:16 & Composition \(q=g\circ f\) (``\(g\) circle \(f\)'') & definition & 6 \\
+20 & 35:38 & Order matters: \(p=f\circ g\neq q\) & counterexample & 6 \\
+21 & 37:26 & \(fg\), \(f\circ g\), \(g\circ f\) side by side; closing & synthesis & 6 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ------------------------------------------------------------------------------
+\section{The Ideas, Part by Part}
+
+\subsection{Part A: Functions Between Sets (00:00--13:53)}
+
+\begin{keyresult}[Read the Definition Literally]
+\emph{``\(f\) is a rule which assigns to \textbf{each} element of \(A\) \textbf{an} element of \(B\).''}
+\begin{itemize}
+  \item \textbf{Nothing to add.} Not every element of \(B\) has to be used (``surplus \(B\)'s''), and two
+        elements of \(A\) may share the same image.
+  \item \textbf{Nothing to take away.} Every \(a\in A\) gets exactly one image. A rule that sends one \(a\)
+        to two elements of \(B\) is \err{not a function} (``ill-defined'').
+\end{itemize}
+\end{keyresult}
+
+\begin{itemize}
+  \item \textbf{Range and image.} Gross calls \(B\) the \emph{range} of \(f\) (today often called the
+        \emph{codomain}) and \(f(A)=\{f(x):x\in A\}\) the \emph{image}, ``the part of \(B\) actually used''.
+  \item \textbf{Onto.} \(f\) is onto when the image is all of the range: \(f(A)=B\). Otherwise \(f\) maps
+        \(A\) \emph{into} \(B\). In the example \(A=\{1,2,3\}\), \(f(a)=4a\), the set \(B=\{4,8,12\}\) is
+        built from the images, so \(f\) is onto by construction.
+  \item \textbf{One-to-one (1-1).} \(f(a_1)=f(a_2)\Rightarrow a_1=a_2\): distinct inputs never share an output.
+        This is independent of being onto.
+  \item \textbf{Inverse.} Reversing every arrow gives a function \(g:B\to A\) exactly when \(f\) is both
+        1-1 and onto. Without onto, \(g\) is undefined somewhere in \(B\); without 1-1, some \(b\) would get
+        two images, so \(g\) is not a function.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \foreach \sx/\lab/\col in {0/{1-1 and onto: invertible}/GeometricGreen, 5.6/{not a function}/ErrorRed, 11.2/{1-1 but not onto (into)}/AnalyticBlue} {
+    \begin{scope}[xshift=\sx cm]
+      \draw[AxisGray, thick] (0,0) ellipse (0.7 and 1.2);
+      \draw[AxisGray, thick] (2.6,0) ellipse (0.7 and 1.2);
+      \node[above, font=\footnotesize] at (0,1.25) {$A$};
+      \node[above, font=\footnotesize] at (2.6,1.25) {$B$};
+      \node[below, font=\footnotesize, text=\col] at (1.3,-1.35) {\lab};
+    \end{scope}
+  }
+  \foreach \y in {0.6,0,-0.6} {
+    \fill[InkBlack] (0,\y) circle (1.8pt); \fill[InkBlack] (2.6,\y) circle (1.8pt);
+    \draw[->, AnalyticBlue, thick] (0.1,\y) -- (2.5,\y);
+  }
+  \begin{scope}[xshift=5.6cm]
+    \fill[InkBlack] (0,0) circle (1.8pt);
+    \fill[InkBlack] (2.6,0.5) circle (1.8pt); \fill[InkBlack] (2.6,-0.5) circle (1.8pt);
+    \draw[->, ErrorRed, thick] (0.1,0.05) -- (2.5,0.5);
+    \draw[->, ErrorRed, thick] (0.1,-0.05) -- (2.5,-0.5);
+  \end{scope}
+  \begin{scope}[xshift=11.2cm]
+    \foreach \y in {0.5,-0.15} {
+      \fill[InkBlack] (0,\y) circle (1.8pt); \fill[InkBlack] (2.6,\y) circle (1.8pt);
+      \draw[->, AnalyticBlue, thick] (0.1,\y) -- (2.5,\y);
+    }
+    \fill[InkBlack] (2.6,-0.75) circle (1.8pt);
+    \draw[ErrorRed, thick] (2.6,-0.75) circle (4pt);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Part B: Functions of a Real Variable (13:53--29:40)}
+
+\textbf{Free fall, made honest.} \(s=16t^2\) only holds between the release (\(t=0\)) and the impact
+(\(t=t_G\)):
+\[
+  s(t)=\begin{cases}0, & t<0,\\ 16t^2, & 0\le t\le t_G,\\ 16t_G^2, & t>t_G.\end{cases}
+\]
+The graph is flat, then rising (1-1 while the body falls), then flat again (not 1-1 any more).
+Experiments last ``a certain interval of time'', which is why domains are intervals:
+\[
+  (a,b)=\{x:a<x<b\},\qquad [a,b]=\{x:a\le x\le b\},\qquad [a,b)=\{x:a\le x<b\}.
+\]
+A filled dot marks an included endpoint and a hollow dot an excluded one, but the inequality is what
+decides: \(\tfrac12\in(0,1)\) because \(0<\tfrac12<1\); \(0\notin(0,1)\); \(0\in[0,1]\).
+
+\begin{itemize}
+  \item \textbf{Neighbourhood of \(c\).} An open interval with \(c\) inside it, so that we can look just
+        before and just after \(c\).
+  \item \textbf{Symmetric neighbourhood.} \((c-h,c+h)\). Equal intervals \(L\pm h\) on the \(y\)-axis
+        generally come from unequal intervals around \(c\) on the \(x\)-axis; keep the smaller half-width
+        to restore symmetry. (This quietly prepares the \(\varepsilon\)--\(\delta\) definition of a limit.)
+  \item \textbf{Deleted neighbourhood.} Remove \(c\) itself. For \(f(x)=\dfrac{x^2-9}{x-3}\), \(f(3)=\frac00\)
+        is meaningless, but for every \(x\neq3\), \(f(x)=x+3\).
+\end{itemize}
+
+\begin{keyresult}[Distance and Absolute Value]
+``\(x_1\) is close to \(x_2\)'' is geometric; its analytic version is ``their difference is small''.
+\[
+  |x_1-x_2|=+\sqrt{(x_1-x_2)^2}=
+  \begin{cases}x_1-x_2, & x_1\ge x_2,\\ x_2-x_1, & x_1<x_2.\end{cases}
+\]
+\end{keyresult}
+
+\noindent\begin{minipage}[t]{0.45\textwidth}
+\begin{geometricbox}[The Picture]
+\(|x-3|<2\): \(x\) is less than \(2\) units from \(3\).\\[4pt]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[->, AxisGray, thick] (0,0) -- (6,0);
+  \foreach \x in {1,3,5} \draw[AxisGray] (\x,-0.1) -- (\x,0.1) node[below=4pt] {\small $\x$};
+  \draw[GeometricGreen, ultra thick] (1.08,0) -- (4.92,0);
+  \draw[GeometricGreen, thick, fill=white] (1,0) circle (2.5pt);
+  \draw[GeometricGreen, thick, fill=white] (5,0) circle (2.5pt);
+  \draw[<->, HighlightOrange] (1,0.3) -- node[above] {\tiny $2$} (3,0.3);
+  \draw[<->, HighlightOrange] (3,0.3) -- node[above] {\tiny $2$} (5,0.3);
+\end{tikzpicture}\\
+\(1<x<5\)
+\end{geometricbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}
+\begin{analyticbox}[The Algebra]
+\vspace{-6pt}
+\begin{align*}
+  +\sqrt{(x-3)^2}&<2\\
+  (x-3)^2&<4\\
+  x^2-6x+5&<0\\
+  (x-1)(x-5)&<0
+\end{align*}
+The two factors have opposite signs, so \(x-1>0\) and \(x-5<0\): \(1<x<5\).
+\end{analyticbox}
+\end{minipage}
+
+\subsection{Part C: Operations on Functions (29:40--38:37)}
+\begin{itemize}
+  \item \textbf{Equality.} \(f=g\) means \(\operatorname{dom}f=\operatorname{dom}g\;(=A)\) \emph{and} \(f(x)=g(x)\)
+        for every \(x\in A\). Same domain and same image are not enough: on \(\{0,1\}\), \(f:0\mapsto0,\,1\mapsto1\)
+        and \(g:0\mapsto1,\,1\mapsto0\) differ.
+  \item \textbf{Sum and product.} Defined point by point, because the values are real numbers. With \(f(x)=2x\),
+        \(g(x)=x+1\) on \(\{1,2,3\}\): \(h(x)=f(x)+g(x)=3x+1\) and \(K(x)=f(x)g(x)=2x^2+2x\).
+  \item \textbf{Composition.} The output of machine \(f\) feeds machine \(g\): \(q=g\circ f\), \(q(x)=g(f(x))\),
+        and \(\operatorname{dom}q=\operatorname{dom}f\). With the same \(f\) and \(g\):
+\end{itemize}
+\[
+  f(x)g(x)=2x(x+1),\qquad (f\circ g)(x)=2(x+1)=2x+2,\qquad (g\circ f)(x)=2x+1.
+\]
+Three different functions: composition is not commutative and is not multiplication.
+
+% ------------------------------------------------------------------------------
+\section{Spoken versus Written}
+
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\begin{spokenbox}[Said Aloud, Not on the Boards]
+\begin{itemize}
+  \item the introduction and the closing;
+  \item the forbidden arrow from one element to two images;
+  \item the word \emph{into} (not onto);
+  \item the whole passage on the inverse function;
+  \item the rejected parabola (``the graph is not this'');
+  \item \(x\neq3\) and the simplification to \(x+3\);
+  \item the intermediate line \(x^2-6x+9-4\);
+  \item the values \(f(1),f(2),f(3)\) and \(g(1),g(2),g(3)\);
+  \item the joke about reading \(g\circ f\) as ``gof''.
+\end{itemize}
+\end{spokenbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{pitfallbox}[Slips of the Tongue, Corrected on Screen]
+\begin{itemize}
+  \item ``2 times 3 plus 1 is 7'' while computing \(h(2)\): the screen shows \(3\cdot2+1=7\).
+  \item ``the range of \(B\)'' means the range of \(f\).
+  \item ``closed set'' means closed \emph{interval}.
+  \item The spoken ``\(l\)'' is the value \(L\) written on the board.
+\end{itemize}
+\end{pitfallbox}
+\begin{spokenbox}[Written, Not Said]
+The name \(K(x)\) of the product, the marks \(t_3\), \(t_4\) on the free-fall graph, and the title
+``Functions of a Real Variable''.
+\end{spokenbox}
+\end{minipage}
+
+% ------------------------------------------------------------------------------
+\section{Glossary of the Lecture's Words}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Word in the audio} & \textbf{Meaning (modern equivalent)} & \textbf{French} \\
+\midrule
+rule & what assigns an output to each input & règle, application \\
+domain & the set \(A\) of inputs & ensemble de départ, domaine \\
+range (Gross) & the target set \(B\) (\emph{codomain}); some books use ``range'' for the image & ensemble d'arrivée \\
+image & \(f(A)\), the outputs actually reached & image \\
+onto & every element of \(B\) is reached (\emph{surjective}) & surjective \\
+into & maps into \(B\) without filling it (not onto) & non surjective \\
+one-to-one, 1-1 & distinct inputs, distinct outputs (\emph{injective}) & injective \\
+1-1 and onto & \emph{bijective}; the inverse exists & bijective \\
+single-valued & one output per input (every function today) & univoque \\
+interval: open, closed, half-open & \((a,b)\), \([a,b]\), \([a,b)\) & intervalle ouvert, fermé, semi-ouvert \\
+neighbourhood & open interval around \(c\) & voisinage \\
+deleted neighbourhood & neighbourhood with \(c\) removed (\emph{punctured}) & voisinage épointé \\
+point versus dot & a point has no size; a dot is only its picture & point (géométrique) / point dessiné \\
+absolute value & \(|u|=+\sqrt{u^2}\) & valeur absolue \\
+``\(g\) circle \(f\)'' & \(g\circ f\), apply \(f\) first, then \(g\) & \(g\) rond \(f\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ------------------------------------------------------------------------------
+\section{Self-Check Before Exercises 1.4.1--1.4.9}
+\begin{itemize}[label=\tickbox]
+  \item I can tell apart domain, range and image on an arrow diagram, and say why a set built from the images makes \(f\) onto.
+  \item I can test a function for 1-1 and explain what goes wrong with the inverse when \(f\) is not 1-1, or not onto.
+  \item I can explain why \(\frac{x^2-9}{x-3}\) forces us to use a \emph{deleted} neighbourhood of \(3\).
+  \item I can solve \(|x-a|<h\) on the number line and with \(+\sqrt{u^2}\).
+  \item I can compute \(fg\), \(f\circ g\) and \(g\circ f\) for two given functions and see that they differ.
+\end{itemize}
+\textbf{Next:} Chapter III of the \emph{Modernized Notes}, then Exercises 1.4.1--1.4.9 in the
+\emph{Units 3 \& 4 Workbook}. Unit 4 also lists lecture 1.025, which this edition does not cover yet.
+
+\end{document}

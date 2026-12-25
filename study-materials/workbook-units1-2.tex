@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+
+\SetHeaderMeta{Block I \(\cdot\) Units 1 and 2}{Self-Study Workbook}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Study Guide Block I}
+  {Units 1 and 2: Sets and the Arithmetic of Sets}
+  {Exercises, short bridges, graded hints and fully worked solutions with Venn diagrams}
+  {Unit 1: Exercises 1.1.1--1.1.4 \(\cdot\) Unit 2: Exercises 1.2.1--1.2.4 \(\cdot\) Read first: Modernized Notes, Chapters I and II}
+
+\begin{keyresult}[How to Use This Workbook]
+\begin{enumerate}
+  \item \textbf{Part I, Exercises.} The statements are those of the Study Guide, with modern notation (\(\in\), \(\subseteq\),
+        \(\varnothing\), \(\mathcal U\) for the universe). Each unit opens with a short \emph{bridge} that recalls what you need.
+  \item \textbf{Part II, Hints.} Two levels per exercise. \textbf{Hint 1} points to the idea; \textbf{Hint 2} sets up the
+        computation without finishing it. Read Hint 2 only after a real attempt with Hint 1.
+  \item \textbf{Part III, Solutions.} Complete solutions, with a diagram wherever a picture helps.
+\end{enumerate}
+\textbf{(L)} is the Study Guide's own mark on these exercises; it is kept as in the original. Exercises without the
+mark receive the same full treatment here.
+\end{keyresult}
+
+\section*{Part I: Exercises}
+
+% ==============================================================================
+\section{Unit 1: Sets (Exercises 1.1.1--1.1.4)}
+
+\begin{bridgebox}[Self-Study Bridge for Unit 1]
+\small
+\begin{itemize}
+  \item \textbf{Roster versus set-builder:} a roster lists the elements, \(\{a,b,c,d\}\); set-builder gives a membership test inside a universe of discourse \(\mathcal U\), \(\{x\in\mathcal U : P(x)\}\). Changing \(\mathcal U\) changes the roster (Notes, Section~5).
+  \item \textbf{Counting subsets} (not in the Notes, needed for 1.1.1--1.1.2): to build a subset, decide for each element whether it is \emph{in} or \emph{out}. Two choices per element give \(2^n\) subsets of an \(n\)-element set, \(\varnothing\) and the set itself included. The number of \(k\)-element subsets is
+  \(\binom{n}{k}=\dfrac{n(n-1)\cdots(n-k+1)}{k(k-1)\cdots1}\): choose the \(k\) elements in order, then divide by the \(k!\) orders that give the same subset.
+\end{itemize}
+\end{bridgebox}
+
+\begin{enumerate}[label=\textbf{1.1.\arabic*}]
+  \item \textbf{(L)} Let \(A\) be the set whose elements are \(a, b, c,\) and \(d\).
+  \begin{enumerate}[label=(\alph*)]
+    \item Write \(A\) in roster form.
+    \item How many subsets does \(A\) have?
+    \item How many of these subsets have exactly two elements?
+    \item Use the roster method to list each of the subsets of \(A\) which have exactly two elements.
+    \item If a coin is tossed four times (and we assume that the coin is not ``loaded'') is there a fifty-fifty chance that we will get two heads and two tails? How is this problem related to parts (a) and (c) above?
+  \end{enumerate}
+
+  \item Let \(A\) be a set which has six members.
+  \begin{enumerate}[label=(\alph*)]
+    \item How many subsets does \(A\) have?
+    \item How many of these subsets have exactly three elements?
+    \item How many of these subsets have exactly two elements?
+    \item How many of these subsets have exactly four elements?
+    \item How are (c) and (d) related?
+    \item If a ``fair'' coin is tossed six times, what is the probability that we will obtain three heads and three tails?
+  \end{enumerate}
+
+  \item \textbf{(L)} Consider the equation \(x^4 = 1\).
+  \begin{enumerate}[label=(\alph*)]
+    \item Write the solution set for this equation in set-builder notation.
+    \item Write the solution set in roster form if: (i) the universe of discourse is the set of complex numbers; (ii) the set of real numbers; (iii) the set of positive real numbers; (iv) the set of even integers.
+  \end{enumerate}
+
+  \item Consider the equation \((2x - 3)(x + 1)(x + 7) = 0\), and let \(\mathcal U\) denote the universe of discourse.
+  \begin{enumerate}[label=(\alph*)]
+    \item Write the solution set of the given equation in set-builder notation.
+    \item Write the solution set in roster form, if: (i) \(\mathcal U=\mathbb Q\), the rational numbers; (ii) \(\mathcal U=\mathbb R\), the real numbers; (iii) \(\mathcal U=\mathbb Z\), the integers; (iv) \(\mathcal U\) is the set of positive integers.
+  \end{enumerate}
+\end{enumerate}
+
+% ==============================================================================
+\section{Unit 2: Arithmetic of Sets (Exercises 1.2.1--1.2.4)}
+
+\begin{bridgebox}[Self-Study Bridge for Unit 2]
+\small
+\begin{itemize}
+  \item \textbf{Operations:} \(A \cup B = \{x : x\in A \text{ or } x\in B\}\); \quad \(A \cap B = \{x : x\in A \text{ and } x\in B\}\); \quad \(A' = \{x \in \mathcal U : x \notin A\}\).
+  \item \textbf{Proving an equality of sets:} show \(x\in\text{left}\iff x\in\text{right}\), or prove two inclusions. \textbf{Disproving} one: a single counterexample with small sets is enough. Venn diagrams suggest; they do not prove.
+  \item \textbf{Inclusion--Exclusion for 3 sets:}
+  \(N(A\cup B\cup C) = N(A)+N(B)+N(C) - N(A\cap B)-N(A\cap C)-N(B\cap C)+N(A\cap B\cap C)\).
+\end{itemize}
+\end{bridgebox}
+
+\begin{enumerate}[label=\textbf{1.2.\arabic*}]
+  \item \textbf{(L)}
+  \begin{enumerate}[label=(\alph*)]
+    \item Show that \((A \cap B) \cup C\) and \(A \cap (B \cup C)\) need not be equal sets.
+    \item What is the most general case in which \((A \cap B) \cup C\) and \(A \cap (B \cup C)\) will be equal?
+    \item Why is it ambiguous to write \(A \cap B \cup C\)?
+    \item Is it ambiguous to write \(A \cap B \cap C\)?
+  \end{enumerate}
+
+  \item
+  \begin{enumerate}[label=(\alph*)]
+    \item Show that \((A \cup B) \cap C\) and \(A \cup (B \cap C)\) need not be equal. Under what conditions will they be equal?
+    \item Show that \((A \cup B) \cap C\) and \((A \cap C) \cup (B \cap C)\) are equal sets.
+  \end{enumerate}
+
+  \item \textbf{(L)}
+  \begin{enumerate}[label=(\alph*)]
+    \item Show that \((A \cup B)' = A' \cap B'\). (This result is often referred to as De Morgan's Rule.)
+    \item Show that it is possible that \(X \cup B = X \cup C\) but that \(B \neq C\).
+    \item If \(X \cup B = X \cup C\) and if \(X \cap B = X \cap C\), show that \(B = C\).
+  \end{enumerate}
+
+  \item A school offers three foreign languages which we shall call \(A\), \(B\), and \(C\). Each of the \(280\) students takes at least one of these three languages. The following data is available: (1) \(20\) students take all three languages, (2) \(30\) students take both \(A\) and \(B\), (3) \(50\) students take both \(A\) and \(C\), (4) \(60\) students take both \(B\) and \(C\), (5) \(120\) students take \(A\), and (6) \(160\) students take \(C\). How many students take only \(B\) as their language?
+\end{enumerate}
+
+% ==============================================================================
+\newpage
+\section*{Part II: Graded Hints}
+
+\subsection*{Unit 1}
+\begin{hintbox}[1.1.1]
+\hint{1}{List the subsets by size: 0, 1, 2, 3, 4 elements. For (e), label the four tosses \(a,b,c,d\).}
+\hint{2}{An outcome such as HTTH is determined by the \emph{set of tosses that show heads}, here \(\{a,d\}\). So the 16 equally likely outcomes correspond to the 16 subsets. Which subsets give two heads?}
+\end{hintbox}
+\begin{hintbox}[1.1.2]
+\hint{1}{Use the bridge: \(2^n\) subsets in all, \(\binom nk\) with exactly \(k\) elements.}
+\hint{2}{For (e), pair each 2-element subset with its complement in \(A\). For (f), copy the coin argument of 1.1.1(e) with six tosses.}
+\end{hintbox}
+\begin{hintbox}[1.1.3]
+\hint{1}{The set-builder form does not depend on the universe; the roster does.}
+\hint{2}{Factor \(x^4-1=(x^2-1)(x^2+1)\), then factor each piece as far as the universe allows.}
+\end{hintbox}
+\begin{hintbox}[1.1.4]
+\hint{1}{A product is zero exactly when one factor is zero.}
+\hint{2}{The three candidates are \(\frac32\), \(-1\), \(-7\). For each universe, test each candidate for membership.}
+\end{hintbox}
+
+\subsection*{Unit 2}
+\begin{hintbox}[1.2.1]
+\hint{1}{Shade both sets on a three-circle Venn diagram. Where do the pictures differ?}
+\hint{2}{An element of \(C\) always belongs to \((A\cap B)\cup C\). Does it belong to \(A\cap(B\cup C)\)? Only if it is in \(A\). For (d), describe \((A\cap B)\cap C\) and \(A\cap(B\cap C)\) in words.}
+\end{hintbox}
+\begin{hintbox}[1.2.2]
+\hint{1}{(a) is 1.2.1 with \(\cup\) and \(\cap\) exchanged. Look at an element of \(A\) that is not in \(C\).}
+\hint{2}{For (b), translate ``\((x\in A\) or \(x\in B)\) and \(x\in C\)'' and distribute ``and'' over ``or'', as with numbers \((a+b)c=ac+bc\).}
+\end{hintbox}
+\begin{hintbox}[1.2.3]
+\hint{1}{(a): \(x\in(A\cup B)'\) means \(x\notin A\cup B\). What does it take for \(x\) to be in neither? (b): look for a \(B\) and a \(C\) that differ only inside \(X\).}
+\hint{2}{(c): take \(b\in B\) and treat two cases, \(b\in X\) and \(b\notin X\). Each case uses one of the two hypotheses.}
+\end{hintbox}
+\begin{hintbox}[1.2.4]
+\hint{1}{Draw three overlapping circles and fill them from the centre outwards, as in the Notes' language-class example.}
+\hint{2}{Centre: 20. Then the three ``two languages only'' regions, then ``only \(A\)'' and ``only \(C\)''. The 280 students fill every region, so the region you want is what remains.}
+\end{hintbox}
+
+% ==============================================================================
+\newpage
+\section*{Part III: Worked Solutions}
+
+\subsection*{Unit 1}
+
+\begin{solutionbox}[1.1.1 (L) --- Subsets of \(\{a,b,c,d\}\) \& Coin Tosses]
+\begin{enumerate}[label=(\alph*)]
+  \item \(A = \{a, b, c, d\}\).
+  \item Each element has 2 choices (in or out), so \(A\) has \(2^4 = 16\) subsets.
+  \item \(\binom{4}{2} = \frac{4 \times 3}{2 \times 1} = 6\) subsets of size 2.
+  \item \(\{a,b\},\; \{a,c\},\; \{a,d\},\; \{b,c\},\; \{b,d\},\; \{c,d\}\).
+  \item \textbf{No}, not 50--50! Let \(a,b,c,d\) represent tosses 1, 2, 3, 4. Each of the \(16\) outcomes corresponds to the subset of tosses that land Heads. Getting 2 Heads and 2 Tails corresponds to a 2-element subset, so the probability is \(\frac{6}{16} = \frac{3}{8} = 37.5\%\). This is where (a) and (c) meet the coin: (b) counts all outcomes, (c) the favourable ones.
+  \begin{center}\small
+  \begin{tabular}{@{}cccccc@{}}
+  \(\{a,b\}\) & \(\{a,c\}\) & \(\{a,d\}\) & \(\{b,c\}\) & \(\{b,d\}\) & \(\{c,d\}\)\\
+  \texttt{HHTT} & \texttt{HTHT} & \texttt{HTTH} & \texttt{THHT} & \texttt{THTH} & \texttt{TTHH}
+  \end{tabular}
+  \end{center}
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.1.2 --- Subsets of a 6-Element Set]
+\begin{enumerate}[label=(\alph*)]
+  \item \(2^6 = 64\) subsets.
+  \item \(\binom{6}{3} = \frac{6\cdot 5\cdot 4}{3\cdot 2\cdot 1} = 20\).
+  \item \(\binom{6}{2} = \frac{6\cdot 5}{2\cdot 1} = 15\).
+  \item \(\binom{6}{4} = \frac{6\cdot 5\cdot 4\cdot 3}{4\cdot 3\cdot 2\cdot 1} = 15\).
+  \item They are equal because choosing \(2\) elements to include in a subset is in 1-1 correspondence with choosing \(4\) elements to exclude (its complement).
+  \item The 64 outcomes are the 64 subsets of the six tosses; three heads means a 3-element subset: \(\dfrac{20}{64} = \dfrac{5}{16} = 31.25\%\).
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.1.3 (L) --- Solution Sets of \(x^4 = 1\)]
+\begin{enumerate}[label=(\alph*)]
+  \item \(\{x \in \mathcal U : x^4 = 1\}\), whatever the universe \(\mathcal U\).
+  \item Since \(x^4 - 1 = (x-1)(x+1)(x-i)(x+i) = 0\):
+  (i) Complex numbers: \(\{1, -1, i, -i\}\); \quad
+  (ii) Real numbers: \(\{1, -1\}\); \quad
+  (iii) Positive real numbers: \(\{1\}\); \quad
+  (iv) Even integers: \(\varnothing\) (\(1\) and \(-1\) are odd). Same equation, four different solution sets: the universe matters.
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.1.4 --- Solution Sets of \((2x-3)(x+1)(x+7)=0\)]
+\begin{enumerate}[label=(\alph*)]
+  \item \(\{x \in \mathcal U : (2x - 3)(x + 1)(x + 7) = 0\}\).
+  \item The roots in \(\mathbb{C}\) are \(\frac{3}{2}, -1, -7\). Filtering by \(\mathcal U\):
+  (i) Rationals: \(\{-7, -1, \frac{3}{2}\}\); \quad
+  (ii) Reals: \(\{-7, -1, \frac{3}{2}\}\); \quad
+  (iii) Integers: \(\{-7, -1\}\); \quad
+  (iv) Positive integers: \(\varnothing\) (\(-1\) and \(-7\) are negative, \(\frac32\) is not an integer).
+\end{enumerate}
+\end{solutionbox}
+
+\subsection*{Unit 2}
+
+\begin{solutionbox}[1.2.1 (L) --- Associativity of \(\cap\) and \(\cup\)]
+\begin{enumerate}[label=(\alph*)]
+  \item Let \(A = \varnothing\), \(B = \varnothing\), \(C = \{1\}\). Then \((A \cap B) \cup C = \{1\}\), while \(A \cap (B \cup C) = \varnothing\).
+  \item They are equal \textbf{if and only if \(C \subseteq A\)} (proof: if \(x\in C\) and \(x\notin A\), then \(x \in (A\cap B)\cup C\) but \(x \notin A\cap(B\cup C)\); conversely if \(C \subseteq A\), both sets equal \((A\cap B) \cup C\)).
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+  \def\A{(-0.6,0.35) circle (1.1cm)} \def\B{(0.6,0.35) circle (1.1cm)} \def\C{(0,-0.65) circle (1.1cm)}
+  \begin{scope}
+    \fill[BlueTint] \C; \begin{scope}\clip \A; \fill[BlueTint] \B; \end{scope}
+    \draw[thick, AnalyticBlue] \A; \draw[thick, GeometricGreen] \B; \draw[thick, HighlightOrange] \C;
+    \node[font=\tiny] at (-1.5,1.3) {$A$}; \node[font=\tiny] at (1.5,1.3) {$B$}; \node[font=\tiny] at (0,-2) {$C$};
+    \node[font=\footnotesize, below] at (0,-2.1) {$(A\cap B)\cup C$};
+  \end{scope}
+  \begin{scope}[xshift=4.6cm]
+    \begin{scope}\clip \A; \fill[BlueTint] \B; \fill[BlueTint] \C; \end{scope}
+    \draw[thick, AnalyticBlue] \A; \draw[thick, GeometricGreen] \B; \draw[thick, HighlightOrange] \C;
+    \node[font=\tiny] at (-1.5,1.3) {$A$}; \node[font=\tiny] at (1.5,1.3) {$B$}; \node[font=\tiny] at (0,-2) {$C$};
+    \node[font=\footnotesize, below] at (0,-2.1) {$A\cap(B\cup C)$};
+  \end{scope}
+\end{tikzpicture}\\
+\footnotesize The pictures differ exactly on the part of \(C\) outside \(A\): they agree when that part is empty, i.e.\ \(C\subseteq A\).
+\end{center}
+
+  \item Without parentheses, \(A \cap B \cup C\) could mean \((A \cap B) \cup C\) or \(A \cap (B \cup C)\), which are generally unequal.
+  \item \textbf{No:} intersection is associative, \((A \cap B) \cap C = A \cap (B \cap C) = \{x : x\in A \text{ and } x\in B \text{ and } x\in C\}\).
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.2.2 --- Distributivity \& Dual Associativity]
+\begin{enumerate}[label=(\alph*)]
+  \item Let \(A = \{1\}\), \(B = \varnothing\), \(C = \varnothing\). Then \((A \cup B) \cap C = \varnothing\), whereas \(A \cup (B \cap C) = \{1\}\). They are equal \textbf{if and only if \(A \subseteq C\)}.
+  \item \(x \in (A \cup B) \cap C \iff (x\in A \text{ or } x\in B) \text{ and } x\in C \iff (x\in A \text{ and } x\in C) \text{ or } (x\in B \text{ and } x\in C) \iff x \in (A \cap C) \cup (B \cap C)\).
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.2.3 (L) --- De Morgan's Rule \& Set Cancellation]
+\begin{enumerate}[label=(\alph*)]
+  \item \(x \in (A \cup B)' \iff x \notin A \cup B \iff (x \notin A \text{ and } x \notin B) \iff x \in A' \text{ and } x \in B' \iff x \in A' \cap B'\).
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+  \def\A{(-0.55,0) circle (0.95cm)} \def\B{(0.55,0) circle (0.95cm)}
+  \fill[OrangeTint] (-2,-1.25) rectangle (2,1.25); \fill[white] \A; \fill[white] \B;
+  \draw[AxisGray] (-2,-1.25) rectangle (2,1.25);
+  \draw[thick, AnalyticBlue] \A; \draw[thick, GeometricGreen] \B;
+  \node[font=\tiny] at (-1.15,0.95) {$A$}; \node[font=\tiny] at (1.15,0.95) {$B$};
+  \node[font=\footnotesize, below] at (0,-1.3) {$(A\cup B)'=A'\cap B'$: outside both circles};
+\end{tikzpicture}
+\end{center}
+
+  \item Take \(X = \{1,2\}\), \(B = \{1\}\), \(C = \{2\}\). Then \(X \cup B = \{1,2\} = X \cup C\), yet \(B \neq C\).
+  \item Let \(b \in B\).
+  \begin{itemize}
+    \item If \(b \in X\), then \(b \in X \cap B = X \cap C\), so \(b \in C\).
+    \item If \(b \notin X\), then \(b \in X \cup B = X \cup C\); since \(b \notin X\), we must have \(b \in C\).
+  \end{itemize}
+  Thus \(B \subseteq C\). Exchanging the roles of \(B\) and \(C\) gives \(C \subseteq B\), so \(B = C\). In words: knowing \(B\) outside \(X\) (from the unions) and inside \(X\) (from the intersections) is knowing all of \(B\). Compare (b), where only the first piece of information is given.
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[1.2.4 --- Foreign Languages Venn Diagram]
+Fill the Venn diagram from the centre outwards.\par\smallskip
+\noindent\begin{minipage}[c]{0.55\linewidth}
+\begin{itemize}
+  \item All three (\(A\cap B\cap C\)): \(20\).
+  \item Only \(A\) and \(B\): \(30 - 20 = 10\).
+  \item Only \(A\) and \(C\): \(50 - 20 = 30\).
+  \item Only \(B\) and \(C\): \(60 - 20 = 40\).
+  \item Only \(A\): \(120 - (10 + 20 + 30) = 60\).
+  \item Only \(C\): \(160 - (30 + 20 + 40) = 70\).
+\end{itemize}
+Total accounted for: \(60 + 10 + 20 + 30 + 40 + 70 = 230\).\\
+Therefore, students taking \textbf{only \(B\)}: \(280 - 230 = \mathbf{50}\).\\[2pt]
+\emph{Check:} \(N(B)=50+10+20+40=120\), and \(120+120+160-30-50-60+20=280\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.72]
+  \draw[AnalyticBlue, thick, fill=BlueTint, fill opacity=0.45] (-0.9,0.5) circle (1.45cm);
+  \draw[GeometricGreen, thick, fill=GreenTint, fill opacity=0.45] (0.9,0.5) circle (1.45cm);
+  \draw[HighlightOrange, thick, fill=OrangeTint, fill opacity=0.45] (0,-0.95) circle (1.45cm);
+  \node[font=\small\bfseries\color{AnalyticBlue}] at (-2.1,1.6) {$A$};
+  \node[font=\small\bfseries\color{GeometricGreen}] at (2.1,1.6) {$B$};
+  \node[font=\small\bfseries\color{HighlightOrange}] at (0,-2.6) {$C$};
+  \node[font=\footnotesize] at (-1.3,0.75) {60};
+  \node[font=\footnotesize\bfseries] at (1.3,0.75) {\geo{50}};
+  \node[font=\footnotesize] at (0,-1.5) {70};
+  \node[font=\footnotesize] at (0,0.85) {10};
+  \node[font=\footnotesize] at (-0.65,-0.35) {30};
+  \node[font=\footnotesize] at (0.65,-0.35) {40};
+  \node[font=\footnotesize\bfseries] at (0,0.1) {20};
+\end{tikzpicture}
+\end{minipage}
+\end{solutionbox}
+
+\end{document}

@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+
+\SetHeaderMeta{Modernized Notes \(\cdot\) Chapter III}{Functions and Graphs}
+
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Modernized Supplementary Notes}
+  {An Introduction to Functions and Graphs}
+  {Chapter III: functions and sets, functions of a real variable, graphs, inverse functions}
+  {Study Guide Unit 4 \(\cdot\) Exercises 1.4.1--1.4.9 \(\cdot\) Companion to Lecture 2 \(\cdot\) Gross's salesmen, machines and figures kept, notation modernized}
+
+\begin{keyresult}[The Point of View]
+``Mathematics is the study of relationships.'' Gross admits the definition is too broad (the physicist,
+the economist and the historian also study relationships, like the blind men who each describe a different
+part of the elephant), but it captures the idea that unifies this chapter. Stripped of all embellishment, a
+\textbf{function is a rule}: classically, a rule assigning a number to a number; in the modern sense, a rule
+assigning to each element of one set an element of another. We begin with the modern view.
+\end{keyresult}
+
+% ==============================================================================
+\section{Functions and Sets: the Salesmen and the Hotel}
+A group of salesmen (the set \(A\)) hold a convention in a hotel whose rooms form the set \(B\). As each
+salesman arrives, the room clerk assigns him a room. Every definition below is illustrated in this
+``situation''.
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\begin{keyresult}[Definitions 1--3: Function, Domain, Range, Image]
+\begin{itemize}
+  \item \(f:A\to B\) is a rule that assigns to each \(a\in A\) an element \(f(a)\in B\) (``\(f\) of \(a\)'').
+        \emph{The clerk is the function.}
+  \item \(A\) is the \textbf{domain} (the salesmen); \(B\) is the \textbf{range} (the rooms). Many books now say
+        \emph{codomain} for \(B\).
+  \item The \textbf{image} \(f(A)=\{f(a):a\in A\}\subseteq B\) is the set of rooms actually occupied.
+\end{itemize}
+\end{keyresult}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[AxisGray, thick] (0,0) ellipse (0.85 and 1.4);
+  \draw[AxisGray, thick] (3.3,0) ellipse (1 and 1.5);
+  \fill[GreenTint] (3.3,0.35) ellipse (0.65 and 0.85);
+  \node[font=\scriptsize] at (0,1.65) {$A$: salesmen};
+  \node[font=\scriptsize] at (3.3,1.75) {$B$: rooms};
+  \node[font=\tiny, GeometricGreen] at (3.3,-0.35) {$f(A)$};
+  \foreach \y/\t in {0.8/0.8, 0.25/0.8, -0.3/0.2, -0.85/0.2} {
+    \fill (0,\y) circle (1.5pt);
+    \draw[->, AnalyticBlue, thick] (0.1,\y) -- (3.2,\t);
+  }
+  \fill (3.3,0.8) circle (1.5pt); \fill (3.3,0.2) circle (1.5pt);
+  \fill (3.3,-0.95) circle (1.5pt) node[right, font=\tiny, align=left] {empty\\room};
+  \node[font=\scriptsize, AnalyticBlue] at (1.65,1.15) {$f$ = clerk};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{keyresult}[Definitions 4--5: Onto and One-to-One]
+\begin{itemize}
+  \item \(f\) is \textbf{onto} \(B\) if \(f(A)=B\): every room is used. Otherwise \(f\) maps \(A\) \textbf{into} \(B\).
+  \item \(f\) is \textbf{one-to-one} (1-1) if no element of \(B\) is the image of two elements of \(A\):
+        \(a_1\neq a_2\Rightarrow f(a_1)\neq f(a_2)\), or equivalently \(f(a_1)=f(a_2)\Rightarrow a_1=a_2\).
+        \emph{No two salesmen share a room.}
+\end{itemize}
+\end{keyresult}
+
+\textbf{Examples.} On \(\R\), \(f(x)=2x\) is 1-1: \(2x_1=2x_2\) forces \(x_1=x_2\) (``unequal numbers have unequal
+doubles''). \(f(x)=x^2\) is not 1-1 on \(\R\), since \(f(-x)=f(x)\). But on \(A=[2,3]\), with \(B=[4,9]\), the same rule is
+1-1 and onto: being 1-1 depends on the domain, because \(-2\notin A\).
+
+\textbf{Inducing the range.} Often only \(A\) and the rule are given. Squaring every \(x\in A=[2,3]\) produces the image
+\(\{x^2:x\in A\}=[4,9]\), and it is natural to take \(B=f(A)\), so that \(f\) is onto by construction. This is why many
+books use ``range'' and ``image'' interchangeably (Gross does not condone it): they are different ideas that
+coincide in this situation.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+  \foreach \sx/\lab/\col in {0/{1-1, not onto}/AnalyticBlue, 4.4/{onto, not 1-1}/AnalyticBlue, 8.8/{neither}/ErrorRed, 13.2/{both: invertible}/GeometricGreen} {
+    \begin{scope}[xshift=\sx cm]
+      \draw[AxisGray] (0,0) ellipse (0.6 and 1.05); \draw[AxisGray] (2.3,0) ellipse (0.6 and 1.05);
+      \node[font=\tiny] at (0,1.25) {$A$}; \node[font=\tiny] at (2.3,1.25) {$B$};
+      \node[below, font=\scriptsize, text=\col] at (1.15,-1.1) {\lab};
+    \end{scope}}
+  % 1-1 not onto
+  \foreach \y in {0.45,-0.25} {\fill (0,\y) circle (1.4pt); \fill (2.3,\y) circle (1.4pt); \draw[->, AnalyticBlue] (0.08,\y) -- (2.2,\y);}
+  \fill (2.3,-0.75) circle (1.4pt); \draw[ErrorRed] (2.3,-0.75) circle (3.5pt);
+  % onto not 1-1
+  \begin{scope}[xshift=4.4cm]
+    \foreach \y/\t in {0.55/0.35, 0/0.35, -0.55/-0.4} {\fill (0,\y) circle (1.4pt); \draw[->, AnalyticBlue] (0.08,\y) -- (2.2,\t);}
+    \fill (2.3,0.35) circle (1.4pt); \fill (2.3,-0.4) circle (1.4pt);
+  \end{scope}
+  % neither
+  \begin{scope}[xshift=8.8cm]
+    \foreach \y in {0.4,-0.3} {\fill (0,\y) circle (1.4pt); \draw[->, AnalyticBlue] (0.08,\y) -- (2.2,0.4);}
+    \fill (2.3,0.4) circle (1.4pt); \fill (2.3,-0.4) circle (1.4pt); \draw[ErrorRed] (2.3,-0.4) circle (3.5pt);
+  \end{scope}
+  % both
+  \begin{scope}[xshift=13.2cm]
+    \foreach \y in {0.55,0,-0.55} {\fill (0,\y) circle (1.4pt); \fill (2.3,\y) circle (1.4pt); \draw[->, AnalyticBlue] (0.08,\y) -- (2.2,\y);}
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{pitfallbox}[Single-Valued Is Not One-to-One]
+The definition requires \emph{each} salesman to get \emph{one} room: a modern function is what the classical
+literature called \textbf{single-valued}. The classical ``\(\sqrt4=\pm2\)'' is a \textbf{multi-valued} function and has no
+modern analogue; to make the square root a function, restrict it to \(f:\R^{+}\to\R^{+}\), \(f(x)=\sqrt x\), so that
+\(\sqrt4=2\) only. Every function is single-valued; not every function is 1-1. (Several salesmen may share a room;
+no salesman may have two rooms.)
+\end{pitfallbox}
+
+\section{Equality and Composition}
+\begin{keyresult}[Definition 6: Equal Functions]
+\(f=g\) if and only if (1) \(\operatorname{dom}f=\operatorname{dom}g\) and (2) \(f(a)=g(a)\) for every \(a\) in this common domain.
+\end{keyresult}
+In the hotel: the same group of salesmen, and each salesman gets the same room under both assignments. Using
+the same set of rooms is not enough. With \(A=\{1,2,3\}\), \(B=\{4,5,6\}\), let \(f:1\mapsto4,\ 2\mapsto5,\ 3\mapsto6\) and
+\(g:1\mapsto4,\ 2\mapsto6,\ 3\mapsto5\). Both are onto, \(f(A)=g(A)=B\), yet \(f\neq g\) because \(f(2)\neq g(2)\).
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\begin{keyresult}[Definition 7: Composition]
+Given \(f:A\to B\) and \(g:B\to C\), the composition \(g\circ f:A\to C\) is defined by
+\[ (g\circ f)(a)=g(f(a)). \]
+Its domain is the domain of \(f\); apply \(f\) first.
+\end{keyresult}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \foreach \x/\l in {0/A, 2.2/B, 4.4/C} {\draw[AxisGray, thick] (\x,0) ellipse (0.55 and 0.9); \node[font=\scriptsize] at (\x,1.1) {$\l$};}
+  \fill (0,0) circle (1.5pt) node[left, font=\tiny] {$a$};
+  \fill (2.2,0.1) circle (1.5pt) node[below, font=\tiny] {$f(a)$};
+  \fill (4.4,0) circle (1.5pt) node[right, font=\tiny] {$g(f(a))$};
+  \draw[->, AnalyticBlue, thick] (0.08,0) -- node[above, font=\tiny] {$f$} (2.12,0.1);
+  \draw[->, GeometricGreen, thick] (2.28,0.1) -- node[above, font=\tiny] {$g$} (4.32,0);
+  \draw[->, HighlightOrange, thick] (0.05,-0.15) to[bend right=35] node[below, font=\tiny] {$g\circ f$} (4.35,-0.15);
+\end{tikzpicture}
+\end{minipage}
+
+\begin{itemize}
+  \item \textbf{\(f(g(x))\) may not even exist:} \(g(x)\in C\), and \(C\) need not be the domain of \(f\).
+  \item \textbf{Even when \(A=B=C\), \(g\circ f\neq f\circ g\) in general.} On \(A=\{1,2,3\}\) let \(f:1\mapsto1,\ 2\mapsto3,\ 3\mapsto2\) and
+        \(g:1\mapsto2,\ 2\mapsto1,\ 3\mapsto3\). Then \(g\circ f:1\mapsto2,\ 2\mapsto3,\ 3\mapsto1\) while \(f\circ g:1\mapsto3,\ 2\mapsto1,\ 3\mapsto2\).
+        Both are 1-1 and onto, but they differ.
+  \item \textbf{1-1 and onto is preserved:} if \(f\) and \(g\) are both 1-1 and onto, so is \(g\circ f\). The converse fails:
+        \(g\circ f\) can be 1-1 and onto although \(f\) is not onto and \(g\) is not 1-1 (an extra element of \(B\) that
+        \(f\) misses can be sent by \(g\) anywhere).
+  \item \textbf{Why calculus cares:} if \(y=f(u)\) and \(u=g(x)\), then \(y=f(g(x))\). Parametric equations, where \(x\) and
+        \(y\) are both given in terms of a parameter such as time, are the same idea.
+\end{itemize}
+
+% ==============================================================================
+\section{Functions of a Real Variable}
+\noindent\begin{minipage}[c]{0.52\textwidth}
+Galileo's freely falling body (no air resistance) falls \(s=16t^2\) feet in \(t\) seconds. Think of a
+\textbf{distance machine}: the input is a time, the machine squares it and multiplies by sixteen, and the output
+is a distance. We write \(s=f(t)=16t^2\), or more suggestively \(s(t)=16t^2\); \(t\) is the \textbf{independent}
+variable (input) and \(s\) the \textbf{dependent} variable (output): ``the output depends on the input''.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\textwidth}
+\centering
+\begin{tikzpicture}[node distance=0.5cm]
+  \node (in) {\small\ana{$t$}};
+  \node[machine, right=of in, align=center] (m) {square the input\\multiply by 16};
+  \node[right=of m] (out) {\small\geo{$16t^2$}};
+  \draw[->, thick] (in) -- (m); \draw[->, thick] (m) -- (out);
+  \node[above=2pt of m, font=\scriptsize, GoldDark] {distance machine};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Explicit and implicit.} In \(x+y=1\) neither variable is given in terms of the other. Solving gives either
+\(y=1-x\) (a \(y\)-machine with input \(x\)) or \(x=1-y\) (an \(x\)-machine with input \(y\)): the roles of input and output
+depend on how we resolve the relation. Sometimes no resolution is practical: Gross's example is an equation of
+degree six in \(y\) and eight in \(x\).
+
+\textbf{Domain and image.} With every real \(t\) allowed, \(s=16t^2\) has domain \(\R\) and image \([0,\infty)\). Solving
+for \(t\) gives \(t=\pm\sqrt{s/16}\), two values: the ``inverse'' is not a function (more in Section~5). Physically, the
+formula only holds between the release (\(t=0\)) and the impact (\(t=t_G\)):
+\[
+  s(t)=\begin{cases}0, & t<0,\\ 16t^2, & 0\le t\le t_G,\\ 16t_G^2, & t>t_G.\end{cases}
+\]
+This defines \emph{one} function, not three: for each input, the machine first decides which case applies.
+
+\begin{keyresult}[Intervals]
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+closed & \([a,b]=\{x:a\le x\le b\}\) & endpoints included\\
+open & \((a,b)=\{x:a<x<b\}\) & endpoints excluded\\
+half-open & \([a,b)=\{x:a\le x<b\}\), \((a,b]=\{x:a<x\le b\}\) & one endpoint\\
+unbounded & \((a,\infty)=\{x:x>a\}\), \((-\infty,a)=\{x:x<a\}\) & \(\infty\) is a symbol, not a number
+\end{tabularx}
+\end{keyresult}
+
+\noindent\begin{minipage}[c]{0.56\textwidth}
+\begin{pitfallbox}[Point versus Dot]
+A point has no thickness, so a picture cannot show whether \(a\) and \(b\) belong to the interval. The filled dot
+(\(\bullet\), included) and the hollow dot (\(\circ\), excluded) are conventions that \emph{remind} us of the inequality;
+the inequality is what decides.
+\end{pitfallbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[->, AxisGray] (-0.3,0.7) -- (4,0.7); \draw[GeometricGreen, ultra thick] (0.7,0.7) -- (3,0.7);
+  \fill[GeometricGreen] (0.7,0.7) circle (2.5pt) node[below=3pt, font=\tiny] {$a$};
+  \fill[GeometricGreen] (3,0.7) circle (2.5pt) node[below=3pt, font=\tiny] {$b$};
+  \node[right, font=\tiny] at (3.2,0.95) {$[a,b]$};
+  \draw[->, AxisGray] (-0.3,-0.3) -- (4,-0.3); \draw[GeometricGreen, ultra thick] (0.78,-0.3) -- (2.92,-0.3);
+  \draw[GeometricGreen, thick, fill=white] (0.7,-0.3) circle (2.5pt) node[below=3pt, font=\tiny] {$a$};
+  \draw[GeometricGreen, thick, fill=white] (3,-0.3) circle (2.5pt) node[below=3pt, font=\tiny] {$b$};
+  \node[right, font=\tiny] at (3.2,-0.05) {$(a,b)$};
+\end{tikzpicture}
+\end{minipage}
+
+In almost every physical situation a relation holds only on some interval of time, so domains will usually be
+intervals or unions of intervals.
+
+% ==============================================================================
+\section{Graphs}
+``Profits rose'': the only way profits can literally \emph{rise} is if the office safe blows up. We mean that they
+\emph{increased}. The swap of a geometric word for an arithmetic one is the idea of a \textbf{graph}: record the
+pair (input, output) as the point \((x,f(x))\), with the domain on the \(x\)-axis and the range on the \(y\)-axis. The
+function is an analytic relation; the graph is its picture.
+
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\quad\(\longleftrightarrow\)\quad}l@{\qquad}l@{\quad\(\longleftrightarrow\)\quad}l@{}}
+\ana{\(f(x)>0\)} & \geo{above the \(x\)-axis} & \ana{increasing} & \geo{rising}\\
+\ana{\(f(x)=0\)} & \geo{on the \(x\)-axis} & \ana{decreasing} & \geo{falling}\\
+\ana{\(f(x)<0\)} & \geo{below the \(x\)-axis} & \ana{constant} & \geo{horizontal}
+\end{tabular}
+\end{center}
+
+\noindent\begin{minipage}[c]{0.5\textwidth}
+\textbf{\(f(x)=x^2\).} Plotting \((0,0)\), \((\pm1,1)\), \((\tfrac12,\tfrac14)\), \dots\ and joining them is only a
+\emph{conjecture} about what happens in between; the course will justify it later.
+
+\medskip
+\begin{keyresult}[Reading the Graph]
+\begin{itemize}
+  \item every \emph{vertical} line through a point of the domain meets the graph once \(\iff\) single-valued (a function);
+  \item every \emph{horizontal} line through a point of the image meets the graph once \(\iff\) one-to-one.
+\end{itemize}
+\(y=x^2\) is single-valued but not 1-1: each positive output comes from \(x\) and \(-x\).
+\end{keyresult}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[->, AxisGray] (-2.3,0) -- (2.4,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, AxisGray] (0,-0.3) -- (0,3.6) node[above, font=\scriptsize] {$y$};
+  \draw[AnalyticBlue, very thick, domain=-1.8:1.8, samples=50] plot (\x, {\x*\x});
+  \draw[HighlightOrange, thick] (-2.2,1.96) -- (2.2,1.96) node[right, font=\tiny] {two points};
+  \fill[HighlightOrange] (-1.4,1.96) circle (2pt); \fill[HighlightOrange] (1.4,1.96) circle (2pt);
+  \draw[GeometricGreen, thick, dashed] (0.8,-0.2) -- (0.8,3.4);
+  \fill[GeometricGreen] (0.8,0.64) circle (2pt) node[right, font=\tiny] {one point};
+  \node[font=\tiny] at (-1.4,-0.25) {$-x$}; \node[font=\tiny] at (1.4,-0.25) {$x$};
+  \begin{scope}[yshift=-4.3cm]
+    \draw[->, AxisGray] (-0.3,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, AxisGray] (0,-0.3) -- (0,3.3) node[above, font=\scriptsize] {$f(x)$};
+    \draw[AxisGray!60, dashed, domain=0:1.75, samples=30] plot (\x, {\x*\x/1.0});
+    \draw[AnalyticBlue, very thick, domain=1.2:1.75, samples=20] plot (\x, {\x*\x});
+    \draw[GeometricGreen, ultra thick] (1.2,0) -- (1.75,0);
+    \draw[GeometricGreen, ultra thick] (0,1.44) -- (0,3.06);
+    \node[font=\tiny] at (1.2,-0.25) {2}; \node[font=\tiny] at (1.75,-0.25) {3};
+    \node[font=\tiny, left] at (0,1.44) {4}; \node[font=\tiny, left] at (0,3.06) {9};
+    \node[font=\tiny, align=left, anchor=west] at (2,1.5) {domain \([2,3]\) on the \(x\)-axis\\image \([4,9]\) on the \(y\)-axis};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Acceleration.} On \([2,3]\) the graph of \(x^2\) always rises, so the output increases with the input. It also rises
+faster and faster: from \(x=1\) to \(2\) the output grows by \(3\), from \(2\) to \(3\) by \(5\). Gross calls this
+\emph{acceleration}, as opposed to a curve that rises more and more slowly (\emph{deceleration}).
+
+\noindent\begin{minipage}[c]{0.5\textwidth}
+\textbf{Doubling back and branches.} A curve that ``doubles back'' is met twice by some vertical line: it is
+not single-valued. For a smooth curve, the turning places are those where the tangent is \textbf{vertical}. These
+points cut the curve into a \emph{union} of single-valued pieces \(C_1\cup C_2\cup C_3\).
+
+\medskip
+For \(y^2=x\), the vertical tangent at \((0,0)\) splits the curve into two \textbf{branches}: \(y=+\sqrt x\) above the
+axis and \(y=-\sqrt x\) below, mirror images of each other. This is why \(\sqrt x\) means \(+\sqrt x\) unless stated
+otherwise.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.68]
+  \draw[->, AxisGray] (-0.3,0) -- (4.3,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, AxisGray] (0,-0.3) -- (0,3.3) node[above, font=\scriptsize] {$y$};
+  \draw[AnalyticBlue, very thick] (0.3,0.3) .. controls (2,0.6) and (3.2,0.9) .. (3.2,1.4);
+  \draw[GeometricGreen, very thick] (3.2,1.4) .. controls (3.2,1.9) and (1.6,1.8) .. (1.4,2.2);
+  \draw[HighlightOrange, very thick] (1.4,2.2) .. controls (1.3,2.5) and (2.6,2.9) .. (3.9,3.0);
+  \draw[ErrorRed, dashed] (3.2,0.9) -- (3.2,1.9);
+  \draw[ErrorRed, dashed] (1.35,1.8) -- (1.35,2.6);
+  \draw[AxisGray, dashed] (2.3,0) -- (2.3,3.1);
+  \node[font=\tiny, AnalyticBlue] at (2,0.35) {$C_1$}; \node[font=\tiny, GeometricGreen] at (2.6,1.95) {$C_2$};
+  \node[font=\tiny, HighlightOrange] at (3,3.2) {$C_3$};
+  \node[font=\tiny, align=center] at (2.3,-0.4) {one \(x\), three \(y\)'s};
+  \begin{scope}[yshift=-4cm]
+    \draw[->, AxisGray] (-0.3,0) -- (4,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, AxisGray] (0,-1.8) -- (0,1.9) node[above, font=\scriptsize] {$y$};
+    \draw[GeometricGreen, very thick, domain=0:3.6, samples=50] plot (\x, {sqrt(\x)*0.85});
+    \draw[AnalyticBlue, very thick, domain=0:3.6, samples=50] plot (\x, {-sqrt(\x)*0.85});
+    \draw[ErrorRed, thick] (0,-0.5) -- (0,0.5);
+    \node[font=\tiny, GeometricGreen] at (3.2,1.85) {$y=+\sqrt x$};
+    \node[font=\tiny, AnalyticBlue] at (3.2,-1.85) {$y=-\sqrt x$};
+  \end{scope}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{keyresult}[Gross's Summary of Graphs]
+\begin{enumerate}
+  \item If the graph doubles back, the relation is not single-valued; cut it at the vertical tangents.
+  \item If the graph passes from rising to falling (for a smooth curve, at a horizontal tangent), the function is not 1-1.
+  \item If the graph is always rising or always falling, the function is 1-1 (and onto its image).
+\end{enumerate}
+\end{keyresult}
+
+% ==============================================================================
+\section{Inverse Functions}
+\textbf{A switch in emphasis.} Subtraction is the inverse of addition: \(3+2=5\) and \(5-3=2\) say the same thing from two
+points of view, and \(a-b\) is defined by \(b+(a-b)=a\). In the same way \(c=\log_b a\) and \(a=b^c\) are one statement
+with two emphases. Inverting needs one-to-oneness: switching the emphasis in \(s=16t^2\) gives \(t=\pm\sqrt{s/16}\),
+a multi-valued answer, although \(s=16t^2\) is single-valued.
+
+\noindent\begin{minipage}[c]{0.56\textwidth}
+\begin{keyresult}[Reverse the Arrows]
+If \(f:A\to B\) is 1-1 and onto, reversing every arrow defines a function \(g:B\to A\), \(g(b)=a\) exactly when
+\(f(a)=b\). It is written \(f^{-1}\) (``\(f\) inverse'').
+\begin{itemize}
+  \item not onto: some \(b\) receives no arrow, so \(g\) is not defined on all of \(B\);
+  \item not 1-1: some \(b\) would go back to two elements, so \(g\) is not a function.
+\end{itemize}
+\end{keyresult}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[AxisGray, thick] (0,0) ellipse (0.6 and 1); \draw[AxisGray, thick] (2.6,0) ellipse (0.6 and 1);
+  \node[font=\scriptsize] at (0,1.2) {$A$}; \node[font=\scriptsize] at (2.6,1.2) {$B$};
+  \foreach \y in {0.5,0,-0.5} {
+    \fill (0,\y) circle (1.5pt); \fill (2.6,\y) circle (1.5pt);
+    \draw[->, AnalyticBlue, thick] (0.1,\y+0.06) -- (2.5,\y+0.06);
+    \draw[<-, GeometricGreen, thick] (0.1,\y-0.06) -- (2.5,\y-0.06);
+  }
+  \node[font=\tiny, AnalyticBlue] at (1.3,0.8) {$f$};
+  \node[font=\tiny, GeometricGreen] at (1.3,-0.8) {$f^{-1}$};
+\end{tikzpicture}
+\end{minipage}
+
+\textbf{Real functions on \([a,b]\).} A continuous \(f\) from \([a,b]\) onto \([c,d]\) is invertible when its graph always
+rises or always falls. If it rises and then falls, a horizontal line meets it several times (not 1-1). If the graph has a
+\emph{break} or \emph{jump}, some values between \(c\) and \(d\) are never reached (not onto \([c,d]\)).
+
+\noindent\begin{minipage}[c]{0.52\textwidth}
+\textbf{Symmetry in \(y=x\).} The graph of \(y=f(x)\) is also the graph of \(x=f^{-1}(y)\); only the labelling of the axes
+decides how it looks. Gross rotates and reflects the picture to put the input of \(f^{-1}\) on the horizontal axis, then
+renames the axes. The outcome: \((x_1,y_1)\) lies on \(y=f(x)\) if and only if \((y_1,x_1)\) lies on \(y=f^{-1}(x)\).
+The points \(P(y_1,x_1)\) and \(Q(x_1,y_1)\) are symmetric with respect to \(y=x\): the triangles \(OBP\) and \(OAQ\) are
+congruent, so \(OP=OQ\); the line \(y=x\) bisects angle \(POQ\) in the isosceles triangle \(POQ\), hence
+\(PR=RQ\) and \(PQ\perp OR\). So the graphs of \(f\) and \(f^{-1}\) are mirror images in the line \(y=x\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \draw[->, AxisGray] (-0.4,0) -- (4.4,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, AxisGray] (0,-0.4) -- (0,4.4) node[above, font=\scriptsize] {$y$};
+  \draw[AxisGray, dashed] (-0.3,-0.3) -- (4.2,4.2) node[above right, font=\tiny] {$y=x$};
+  \draw[AnalyticBlue, very thick, domain=0:2.05, samples=40] plot (\x, {0.9*\x*\x});
+  \draw[GeometricGreen, very thick, domain=0:2.05, samples=40] plot ({0.9*\x*\x}, \x);
+  \node[font=\tiny, AnalyticBlue] at (1.25,3.9) {$y=f(x)$};
+  \node[font=\tiny, GeometricGreen] at (4.1,1.4) {$y=f^{-1}(x)$};
+  \fill[AnalyticBlue] (1.6,2.304) circle (2pt) node[left, font=\tiny] {$P$};
+  \fill[GeometricGreen] (2.304,1.6) circle (2pt) node[right, font=\tiny] {$Q$};
+  \draw[HighlightOrange, thick] (1.6,2.304) -- (2.304,1.6);
+  \fill[HighlightOrange] (1.952,1.952) circle (1.5pt) node[above right, font=\tiny] {$R$};
+\end{tikzpicture}
+\end{minipage}
+
+\noindent\begin{minipage}[c]{0.5\textwidth}
+\textbf{When \(f\) is not 1-1: cut it.} Reflecting \(y=x^2\) in \(y=x\) gives \(x=y^2\), the double-valued \(y=\pm\sqrt x\).
+Just as a multi-valued relation splits into single-valued branches, a non-1-1 function splits into 1-1 pieces:
+\(C_1\) (\(y=x^2,\ x\ge0\)) has inverse \(K_1\) (\(x=+\sqrt y\)), and \(C_2\) (\(y=x^2,\ x\le0\)) has inverse \(K_2\) (\(x=-\sqrt y\)).
+Note that \(K_2\) is not the inverse of \(C_1\): they are not symmetric in \(y=x\). Without information such as
+``\(x\) is positive'', we cannot tell whether \(2\) or \(-2\) produced the output \(4\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.68]
+  \draw[->, AxisGray] (-2,0) -- (3.4,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, AxisGray] (0,-1.9) -- (0,3) node[above, font=\scriptsize] {$y$};
+  \draw[AxisGray!70, dashed] (-1.2,-1.2) -- (2.7,2.7);
+  \draw[AnalyticBlue, very thick, domain=0:1.6, samples=30] plot (\x, {\x*\x});
+  \draw[AnalyticBlue, thick, dashed, domain=-1.6:0, samples=30] plot (\x, {\x*\x});
+  \draw[GeometricGreen, very thick, domain=0:1.6, samples=30] plot ({\x*\x}, \x);
+  \draw[GeometricGreen, thick, dashed, domain=-1.6:0, samples=30] plot ({\x*\x}, \x);
+  \node[font=\tiny, AnalyticBlue] at (1.85,2.6) {$C_1$}; \node[font=\tiny, AnalyticBlue] at (-1.85,2.6) {$C_2$};
+  \node[font=\tiny, GeometricGreen] at (2.85,1.65) {$K_1$}; \node[font=\tiny, GeometricGreen] at (2.85,-1.65) {$K_2$};
+\end{tikzpicture}
+\end{minipage}
+
+\begin{pitfallbox}[A Note on the Notation \(f^{-1}\)]
+Since \(a^{-1}=\frac1a\), it is tempting to read \(f^{-1}(x)\) as \(\frac1{f(x)}\). It is not. The notation copies the idea
+of an inverse for an operation: \(a\cdot a^{-1}=1\), and \(1\) leaves every number unchanged under multiplication.
+For composition, the identity function \(I(x)=x\) leaves every input unchanged, and \(f\circ f^{-1}=f^{-1}\circ f=I\).
+\end{pitfallbox}
+
+\begin{analyticbox}[Worked Example (Gross): \(f(x)=2x-7\)]
+Solve \(y=2x-7\) for \(x\): \(x=\dfrac{y+7}{2}\). Keeping \(x\) for the input, \(f^{-1}(x)=\dfrac{x+7}{2}\). Check:
+\[
+  f\bigl(f^{-1}(x)\bigr)=2\cdot\frac{x+7}{2}-7=x,\qquad f^{-1}\bigl(f(x)\bigr)=\frac{(2x-7)+7}{2}=x .
+\]
+By contrast \(\dfrac1{f(x)}=\dfrac1{2x-7}\). The two relations to remember are
+\[
+  f(x)\cdot\frac1{f(x)}=1\ \ (f(x)\neq0)\qquad\text{and}\qquad f^{-1}\circ f=f\circ f^{-1}=I.
+\]
+\end{analyticbox}
+
+\textbf{What you should now feel at home with} (Gross's own list): (1) what is meant by an inverse function,
+(2) what this means pictorially, and (3) what goes wrong if the function is not both one-to-one and onto.
+\textbf{Next:} Exercises 1.4.1--1.4.9 in the \emph{Units 3 and 4 Workbook}.
+
+\end{document}

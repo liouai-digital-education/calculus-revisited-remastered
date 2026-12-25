@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{styles/charte}
+
+\SetHeaderMeta{Block I \(\cdot\) Units 1--4}{Self-Study Roadmap}
+
+\begin{document}
+
+\MakeDocBanner
+  {MIT OpenCourseWare \(\cdot\) Calculus Revisited \(\cdot\) Block I}
+  {Self-Study Roadmap}
+  {Pretest \(\to\) Units 1--2 \(\to\) Lecture 1 \(\to\) Lecture 2: what to do, in which order, for how long, and how to know you are done}
+  {About 11 hours in all \(\cdot\) eight documents \(\cdot\) two videos (36:43 and 38:37)}
+
+\begin{keyresult}[The Route in One Line]
+\centering
+\begin{tikzpicture}[node distance=0.35cm, every node/.style={font=\small\sffamily}]
+  \node[machine] (p) {Pretest};
+  \node[machine, right=of p, fill=BlueTint, draw=AnalyticBlue] (u12) {Units 1--2: sets};
+  \node[machine, right=of u12, fill=GreenTint, draw=GeometricGreen] (l1) {Lecture 1 \(+\) 1.3.x};
+  \node[machine, right=of l1, fill=GreenTint, draw=GeometricGreen] (l2) {Lecture 2 \(+\) 1.4.x};
+  \node[machine, right=of l2] (r) {Retake pretest};
+  \foreach \a/\b in {p/u12, u12/l1, l1/l2, l2/r} \draw[->, thick, GoldDark] (\a) -- (\b);
+  \node[below=1pt of p, font=\scriptsize\sffamily, AxisGray] {0:30};
+  \node[below=1pt of u12, font=\scriptsize\sffamily, AxisGray] {3:00};
+  \node[below=1pt of l1, font=\scriptsize\sffamily, AxisGray] {3:15};
+  \node[below=1pt of l2, font=\scriptsize\sffamily, AxisGray] {4:00};
+  \node[below=1pt of r, font=\scriptsize\sffamily, AxisGray] {0:30};
+\end{tikzpicture}
+\end{keyresult}
+
+\section{The Documents}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{File} & \textbf{Role} & \textbf{When}\\
+\midrule
+\texttt{pretest-booklet} & pretest, scoring scale, routing, mastery checklists, pitfalls & start, end of each unit\\
+\texttt{notes-ch1-2-sets} & Gross's Chapters I--II rewritten in modern notation & Units 1--2\\
+\texttt{workbook-units1-2} & Exercises 1.1.1--1.2.4 with graded hints and solutions & Units 1--2\\
+\texttt{lesson01-companion} & timestamped plan of Lecture 1, ideas, glossary, self-check & Unit 3\\
+\texttt{lesson01-cheatsheet} & Lecture 1 on one sheet, front and back & Unit 3, revision\\
+\texttt{notes-ch3-functions-graphs} & Gross's Chapter III rewritten & Unit 4\\
+\texttt{lesson02-companion}, \texttt{lesson02-cheatsheet} & the same pair for Lecture 2 & Unit 4\\
+\texttt{workbook-units3-4} & Exercises 1.3.1--1.4.9, bridges replacing Thomas 1.1--1.7 & Units 3--4\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Step by Step}
+
+\begin{analyticbox}[Step 0 \(\cdot\) Pretest \(\cdot\) 30 min]
+\textbf{Do.} Take the pretest in \texttt{pretest-booklet}, mark it, read your placement and routing.\\
+\textbf{Done when:} you know your score out of 20 and which units to watch most closely.
+\end{analyticbox}
+
+\begin{analyticbox}[Step 1 \(\cdot\) Units 1 and 2: Sets \(\cdot\) about 3 h]
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+1a & Read \texttt{notes-ch1-2-sets}, Chapter I (Sections 1--6). & 50 min\\
+1b & Exercises 1.1.1--1.1.4, hints only if needed. & 50 min\\
+1c & Read Chapter II (Sections 7--10). & 40 min\\
+1d & Exercises 1.2.1--1.2.4; compare with the worked solutions. & 40 min
+\end{tabularx}
+\textbf{Done when:} both Unit 1 and Unit 2 checklists are ticked, and you solved 1.2.4 without the solution.\\
+\footnotesize The Study Guide also lists a lecture 0.000 for Unit 1; it is not part of this edition, and the Notes cover its content.
+\end{analyticbox}
+
+\begin{geometricbox}[Step 2 \(\cdot\) Lecture 1 and Unit 3: Analytic Geometry \(\cdot\) about 3 h 15 min]
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+2a & Skim pages 1--2 of \texttt{lesson01-companion}. & 10 min\\
+2b & Watch Lecture 1 (36:43; Study Guide lecture 1.010), pausing at each \(\leftrightarrow\) of the roadmap. & 50 min\\
+2c & Read Section 2 of the companion and its self-check. & 25 min\\
+2d & Read the Unit 3 bridge, then Exercises 1.3.1--1.3.8. & 90 min\\
+2e & Revise with \texttt{lesson01-cheatsheet}; do its quick self-test. & 20 min
+\end{tabularx}
+\textbf{Done when:} the Unit 3 checklist is ticked; you can find the distance from a point to a line \emph{without} the shortcut formula; you can explain why a picture cannot prove \((a+b)^4\).
+\end{geometricbox}
+
+\begin{geometricbox}[Step 3 \(\cdot\) Lecture 2 and Unit 4: Functions \(\cdot\) about 4 h]
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+3a & Skim pages 1--2 of \texttt{lesson02-companion}. & 10 min\\
+3b & Watch Lecture 2 (38:37; Study Guide lecture 1.020). & 50 min\\
+3c & Read \texttt{notes-ch3-functions-graphs} (salesmen and hotel, graphs, inverse). & 60 min\\
+3d & Read the Unit 4 bridge, then Exercises 1.4.1--1.4.9. & 100 min\\
+3e & Revise with \texttt{lesson02-cheatsheet} and the pitfalls catalogue. & 20 min
+\end{tabularx}
+\textbf{Done when:} the Unit 4 checklist is ticked; you can draw the eight graphs of 1.4.2 from memory of the rules; you can say in one sentence why \(f^{-1}\neq\frac1f\).\\
+\footnotesize The Study Guide also lists lecture 1.025 for Unit 4; it is not covered by this edition yet.
+\end{geometricbox}
+
+\begin{keyresult}[Step 4 \(\cdot\) Validation \(\cdot\) 30 min]
+Retake the pretest without looking at your first attempt. \textbf{Objective: at least 16/20}, with full marks on
+Problems 3 and 4. Below that, the routing table names the sections to revisit before Block I continues with limits.
+\end{keyresult}
+
+\section{A Suggested Week}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Session} & \textbf{Content} & \textbf{Length}\\
+\midrule
+1 & Pretest; Notes Chapter I; Exercises 1.1.x & 2 h\\
+2 & Notes Chapter II; Exercises 1.2.x; Units 1--2 checklists & 1 h 30\\
+3 & Lecture 1 with its companion & 1 h 30\\
+4 & Exercises 1.3.x; cheat sheet 1 & 1 h 45\\
+5 & Lecture 2 with its companion; Notes Chapter III & 2 h\\
+6 & Exercises 1.4.x; cheat sheet 2; pretest retake & 2 h 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{pitfallbox}[Three Habits That Make Self-Study Work]
+\begin{enumerate}
+  \item \textbf{Attempt before you look.} Spend at least ten minutes on an exercise before Hint 1, and as long again before Hint 2.
+  \item \textbf{Say it both ways.} For every result, give the analytic statement and its picture: that is the thread of both lectures.
+  \item \textbf{Close the loop.} A unit is finished when its checklist is ticked, not when its pages are read.
+\end{enumerate}
+\end{pitfallbox}
+
+\end{document}
