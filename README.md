@@ -1,4 +1,4 @@
-# Calculus Revisited, animated
+# Calculus Revisited Remastered
 
 New [Manim](https://www.manim.community/) animations for Prof. Herbert Gross's *Calculus Revisited:
 Single Variable Calculus* (MIT OpenCourseWare, RES.18-006), synchronised with his original audio,
@@ -7,10 +7,10 @@ with study materials to go with each lecture.
 *En français : animations Manim calées sur la voix originale d'Herbert Gross, avec documents d'étude.
 Les contenus sont en anglais ; une partie de la documentation technique est en français.*
 
-| Lecture | Topic | Scenes | Storyboard | Study materials |
-|---|---|---|---|---|
-| 1 | Analytic Geometry | [24 scenes](lectures/lecture01/scenes) | [PDF](portfolio/lecture01.pdf) | [Companion](study-materials/pdf/lesson01-companion.pdf), [cheat sheet](study-materials/pdf/lesson01-cheatsheet.pdf) |
-| 2 | Functions | [21 scenes](lectures/lecture02/scenes) | [PDF](portfolio/lecture02.pdf) | [Companion](study-materials/pdf/lesson02-companion.pdf), [cheat sheet](study-materials/pdf/lesson02-cheatsheet.pdf) |
+| Lecture | Topic | Video | Scenes | Storyboard | Study materials |
+|---|---|---|---|---|---|
+| 1 | Analytic Geometry | [YouTube](https://www.youtube.com/watch?v=bhed21AWafU) | [24 scenes](lectures/lecture01/scenes) | [PDF](portfolio/lecture01.pdf) | [Companion](study-materials/pdf/lesson01-companion.pdf), [cheat sheet](study-materials/pdf/lesson01-cheatsheet.pdf) |
+| 2 | Functions | [YouTube](https://www.youtube.com/watch?v=n1voWh7KxxE) | [21 scenes](lectures/lecture02/scenes) | [PDF](portfolio/lecture02.pdf) | [Companion](study-materials/pdf/lesson02-companion.pdf), [cheat sheet](study-materials/pdf/lesson02-cheatsheet.pdf) |
 
 **Studying on your own?** Start with the [self-study roadmap](study-materials/pdf/self-study-roadmap.pdf).
 
@@ -27,7 +27,8 @@ Les contenus sont en anglais ; une partie de la documentation technique est en f
     .claude/agents/    instructions of the two AI agents used in production
     CLAUDE.md          production workflow (in French)
 
-Videos, audio and the original MIT files are not included. Download them from the
+Video and audio files are not included. The animated lectures are on YouTube (links above); the
+original MIT files are on the
 [course page](https://ocw.mit.edu/courses/res-18-006-calculus-revisited-single-variable-calculus-fall-2010/).
 
 ## Rebuilding a lecture
